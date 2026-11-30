@@ -1,0 +1,42 @@
+import "vibe:0.3/nquin" as nquin;
+requires [capability("capability.invoke")];
+
+let parity = nquin.wire.compute_wire_parity([99, 114, 97, 110, 105]);
+
+// Adult cranium CAD: sagittal revolve of calvaria plus mandible.
+// Y-up, +Z anterior, +X patient left, centimetres.
+// Do not use compile_vertebrate_anatomy_10d.
+
+let vault = capability.invoke("hypermedia.manifold.revolve", {
+    points: [[0.12, -7.2], [3.4, -6.6], [6.2, -4.2], [7.4, -1.0], [7.6, 2.4], [6.8, 5.6], [4.6, 8.0], [1.8, 9.2], [0.12, 9.5]],
+    segments: 28
+});
+let jaw = capability.invoke("hypermedia.manifold.revolve", {
+    points: [[0.10, -8.6], [2.4, -8.8], [3.6, -7.6], [3.2, -6.4], [1.4, -6.2], [0.10, -6.1]],
+    segments: 24
+});
+
+let organ = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+    title: "Adult cranium",
+    parts: [
+        { key: "cranium", mesh: vault, color: [0.92, 0.88, 0.78, 1.0], roughness: 0.48, metallic: 0.02 },
+        { key: "mandible", mesh: jaw, color: [0.90, 0.86, 0.76, 1.0], roughness: 0.45, metallic: 0.02 }
+    ]
+});
+
+let emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-8.0, -10.0, -8.0],
+    voxel_size: 0.8,
+    grid_dims: [2, 2, 2],
+    epoch_s: 1700000000.0,
+    sources: [
+        { position: [0.0, 0.0, 0.0], e_amplitude: [300.0, 40.0, 80.0], wavelength_nm: 600.0, phase: 0.0, stokes: [0.15, 0.0, 0.0] }
+    ]
+});
+
+let mut asset = {files: [
+    {key: "cranium.10d", resource: organ.container_10d},
+    {key: "cranium.emf", resource: emf},
+    {key: "cranium_turnaround.png", resource: organ.turntable_png},
+    {key: "cranium_blueprint.svg", resource: organ.blueprint_svg}
+]};

@@ -1,0 +1,20 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX a: <https://schema.qualiadb.org/medical-atlas#>
+PREFIX organ: <https://qualia.anatomy.example/ontology/organ#>
+PREFIX bio: <https://qualia.anatomy.example/ontology/bio#>
+PREFIX impact: <https://qualia.anatomy.example/ontology/impact#>
+# License: CC BY-NC-ND 4.0 <https://creativecommons.org/licenses/by-nc-nd/4.0/>
+# Rights holder: Timothy Charles Holborn
+# Copyright (c) 2026 Timothy Charles Holborn
+# Vocabulary: human rights, human dignity, human agency, natural person,
+# moral and material interests of the author, sanctuary / selfhood, Permissive Commons.
+
+<Condition> {
+  a [ bio:Condition ] ;
+  rdfs:label xsd:string ;
+  a:primarySystemLabel xsd:string ;
+  impact:hasPrimaryImpactSystem IRI
+}

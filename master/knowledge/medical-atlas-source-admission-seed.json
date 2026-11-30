@@ -1,0 +1,179 @@
+{
+  "schema": "qualia.anatomy.source-admission-seed/v1",
+  "packet": "F02",
+  "reviewedMetadataOn": "2026-11-21",
+  "status": "candidateIntake",
+  "notes": [
+    "This seed records metadata and use restrictions. It does not admit any file, authorize acquisition, or satisfy a packet review gate.",
+    "A source licence applies only to its declared material. An article, an atlas download, third-party figures, and the underlying participant records can carry different terms.",
+    "The admission receipt must pin the exact delivered artifact and SHA-256, capture version-specific rights and attribution, verify access and permitted use, frame, units, geometry or metric applicability, and record review. Missing evidence stays open."
+  ],
+  "candidates": [
+    {
+      "id": "bonehub-visible-human-skeleton",
+      "title": "Visible Human Full-Skeleton 3D Bone Models",
+      "source": "https://huggingface.co/datasets/BoneHub/visible-human-3d-models",
+      "citation": "https://doi.org/10.57967/hf/10464",
+      "upstreamCitation": "https://doi.org/10.1038/s41597-022-01905-2",
+      "revision": "9cdfccfc74a42ea657c2adf055513e6371239f49",
+      "revisionState": "pinnedInExistingAtlasBuilder",
+      "ageBasis": { "kind": "adultSpecimen", "coverage": "Distinct adult male and female Visible Human specimens" },
+      "rights": {
+        "state": "verifiedPublisherDeclaration",
+        "spdx": "CC-BY-4.0",
+        "scope": "BoneHub dataset covered by its dataset card; upstream source attribution also required",
+        "evidence": "https://huggingface.co/datasets/BoneHub/visible-human-3d-models#licensing--attribution",
+        "attribution": "Seyed Hamidreza Alavi and Malte Asseln; preserve the upstream Visible Human and aligned CT attribution documented by BoneHub."
+      },
+      "geometryUse": "candidateAfterArtifactReview",
+      "metricsUse": "candidateSpecimenGeometryMeasurementsOnly",
+      "blocker": "Confirm per-member hashes, labels, axes, units, grouped regions and source variant applicability. Compare fissures and small openings to evidence; neither specimen establishes a population parameter."
+    },
+    {
+      "id": "hra-reference-objects",
+      "title": "HuBMAP Human Reference Atlas 3D Reference Object Library",
+      "source": "https://humanatlas.io/3d-reference-library",
+      "revision": null,
+      "revisionState": "pinPerObjectReleaseAndMember",
+      "knownObjectExamples": [
+        "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-female/v1.3/assets/3d-vh-f-heart.glb",
+        "https://cdn.humanatlas.io/digital-objects/ref-organ/heart-male/v1.3/assets/3d-vh-m-heart.glb",
+        "https://cdn.humanatlas.io/hra-releases/v2.0/docs/ref-organs/3d-vh-f-placenta-full-term.html"
+      ],
+      "ageBasis": { "kind": "objectSpecific", "coverage": "Adult organ objects and a separate full-term placenta object" },
+      "rights": {
+        "state": "verifiedPublisherDeclaration",
+        "spdx": "CC-BY-4.0",
+        "scope": "HRA 3D reference objects; does not attest third-party or underlying specimen materials",
+        "evidence": "https://humanatlas.io/3d-reference-library",
+        "attribution": "Use the organ and release-specific HRA citation and original attribution metadata."
+      },
+      "geometryUse": "candidateAfterArtifactReview",
+      "metricsUse": "candidateObjectSpecificMeasurementsOnly",
+      "blocker": "Record per-object revision, artifact hash, object attribution, frames and units. Validate anatomy after registration. Term placenta geometry does not anchor an early pregnancy, and donor/reference frames must never be assumed interchangeable."
+    },
+    {
+      "id": "amsterdam-3d-embryo-atlas",
+      "title": "Amsterdam 3D Atlas of Human Embryology",
+      "source": "https://www.3dembryoatlas.com/blank",
+      "citation": "https://doi.org/10.1126/science.aag0053",
+      "revision": null,
+      "revisionState": "referenceOnlyPinStageAndSpecimenForComparison",
+      "ageBasis": { "kind": "carnegieMorphology", "coverage": "CS07–23 study scope; coverage varies by downloadable item" },
+      "rights": {
+        "state": "verifiedNoDerivativesRestriction",
+        "spdx": "CC-BY-NC-ND-4.0",
+        "scope": "Published atlas contents, including authored label stacks and models",
+        "evidence": "https://www.3dembryoatlas.com/blank"
+      },
+      "geometryUse": "comparisonLinkOnly",
+      "metricsUse": "citePublishedStudyOnly",
+      "blocker": "Do not extract, convert, trace into an atlas asset or redistribute modified geometry under the published terms. Use separate rights-cleared evidence for production or obtain explicit rights."
+    },
+    {
+      "id": "hdbr-embryonic-atlas",
+      "title": "Human Developmental Biology Resource Atlas embryonic stages",
+      "source": "https://hdbratlas.org/carnegie_stages.html",
+      "revision": null,
+      "revisionState": "pinStageResourceAndVersion",
+      "ageBasis": { "kind": "carnegieMorphology", "coverage": "CS07 through CS23 listed for embryo studies; not precise obstetric age" },
+      "rights": {
+        "state": "verifiedNonCommercialShareAlikeRestriction",
+        "spdx": "CC-BY-NC-SA-4.0",
+        "scope": "HDBR Atlas website materials covered by its terms, subject to the specific resource and attribution requirements",
+        "evidence": "https://hdbratlas.org/terms.html"
+      },
+      "geometryUse": "comparisonOnlyPendingCompatibleDistributionTerms",
+      "metricsUse": "citePublishedReferenceOnly",
+      "blocker": "Verify exact file terms and whether the intended distribution is compatible with NonCommercial and ShareAlike obligations. Keep out of production pending review or separate permission."
+    },
+    {
+      "id": "nih3d-carnegie-20",
+      "title": "NIH 3D Carnegie Human Embryo Stage 20",
+      "source": "https://3d.nih.gov/entries/3dpx-016951",
+      "revision": "3.02",
+      "revisionState": "entryVersionVerified",
+      "ageBasis": { "kind": "carnegieMorphology", "coverage": "CS20 specimen" },
+      "rights": {
+        "state": "unconfirmedArtifactLicence",
+        "spdx": null,
+        "scope": "NIH 3D entry and printing-repaired derivative listed; terms for the exact file and any upstream segmentation are unconfirmed",
+        "evidence": "https://3d.nih.gov/entries/3dpx-016951"
+      },
+      "geometryUse": "blockedPendingRightsAndFidelity",
+      "metricsUse": "noMeasurementsFromPrintingRepair",
+      "blocker": "Confirm exact asset license and legal attribution from the publisher and request the segmentation version if needed. Printing repair may alter geometry important for landmarks and openings."
+    },
+    {
+      "id": "intergrowth-fetal-biometry",
+      "title": "INTERGROWTH-21st Fetal Growth Longitudinal Study",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/25209488/",
+      "citation": "https://doi.org/10.1016/S0140-6736(14)61490-2",
+      "revision": "2014-publication",
+      "revisionState": "paperPinnedTablesUnpinned",
+      "ageBasis": { "kind": "obstetricGestationalAge", "coverage": "Serial ultrasound from 14 weeks 0 days to birth in the reported cohort" },
+      "rights": {
+        "state": "unconfirmedTableAndParticipantDataTerms",
+        "spdx": null,
+        "scope": "Published paper is identified; underlying observations, tables and extracted numeric derivatives need separate permissions review",
+        "evidence": "https://pubmed.ncbi.nlm.nih.gov/25209488/"
+      },
+      "geometryUse": "noAnatomicalGeometry",
+      "metricsUse": "referenceMethodsAndPublishedFindingsPendingNumericReuseReview",
+      "blocker": "Pin and verify rights for an intended table or chart artifact. Record population, measurement planes, units and usable date bounds. Do not infer 3D organ shape or patient growth from published biometric standards."
+    },
+    {
+      "id": "intergrowth-fetal-growth-velocity",
+      "title": "INTERGROWTH-21st fetal growth velocity standards",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/32768431/",
+      "revision": "2021-journal-version",
+      "revisionState": "paperPinnedTablesUnpinned",
+      "ageBasis": { "kind": "obstetricGestationalAge", "coverage": "Published velocity standards from 14 to 40 gestational weeks" },
+      "rights": {
+        "state": "unconfirmedTableAndParticipantDataTerms",
+        "spdx": null,
+        "scope": "Published methods and results are identified; this seed does not clear tables, curves, or participant data",
+        "evidence": "https://pubmed.ncbi.nlm.nih.gov/32768431/"
+      },
+      "geometryUse": "noAnatomicalGeometry",
+      "metricsUse": "referenceMethodsAndPublishedFindingsPendingNumericReuseReview",
+      "blocker": "Pin the adopted numerical source and usage rights. Distinguish measured repeat scans, population estimates, and a modeled playback path."
+    },
+    {
+      "id": "uus-fetal-mri-organ-volumetry",
+      "title": "Uus et al. fetal body MRI organ volumetry publication",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10950851/",
+      "citation": "https://doi.org/10.1038/s41598-024-57087-x",
+      "revision": "2024-version-of-record",
+      "revisionState": "publicationPinned",
+      "ageBasis": { "kind": "obstetricGestationalAge", "coverage": "Published organ volumetry growth charts cover 22–38 gestational weeks" },
+      "rights": {
+        "state": "verifiedArticleLicenceOnly",
+        "spdx": "CC-BY-4.0",
+        "scope": "Article and its covered contents, subject to third-party exclusions; individual fetal MRI data are not publicly available under the stated ethics rules",
+        "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10950851/"
+      },
+      "geometryUse": "noParticipantGeometryAvailable",
+      "metricsUse": "candidatePublishedOrganVolumetryOnly",
+      "blocker": "Review exact figure or table rights, quantitative extraction method, uncertainty and range. Individual scans and raw participant data are outside this intake. The public average atlas is a separate candidate."
+    },
+    {
+      "id": "kcl-population-average-fetal-body-atlas",
+      "title": "King’s College London population-averaged fetal body MRI atlas",
+      "source": "https://gin.g-node.org/kcl_cdb/fetal_body_mri_atlas",
+      "citation": "https://doi.org/10.1038/s41598-024-57087-x",
+      "revision": null,
+      "revisionState": "repositoryReportedInPublicationArtifactUnpinned",
+      "ageBasis": { "kind": "obstetricGestationalAge", "coverage": "Published average generated from 17 fetal body MRI reconstructions at 25–28 gestational weeks" },
+      "rights": {
+        "state": "unconfirmedAtlasArtifactLicence",
+        "spdx": null,
+        "scope": "Publication identifies a public cohort-average atlas repository; the separate repository licence, files and exact release were not verified",
+        "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10950851/"
+      },
+      "geometryUse": "blockedPendingArtifactTermsAndFrame",
+      "metricsUse": "notARangeOfIndividualOrLongitudinalMeasurements",
+      "blocker": "Confirm repository access, derivative and redistribution rights, exact version, hash, atlas units and frame. This is one cohort-average anatomical reference over a source age interval; it does not provide the participant scans or a geometry for every gestational week."
+    }
+  ]
+}

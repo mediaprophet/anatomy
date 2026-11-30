@@ -1,0 +1,106 @@
+id	parent	lane	requires	title	scope
+FOUND-IDS	F01	foundation		Anatomical identity coverage	Resolve atlas identifiers, side, level, sex applicability, structural variants, and age basis against pinned Q42 evidence.
+FOUND-EVIDENCE	F02	foundation		Reference and rights admission	Record permitted evidence use, reference frames, measurements, uncertainty, source identity, and technical evidence gates.
+FOUND-FIELD	F03	platform		Field-only topology proof	Use cervical foramina, a lumen, a closed organ, and a staged compound fixture to test actual field-only HOLO LOD.
+FOUND-LEDGER	F04	foundation	FOUND-IDS,FOUND-EVIDENCE	Per-element semantic receipts	Bind canonical IDs, regions, landmarks, condition targets, assets, variants and reviewer evidence in N3, SHACL and Q42.
+ADULT-FRAMES	A01	foundation	FOUND-IDS,FOUND-EVIDENCE	Adult reference frames	Resolve adult male and female body crosswalks, coordinate transforms, and populations represented.
+AX-CERVICAL	A02	anatomy		Cervical vertebrae C1–C7	Independent bones, spinal and transverse foramina, cervical landmarks and existing browser joint demonstration.
+AX-THORACIC	A02	anatomy		Thoracic vertebrae T1–T12	Independent bones, vertebral foramina, costal facets and landmark anchors.
+AX-LUMBAR	A02	anatomy		Lumbar vertebrae L1–L5	Independent bones, vertebral foramina, pedicles, processes and candidate articular anchors.
+AX-RIBS	A02	anatomy		Ribs and costal cartilage	Independent left and right ribs 1–12, costal cartilages and joint attachment landmarks.
+AX-CERVICOTHORACIC	A02	anatomy	AX-CERVICAL,AX-THORACIC	Cervicothoracic joints and discs	C7–T4 intervertebral discs, streamed assembly, named joints and illustrative motion controls.
+AX-PELVIS-BASE	A02	anatomy		Bony pelvis	Sacrum, coccyx, paired hip bones, sacral canal and foramina, obturator foramina, acetabula and SI/symphysis anchors.
+AX-STERNUM-CAGE	A02	anatomy	AX-THORACIC,AX-RIBS	Sternum and rib cage interfaces	Manubrium, sternal body, xiphoid and anterior rib/cartilage attachments and joint registration.
+AX-CRANIUM	A02	anatomy		Cranial bones and sutures	Neurocranial bones, skull base foramina, sutures, diploë and dural attachment anchors.
+AX-FACE	A02	anatomy		Facial bones, orbit and nasal skeleton	Facial bones, orbital walls and openings, bony nasal boundaries, mandible and hyoid.
+AX-DENTITION	A02	anatomy	AX-FACE	Teeth and temporomandibular joint	Deciduous and permanent tooth types, tissue sections, roots, periodontal anchors, TMJ disc and controlled movement.
+AX-CRANIOVERTEBRAL	A02	integration	AX-CERVICAL,AX-CRANIUM	Occiput–atlas–axis complex	Occipital condyles, C0–C1 and lateral C1–C2 contacts, ligament landmarks, motion and clearance.
+AX-THORACIC-JOINTS	A02	integration	AX-CERVICOTHORACIC,AX-STERNUM-CAGE	Thoracic movement and spinal exits	Complete thoracic discs, facets, intervertebral foramina, costovertebral joints and breathing interfaces.
+AX-LUMBOSACRAL	A02	integration	AX-LUMBAR,AX-PELVIS-BASE,LIMB-LOWER-BONES	Lumbar, lumbosacral and pelvic articulations	T12–L1 through L5–S1 discs, facet and nerve exits, SI joints, symphysis, coccyx and movement.
+LIMB-SHOULDER-BONES	A03	anatomy		Shoulder girdle	Humerus, scapula and clavicle by side; glenoid, acromion, tubercles, necks and anchor surfaces.
+LIMB-FOREARM-BONES	A03	anatomy		Elbow and forearm bones	Radius and ulna by side, radial head, olecranon, trochlear notch, borders and distal landmarks.
+LIMB-HAND-BONES	A03	anatomy		Wrist and hand bones	Paired carpal bones, metacarpals and phalanges with named articulating surfaces.
+LIMB-LOWER-BONES	A03	anatomy		Femur, patella, tibia and fibula	Independent bilateral long bones with articular surfaces, entheses and condylar landmarks.
+LIMB-FOOT-BONES	A03	anatomy		Ankle and foot bones	Tarsals, metatarsals and phalanges, plantar landmarks and arch interfaces.
+LIMB-SHOULDER-JOINTS	A03	integration	LIMB-SHOULDER-BONES,AX-STERNUM-CAGE	Shoulder articulation	Scapulothoracic, AC, SC and glenohumeral motion; labrum, capsule and joint contacts.
+LIMB-ELBOW-JOINTS	A03	integration	LIMB-SHOULDER-BONES,LIMB-FOREARM-BONES	Elbow and forearm articulation	Ulnohumeral, radiocapitellar and radioulnar axes, pronation, supination and ligament anchors.
+LIMB-HAND-JOINTS	A03	integration	LIMB-FOREARM-BONES,LIMB-HAND-BONES	Hand articulation	Wrist, carpal, thumb and finger joints, collateral ligaments, tendons and movement.
+LIMB-HIP-KNEE	A03	integration	AX-PELVIS-BASE,LIMB-LOWER-BONES	Hip and knee articulation	Acetabular labrum, hip capsule, knee menisci, cruciate/collateral ligaments, patella tracking and ranges.
+LIMB-ANKLE-JOINTS	A03	integration	LIMB-LOWER-BONES,LIMB-FOOT-BONES	Ankle and foot articulation	Talocrural, subtalar, midfoot and toe joints with ligament, arch and movement checks.
+MUSC-HEAD-NECK	A04	anatomy	AX-CERVICAL,AX-FACE	Head and neck muscle groups	Facial, masticatory, ocular, tongue, pharyngeal, laryngeal and cervical compartments.
+MUSC-TRUNK	A04	anatomy	AX-THORACIC,AX-STERNUM-CAGE,AX-LUMBAR	Trunk and respiratory muscles	Deep back, trunk, diaphragm, intercostals and abdominal wall with tendons and fascia.
+MUSC-PELVIC-FLOOR	A04	anatomy	AX-PELVIS-BASE	Pelvic floor and perineum	Pelvic diaphragm, perineal muscles, fascia and sex-specific attachment interfaces.
+MUSC-UPPER	A04	anatomy	LIMB-SHOULDER-BONES,LIMB-FOREARM-BONES,LIMB-HAND-BONES	Upper limb muscles and tendons	Shoulder through hand compartments, entheses, pulley paths and functional actions.
+MUSC-LOWER	A04	anatomy	AX-PELVIS-BASE,LIMB-LOWER-BONES,LIMB-FOOT-BONES	Lower limb muscles and tendons	Hip through foot compartments, entheses, retinacula and motion checks.
+SKIN-REGIONS	A04	anatomy		Regional integument	Skin, subcutis, hair, nails, sweat and sebaceous glands, sensory and attachment interfaces.
+TISSUE-STRUCTURAL	A04	anatomy	FOUND-EVIDENCE	Adult structural tissue and cell scenes	Independently author representative cortical and trabecular bone, cartilage, striated muscle, tendon, fascia, skin and adipose tissue units. Map zonation and scale to reviewed anatomical owner occurrences.
+CARD-HEART	A05	anatomy		Cardiac chambers, valves and layers	Atria, ventricles, septa, valves, myocardium, pericardium, conducting landmarks and registered cutaways.
+CARD-ARTERIES	A05	anatomy		Systemic and coronary arteries	Named arterial branches and anastomoses by region with lumen continuity and variant anchors.
+CARD-VEINS	A05	anatomy		Systemic, portal and coronary veins	Deep and superficial venous drainage, sinuses, portal tributaries, valves and lumen checks.
+CARD-MICRO	A05	anatomy	CARD-ARTERIES,CARD-VEINS	Microcirculation	Arterioles, capillary beds, venules and representative tissue exchanges with scale registration.
+RESP-AIRWAY	A05	anatomy		Upper and lower airway	Nasal airway, sinuses, pharynx, larynx, trachea and bronchial tree with named patent paths.
+RESP-LUNGS	A05	anatomy	RESP-AIRWAY	Lungs and pleura	Lobes, fissures, segments, hilum, alveolar scale and pleural envelopes.
+LYMPH-GROSS	A05	anatomy		Lymphatic and immune anatomy	Regional nodes, vessels, ducts, spleen, thymus and tonsils. Freeze separate leaf assignments before starting.
+TISSUE-CARDIOPULMONARY	A05	anatomy	FOUND-EVIDENCE	Adult cardiopulmonary and immune tissue scenes	Author representative vessel walls, cardiac and conduction tissue, pulmonary epithelium, alveolar exchange, and lymphoid tissue zones with named cell and surface targets.
+DIG-ORAL-UPPER	A06	anatomy		Oral and upper digestive tract	Oral cavity, salivary glands and ducts, pharynx and oesophagus.
+DIG-STOMACH	A06	anatomy		Stomach and duodenum	Gastric regions, junctions, pylorus, duodenal segments, wall layers and cutaways.
+DIG-INTESTINE	A06	anatomy		Intestinal tract	Jejunum, ileum, colon, appendix, rectum, anal canal, mesentery and mucosal scale.
+DIG-LIVER-BILE	A06	anatomy		Liver, gallbladder and biliary ducts	Liver segments, porta hepatis, major portal and hepatic channels, gallbladder and continuous intra/extrahepatic duct lumens.
+DIG-PANCREAS	A06	anatomy		Pancreas and duct system	Head, uncinate, body, tail, main/accessory ducts, ampulla and endocrine/exocrine cross-scale bindings.
+DIG-ENTERIC	A06	integration	DIG-STOMACH,DIG-INTESTINE	Enteric plexuses and digestive motility	Named plexuses, peristalsis and digestive wall interactions with scoped evidence.
+TISSUE-DIGESTIVE	A06	anatomy	FOUND-EVIDENCE	Adult digestive and exocrine tissue scenes	Author regional gastrointestinal walls, mucosa, hepatic tissue, duct epithelium, salivary and pancreatic exocrine units. Bind cell and tissue positions to exact anatomical leaves.
+NEURO-BRAIN	A07	anatomy		Brain and cranial neuroanatomy	Brain lobes, nuclei, cerebellum, brainstem, ventricles, named tracts and sectional landmarks.
+NEURO-SPINAL	A07	anatomy		Spinal cord and roots	Cord segments, meninges, spinal roots, cauda equina and foraminal interface IDs.
+NEURO-PERIPHERAL	A07	anatomy		Peripheral nerves and plexuses	Cranial nerves, autonomic pathways, plexuses, peripheral nerves, ganglia and terminal landmarks.
+NEURO-CSF	A07	integration	NEURO-BRAIN,NEURO-SPINAL	CSF paths and tissue clearance	CSF spaces and documented routes; label evidence and uncertainty for glymphatic teaching models.
+SENSE-EYE	A07	anatomy		Eye and visual pathways	Eyeball, chambers, lens, retina, ocular muscles, lacrimal structures and reference-scale detail.
+SENSE-EAR	A07	anatomy		Ear, auditory and vestibular apparatus	External/middle/inner ear, ossicles, membranes, cochlea, vestibule, canals and motion teaching geometry.
+SENSE-CHEMICAL	A07	anatomy		Chemosensory and other sensory interfaces	Olfactory epithelia, taste, skin receptors and qualified endocannabinoid signalling links.
+TISSUE-NEUROSENSORY	A07	anatomy	FOUND-EVIDENCE	Adult neural and sensory tissue scenes	Author regional nervous tissue and representative neural, glial, retinal, cochlear and chemosensory structures with morphology and location evidence.
+URO-KIDNEY	A08	anatomy		Renal anatomy and collecting system	Renal vessels, cortex, medulla, pyramids, renal pelvis, calyces, collecting ducts and nephron scale.
+URO-LOWER	A08	anatomy		Ureters, bladder and urethra	Patent ureters, bladder layers, ureteric orifices and sex-appropriate urethral interfaces.
+REPRO-MALE	A08	anatomy		Male reproductive structures	Testes, epididymides, vasa, prostate, glands, ducts and external structures by documented anatomy.
+REPRO-FEMALE	A08	anatomy		Female reproductive structures	Ovaries, tubes, uterus, cervix, vagina, external anatomy, mammary tissues and duct network.
+ENDO-GLANDS	A08	anatomy		Endocrine glands	Pituitary, pineal, thyroid and parathyroids, adrenal glands with tissue regions and relevant interfaces.
+TISSUE-UROGENITAL-ENDOCRINE	A08	anatomy	FOUND-EVIDENCE	Adult urinary, reproductive and endocrine tissue scenes	Author representative nephron units, urothelium, sex-applicable reproductive tissues, mammary units and endocrine zones. Bind exact tissue positions, stage applicability and named cells.
+VAR-REFERENCE	A09	evidence		Biological reference variation	Record evidence-backed continuous dimensions, anatomy configurations, adult and developmental applicability, sampling gaps and review needs.
+VAR-ADIPOSE	A09	anatomy		Adipose distributions	Subcutaneous and visceral depots and documented distribution variants with scaling and containment.
+VAR-BONE-JOINT	A09	anatomy	AX-LUMBAR	Axial and appendicular variants	Feature-based size, configuration, alignment and movement variants bound to quantitative sources.
+VAR-ORGAN-DUCT	A09	anatomy	DIG-LIVER-BILE,DIG-PANCREAS	Organ, gland and duct variants	Independent branch/topology variants, calibre changes and disease states linked to verified affected elements.
+VAR-CONDITIONS	A09	integration		Scoped clinical anatomy lessons	Clinical visual states for injury, inflammation, narrowing, structural differences and lesions with exact semantic targets and expert review.
+ADULT-MALE	A10	integration	ADULT-FRAMES,REPRO-MALE,VAR-REFERENCE	Adult male reference assembly	Stream exact region/element versions, reviewed frame, organ and joint integration, profile and clinical coverage.
+ADULT-FEMALE	A10	integration	ADULT-FRAMES,REPRO-FEMALE,VAR-REFERENCE	Adult female reference assembly	Stream exact region/element versions, reviewed frame, nonpregnant pelvic registration and profile coverage.
+DEV-STAGES	P01	evidence	FOUND-IDS,FOUND-EVIDENCE	Developmental stage ledger	Separately resolve Carnegie morphology, gestational age, postfertilization age, age uncertainty and modality.
+MATERNAL-BASE	P02	anatomy	AX-PELVIS-BASE,REPRO-FEMALE	Maternal baseline and pregnancy pelvis	Maternal-organ frames, uterine layers, pelvic boundaries, floor and structural interfaces.
+MATERNAL-STAGES	P02	anatomy	MATERNAL-BASE,DEV-STAGES	Maternal changes through pregnancy	Evidence-backed stage examples for uterine, cervical, pelvic, organ, breast, circulatory and other relevant changes.
+MATERNAL-POSTPARTUM	P02	anatomy	MATERNAL-BASE,DEV-STAGES	Postpartum maternal states	Candidate anatomy of uterine involution, pelvic and breast changes and reviewed time intervals.
+EMBRYO-01-06	P03	anatomy	DEV-STAGES	Carnegie stages 01–06	Independent staged packages for admitted early developmental structures and membranes.
+EMBRYO-07-13	P03	anatomy	DEV-STAGES	Carnegie stages 07–13	Independent stages showing admitted axis, folding, germ layers, early nervous and cardiac structures.
+EMBRYO-14-18	P03	anatomy	DEV-STAGES	Carnegie stages 14–18	Independent stages showing organ primordia, somites, craniofacial and limb morphology.
+EMBRYO-19-23	P03	anatomy	DEV-STAGES	Carnegie stages 19–23	Independent stages showing region-level organogenesis and late embryonic anatomy.
+FETAL-EARLY	P04	anatomy	DEV-STAGES	Early fetal structural anchors	Separately staged body, cranial, musculoskeletal and organ morphology with source years and age basis.
+FETAL-MID	P04	anatomy	DEV-STAGES	Midgestation structural anchors	Independent scale-calibrated body and organ states with per-element provenance and growth correspondence.
+FETAL-LATE	P04	anatomy	DEV-STAGES	Late and near-term fetal anchors	Independent reviewed ages and anatomical structures, sex applicability and limits of interpolation.
+FETAL-ORGAN-SCALES	P04	anatomy	DEV-STAGES	Fetal organ, tissue and cell scales	Developmental organ-specific morphology of each system, tissue layers and representative cell-scale anchors.
+DEV-TERM-PLACENTA-CORD	P05	anatomy		Term placenta and cord study	Representative term placenta, fetal and maternal surfaces, cord and separately identified three vessel pathways.
+DEV-PLACENTAL-STAGES	P05	anatomy	DEV-STAGES	Immature placenta and attachment stages	Placental morphogenesis, chorion, amnion, decidua and cord attachment across admitted ages.
+DEV-PLACENTAL-MICRO	P05	anatomy	DEV-TERM-PLACENTA-CORD	Placental tissue and exchange interfaces	Chorionic villi, intervillous spaces and separation of circulation paths across scales.
+DEV-GROWTH	P06	integration	FETAL-EARLY,FETAL-MID,FETAL-LATE	Verified fetal growth correspondence	Link admitted anchors element by element and surface discrete states when continuous morphing lacks evidence.
+DEV-MOTION	P07	integration	FETAL-LATE,DEV-TERM-PLACENTA-CORD	Fetal movement and circulation	Separate motion and physiology examples with explicit age, boundary conditions, flow evidence and clinical review.
+DEV-BIRTH	P07	integration	MATERNAL-STAGES,FETAL-LATE,DEV-TERM-PLACENTA-CORD	Birth and transition lessons	Presentation, birth interfaces, cord and placental events, neonatal transition and postpartum receiver anatomy.
+DEV-VARIANTS	P07	integration	DEV-STAGES,VAR-REFERENCE	Developmental variation lessons	Scoped variants and conditions with sufficient age, maternal or fetal applicability and qualified review.
+DEV-ASSEMBLY	P08	integration	DEV-GROWTH,MATERNAL-STAGES,DEV-PLACENTAL-STAGES	Pregnancy visitor assembly	Stream maternal, embryo/fetus, placental and cord packages by admitted context with stage and separate playback time.
+DEV-RELEASE	P09	release	DEV-ASSEMBLY,DEV-VARIANTS,DEV-BIRTH	Developmental review and release audit	Reconcile every stage, applicable leaf and transition against both technical and qualified release evidence.
+RT-STREAM	R01	integration		Per-element streaming, fallback and versioning	Resolve exact geometry and provenance members, digest checks, missing cases and desktop/web performance.
+RT-FIELD	R01	platform	FOUND-FIELD	Field-only viewer integration	Verify actual field rendering, detail selection and aperture-preserving fallback behavior.
+RT-ACTIONS	R02	integration	RT-STREAM,FOUND-LEDGER	Typed VibeScript anatomy controls	Resolve fragment, stage, section, motion, variant and evidence actions by stable element and state.
+RT-MOTION	R03	integration	RT-ACTIONS	General anatomy motion and flow controls	Mapped joint, physiology and timeline controls, pause, reset and constraint/clearance receipts.
+RT-CUTAWAYS	R04	integration	RT-ACTIONS	Cutaways, picking and biological scale	Registered sagittal/coronal/oblique cuts, material/tissue depth, stable target picking and cell-to-system selection.
+RT-MATERIALS	R04	integration	FOUND-EVIDENCE	Tissue appearance and detail	Author Synth tissue appearance and scale-dependent detail, including registered EMF companions for spectral views. Verify exact field-mode colour in native and visitor captures with absent or displaced companion controls across bone, soft tissue, vessel and transparent tissue.
+RT-PROFILES	R05	integration	RT-ACTIONS,VAR-REFERENCE	Variant and growth selectors	Independent control of anatomy settings, body/stage selection, profile scaling and movement/growth times.
+RT-CONDITIONS	R06	integration	RT-ACTIONS,FOUND-LEDGER	Condition and evidence interaction	Select disease state, landmarks and region; drive reviewed highlights, pointers, animations and source views.
+RT-PERSONAL	R05	future		Future owner-only personal anatomy	Private measurement/scan-derived fits and overrides excluded from shared bundles, export indexes and telemetry.
+RT-RELEASE	R07	release	RT-FIELD,RT-MOTION,RT-CUTAWAYS,RT-MATERIALS,RT-PROFILES,RT-CONDITIONS	Visitor technical acceptance	Browser and host release checks for scope, motion, sectioning, LOD, streaming budgets and accessibility.
+PILOTS	X01	integration	AX-CRANIOVERTEBRAL,DIG-LIVER-BILE,DEV-STAGES,DEV-TERM-PLACENTA-CORD	Three teaching acceptance pilots	Prove actual field and visitor workflows for cervical motion, organ cutaway and one evidenced growth interval.
+ATLAS-COVERAGE	X02	release	ADULT-MALE,ADULT-FEMALE,DEV-RELEASE,RT-RELEASE,PILOTS	Whole-atlas coverage proof	Reconcile all applicable structures, compartments, systems, clinical states, variants, sex applicability and developmental stages.
+ATLAS-RELEASE	X03	release	ATLAS-COVERAGE	Reviewed anatomy education release	Accept only defined scope with attributable clinical, anatomy, developmental, provenance and runtime verification.

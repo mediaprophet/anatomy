@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cervical spine · Qualia review</title>
+<style>
+  :root {color-scheme: dark; font: 16px system-ui, sans-serif; background: #13191c; color: #edf0ed}
+  body {margin: 0 auto; max-width: 75rem; padding: 1.4rem;}
+  h1 {font-size: clamp(1.45rem, 3vw, 2.2rem); margin: 0 0 1rem;}
+  form {display: flex; flex-wrap: wrap; align-items: end; gap: .85rem; margin-bottom: 1rem;}
+  label {display: grid; gap: .38rem; font-size: .9rem;}
+  select, button {font: inherit; color: inherit; border: 1px solid #627375; background: #273236; padding: .45rem .64rem; border-radius: .25rem;}
+  input {accent-color: #8bc4c2; min-height: 2.1rem;}
+  canvas {display: block; width: 100%; height: clamp(22rem, 65vh, 54rem); background: #1d282d; border-radius: .3rem; touch-action: none;}
+  aside, output {color: #c4d4d3;}
+  aside {display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .88rem; margin: .7rem 0;}
+  output {font-variant-numeric: tabular-nums; min-width: 10em;}
+  :focus-visible {outline: 2px solid #b1ded8; outline-offset: 2px;}
+</style>
+<main>
+  <h1>Cervical spine</h1>
+  <form id="controls" aria-label="Cervical motion" autocomplete="off">
+    <label>Motion<select id="motion"><option value="flexion">Flexion / extension</option><option value="rotation">Axial rotation</option><option value="bending">Lateral bending</option></select></label>
+    <label>Joint<select id="joint"><option value="all">C1–C7 chain</option></select></label>
+    <label>Position<input id="position" type="range" min="-100" max="100" step="1" value="0"></label>
+    <label>View<select id="view"><option value="oblique">Oblique</option><option value="front">Anterior</option><option value="side">Lateral</option></select></label>
+    <button type="button" id="play">Play</button>
+    <button type="button" id="reset">Neutral</button>
+    <output id="pose">Neutral</output>
+  </form>
+  <canvas id="cervical-canvas" aria-label="Qualia rendering of seven cervical vertebrae"></canvas>
+  <aside><span id="status" role="status">Loading the cervical assets</span><span>Illustrative joint motion. Drag to orbit.</span></aside>
+</main>
+<script type="module" src="./cervical-viewer.mjs"></script>
+</html>

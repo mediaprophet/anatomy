@@ -1,0 +1,16 @@
+# C1 and C2 modeling reference prompt
+
+Generated with the built-in ImageGen tool for a visual comparison experiment. This image is an illustrative reference. BoneHub's CT-derived material is the geometry reference.
+
+- [Generated reference sheet](../../working/medical-atlas/modeling-reference/c1-c2-ai-reference-v1.png)
+- CT-derived source, male C1 [three-quarter view](../../working/medical-atlas/pilot-review/three-quarter-view-assumed.png)
+- CT-derived source, male C2 [three-quarter view](../../working/medical-atlas/source-c2-native-review/three-quarter-view-assumed.png)
+- [Interactive cutaways from the sampled fields](../../working/medical-atlas/cervical-cutaways.html)
+
+The sheet gets the broad forms across: the C1 ring with its lateral openings, and the C2 body, dens, and canal. It exaggerates symmetry and regularizes the lateral openings and facets compared with the segmented source. Its C2 superior panel has a long, single posterior tip; the CT-derived C2 shows an indented, two-lobed posterior tip in oblique view. The rendered viewpoints and magnifications are not calibrated to each other, so this visual review sets no geometric tolerances.
+
+Reuse generated plates to identify what must be scrutinized, choose section planes, and brief authors on missed features. Fit fields and landmark coordinates against the admitted specimen evidence. Retest the C1 apertures and the C2 dens, facets, and posterior contour in physical coordinates. Generated illustrations cannot establish that the openings survive in the field or provide evidence for joint clearance, motion limits, or a condition.
+
+## ImageGen prompt
+
+Generate one scientific-educational anatomy MODELING REFERENCE SHEET, not an anatomical specimen, landscape 3:2, six panels in two rows of three. A medical atlas team will use this as a checklist during 3D modeling of normal adult human C1 and C2, then compare it against CT segmentation. Draw a consistent neutral ivory bone specimen on a matte slate background with soft lighting, no decorative graphics. Top row has isolated C1 atlas in three matched views: superior, anterior, left oblique. Bottom row has isolated C2 axis in exactly the same views and visual scale. Put only these short clean row and column labels: “C1 ATLAS”, “C2 AXIS”, “SUPERIOR”, “ANTERIOR”, “LEFT OBLIQUE”. Use anatomical orientation rather than mirrored variants. C1 has an anterior arch and posterior arch, a true central vertebral foramen open through the ring, paired lateral masses with superior facets, paired lateral transverse foramina, and no vertebral body or projecting spinous process. The posterior arch and anterior arch have different contour and proportions. C2 has a separate massive anterior body, a superior midline dens rising from it, paired superior articular process surfaces adjacent to the dens, a patent vertebral canal posterior to body/dens, paired transverse foramina, laminae and a posterior spinous process. C2 does not have a free-standing anterior ring arch resembling C1. Never fuse the two bones or show an extra specimen, cut bone, nerves, discs, pathology, or tissue. Keep edges clear and entirely in frame. Give visual priority to whether openings are patent, and to the position of the dens and facets. Do not add arrows, measurements, scale bars, biological-sex markers, or claims of scan accuracy.

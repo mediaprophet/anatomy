@@ -1,4 +1,17 @@
-# Third-party reference packs are over GitHub's file limit and are not the authored atlas.
+# Third-party reference packs and offline multi-gigabyte HMC archive containers are over GitHub's file/pack limits and remain local.
 distribution/containers/anatomy-atlas.hmc
 distribution/containers/*.poet-source.lock
 distribution/members/atlas-master/
+distribution/medical-atlas/**/*.hmc
+
+# Local working scratch and agent runtime directories (sealed release artifacts are promoted to distribution/medical-atlas/).
+/.grok/
+/.synth/
+/working/
+
+# Copyright (c) 2026 Timothy Charles Holborn · CC BY-NC-ND 4.0 https://creativecommons.org/licenses/by-nc-nd/4.0/
+__pycache__/
+*.pyc
+
+# Derived from the pinned QualiaDB runtime source by web/build-portal.py.
+/web/qualia-runtime/

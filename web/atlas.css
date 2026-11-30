@@ -1,0 +1,220 @@
+/* Copyright (c) 2026 Timothy Charles Holborn · CC BY-NC-ND 4.0 · https://creativecommons.org/licenses/by-nc-nd/4.0/ */
+:root {
+  color-scheme: light;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  color: #1d3136;
+  background: #f7f7f3;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: #125b61;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b47635;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+header,
+main,
+footer {
+  width: min(76rem, 94%);
+  margin: auto;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #c8d2ce;
+}
+header a {
+  text-decoration: none;
+  font-weight: 650;
+}
+.brand {
+  font-family: Georgia, serif;
+  color: #243a3c;
+  font-size: 1.35rem;
+}
+main {
+  padding: 2.2rem 0;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  line-height: 1.08;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  margin: 0.2rem 0 1rem;
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: 1.65rem;
+}
+p {
+  line-height: 1.55;
+}
+footer {
+  padding: 1.5rem 0;
+  border-top: 1px solid #c8d2ce;
+  font-size: 0.86rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 3rem;
+}
+.hero img {
+  display: block;
+  width: 100%;
+  max-height: 28rem;
+  object-fit: contain;
+  background: #999;
+}
+.hero figure {
+  margin: 0;
+}
+.hero figcaption,
+dt,
+label,
+.muted {
+  color: #486260;
+  font-size: 0.89rem;
+}
+.hero figcaption {
+  margin-top: 0.5rem;
+}
+.action {
+  display: inline-block;
+  color: white;
+  background: #155454;
+  padding: 0.7rem 1rem;
+  border-radius: 0.2rem;
+  text-decoration: none;
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  border-top: 1px solid #c8d2ce;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+}
+.links a {
+  display: block;
+  margin: 0.7rem 0;
+}
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  gap: 1.5rem;
+}
+.viewer h1 {
+  font-size: 2rem;
+}
+.controls label {
+  display: block;
+  margin: 0.65rem 0;
+}
+.controls select,
+.controls input {
+  display: block;
+  width: 100%;
+  padding: 0.45rem;
+  background: #fff;
+  color: #193c40;
+  border: 1px solid #a4b9b5;
+  border-radius: 0.2rem;
+}
+.controls dd {
+  margin: 0.2rem 0 0.65rem;
+  overflow-wrap: anywhere;
+  font-size: 0.89rem;
+}
+.controls code {
+  font-size: 0.82rem;
+}
+#stage {
+  position: relative;
+  min-width: 0;
+}
+canvas,
+#degraded-preview {
+  display: block;
+  width: 100%;
+  height: clamp(22rem, 61vh, 44rem);
+  object-fit: contain;
+  background: #999;
+}
+canvas {
+  touch-action: none;
+}
+.degraded-2d #view {
+  display: none;
+}
+#degraded {
+  margin: 0;
+}
+figcaption,
+#status {
+  margin: 0.5rem 0;
+}
+.controls button {
+  padding: 0.45rem 0.8rem;
+}
+#status {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .hero,
+  .viewer {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  main {
+    padding-top: 1.25rem;
+  }
+  .hero img {
+    max-height: 18rem;
+  }
+  .viewer .controls {
+    display: contents;
+  }
+  .viewer .controls h1,
+  .viewer .filters {
+    grid-row: auto;
+  }
+  .viewer #stage {
+    grid-row: 3;
+  }
+  .viewer dl {
+    margin-top: 0;
+  }
+  canvas,
+  #degraded-preview {
+    height: 42vh;
+  }
+}

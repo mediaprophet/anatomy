@@ -1,0 +1,65 @@
+import "vibe:0.3/nquin" as nquin;
+requires [capability("capability.invoke")];
+
+let parity = nquin.wire.compute_wire_parity([116, 114, 97, 99, 104]);
+
+// Adult trachea CAD: C-ring tube with carina split.
+// Y-up, +Z anterior, +X patient left, centimetres.
+// Do not use compile_vertebrate_anatomy_10d.
+
+let tube_p = capability.invoke("hypermedia.locus.construct", { shape: "circle", radius: 1.05, segments: 20 });
+let tube = capability.invoke("hypermedia.manifold.extrude", {
+    profile: tube_p,
+    path: [
+        [0.0000, 8.0000, 0.0000],
+        [0.0000, 4.0000, 0.1500],
+        [0.0000, 0.0000, 0.2500],
+        [0.0000, -3.5000, 0.2000]
+    ],
+    caps: true
+});
+let br_p = capability.invoke("hypermedia.locus.construct", { shape: "circle", radius: 0.72, segments: 16 });
+let br_l = capability.invoke("hypermedia.manifold.extrude", {
+    profile: br_p,
+    path: [
+        [0.0000, -3.5000, 0.2000],
+        [1.6000, -5.2000, 0.6000],
+        [3.2000, -6.8000, 1.1000]
+    ],
+    caps: true
+});
+let br_r = capability.invoke("hypermedia.manifold.extrude", {
+    profile: br_p,
+    path: [
+        [0.0000, -3.5000, 0.2000],
+        [-1.4000, -5.0000, 0.5000],
+        [-2.8000, -6.4000, 0.9000]
+    ],
+    caps: true
+});
+
+let organ = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+    title: "Adult trachea",
+    parts: [
+        { key: "trachea", mesh: tube, color: [0.88, 0.80, 0.72, 1.0], roughness: 0.48, metallic: 0.02 },
+        { key: "bronchus_left", mesh: br_l, color: [0.86, 0.78, 0.70, 1.0], roughness: 0.42, metallic: 0.02 },
+        { key: "bronchus_right", mesh: br_r, color: [0.86, 0.78, 0.70, 1.0], roughness: 0.42, metallic: 0.02 }
+    ]
+});
+
+let emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-8.0, -10.0, -8.0],
+    voxel_size: 0.8,
+    grid_dims: [2, 2, 2],
+    epoch_s: 1700000000.0,
+    sources: [
+        { position: [0.0, 0.0, 0.0], e_amplitude: [300.0, 40.0, 80.0], wavelength_nm: 600.0, phase: 0.0, stokes: [0.15, 0.0, 0.0] }
+    ]
+});
+
+let mut asset = {files: [
+    {key: "trachea.10d", resource: organ.container_10d},
+    {key: "trachea.emf", resource: emf},
+    {key: "trachea_turnaround.png", resource: organ.turntable_png},
+    {key: "trachea_blueprint.svg", resource: organ.blueprint_svg}
+]};

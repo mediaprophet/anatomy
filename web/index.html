@@ -1,38 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- Copyright (c) 2026 Timothy Charles Holborn · CC BY-NC-ND 4.0 · https://creativecommons.org/licenses/by-nc-nd/4.0/ -->
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Qualia Anatomy</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body { font-family: sans-serif; margin: 2rem auto; max-width: 42rem; line-height: 1.5; color: #14211d; background: #f4faf7; }
-    a { color: #0f6e56; }
-    code { font-size: 0.92em; }
-  </style>
-</head>
-<body>
-  <h1>Qualia Anatomy</h1>
-  <p><a href="demo.html?lane=working-master&amp;part=heart">Open the part demo</a>. Default is the working heart master. Use the Lane control to compare working CAD and the published package. The demo is QualiaPortal-only: it loads <code>.10d</code> (SRD1/UV01) and the sibling <code>.emf</code> (Q42EMF64 field values). A 2D PNG is a labeled degraded fallback when GPU is unavailable, not the official painter.</p>
-  <p>Research lives in <code>master/</code>. Shipped files live in <code>distribution/</code>. The <code>.hmc</code> is the container around those files.</p>
-  <h2>Distribution</h2>
-  <ul>
-    <li><a href="../distribution/manifest.json">Manifest</a></li>
-    <li><a href="../distribution/containers/human-welfare.hmc">human-welfare.hmc</a></li>
-    <li><a href="../distribution/members/human/">Welfare member files</a></li>
-    <li><a href="../distribution/containers/anatomy-atlas.hmc">anatomy-atlas.hmc</a> — master male and female reference atlas</li>
-    <li><a href="../distribution/members/atlas-master/">Atlas member files</a></li>
-  </ul>
-  <h2>Master</h2>
-  <ul>
-    <li><a href="../master/research/sources.md">Sources for the atlas</a></li>
-    <li><a href="../master/research/modelling-requirements.md">Modelling requirements</a></li>
-    <li><a href="../master/knowledge/system-map.json">17-system map</a></li>
-    <li><a href="../master/production/human_anatomy.vibe">VibeScript for the welfare bodies</a></li>
-    <li><a href="../master/production/human_atlas.vibe">VibeScript for the fetched organ pack</a></li>
-    <li><a href="../master/production/human_authored.vibe">VibeScript for the Synth-authored parts</a></li>
-    <li><a href="../distribution/containers/anatomy-authored.hmc">anatomy-authored.hmc</a></li>
-    <li><a href="../distribution/members/authored/">Authored part files</a></li>
-  </ul>
-  <p>GitHub Pages for this branch serves the repository root. This page is <code>/web/</code>.</p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qualia Anatomy · Wave 84</title>
+    <link rel="stylesheet" href="./atlas.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./index.html">Qualia Anatomy</a
+      ><a href="./demo.html">Atlas viewer</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="muted">Medical atlas · Wave 84</p>
+          <h1>105-Job Clinical-Grade Human Anatomy Atlas</h1>
+          <p>
+            Explore the reviewed anatomy across 17 systems and prenatal
+            development. Sixty-four jobs include a regional detail preparation
+            alongside the full-system primary.
+          </p>
+          <a
+            class="action"
+            href="demo.html?lane=medical-atlas&amp;job=CARD-HEART"
+            >Explore the heart in 3D</a
+          >
+          <p class="muted">
+            Engineering release. Qualified clinical review is pending.
+          </p>
+        </div>
+        <figure>
+          <img
+            src="../distribution/medical-atlas/packages/adult-four-chamber-heart-atrial-ventricular-septum-and-valvular-annuli-skl2-r2/preview/three-quarter-view-assumed.png"
+            alt="Three-quarter view of the native cardiac preparation"
+          />
+          <figcaption>Heart · CARD-HEART · native package preview</figcaption>
+        </figure>
+      </section>
+      <section class="links">
+        <div>
+          <h2>Anatomy</h2>
+          <a href="../master/knowledge/system-map.json">17 anatomical systems</a
+          ><a href="demo.html?lane=medical-atlas&amp;job=ATLAS-COVERAGE"
+            >System coverage index</a
+          ><a href="demo.html?lane=medical-atlas&amp;job=DEV-RELEASE"
+            >Prenatal development · CS01–CS23 and GA09–GA40</a
+          >
+        </div>
+        <div>
+          <h2>Personal anatomy</h2>
+          <a href="demo.html?lane=medical-atlas&amp;job=RT-PERSONAL"
+            >Personal Sanctuary Biological Dyad</a
+          ><a href="demo.html?lane=medical-atlas&amp;job=RT-CONDITIONS"
+            >Wellfair Epistemic Scoring</a
+          >
+        </div>
+        <div>
+          <h2>Release files</h2>
+          <a
+            href="../distribution/medical-atlas/distribution-active-release.json"
+            >Package inventory and SHA-256 digests</a
+          ><a href="../distribution/medical-atlas/queue.q42"
+            >Sealed Wave 84 queue</a
+          ><a href="../distribution/manifest.json">Distribution manifest</a
+          ><a href="demo.html?lane=published">Legacy published parts</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      © 2026 Timothy Charles Holborn ·
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/"
+        >CC BY-NC-ND 4.0</a
+      >
+    </footer>
+  </body>
 </html>

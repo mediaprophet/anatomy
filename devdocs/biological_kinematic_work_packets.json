@@ -1,0 +1,427 @@
+{
+  "schema": "qualia-anatomy-scoped-work-packets/v2",
+  "version": "2026-11-15.1",
+  "governing_specification": "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+  "role_routing_reference": "C:\\github\\ecopunk\\docs\\planning\\implementation-agent-roles.json",
+  "scope": "Universal Biological Structural, Kinematic, Densitometric & Morphological Calibration Framework across QualiaDB, Etalon, Hypermedia-Production, Synth, Poet, and Anatomy.",
+  "swarm_policy": {
+    "max_parallel_workers_per_wave": 4,
+    "coordinator_slots": 1,
+    "canonical_shared_mutations_owner": "Coordinator owns shared Cargo.toml / crate-root lib.rs / mod.rs registrations, preimage/postimage hash reconciliation, and all serial Cargo check/nextest runs between waves.",
+    "worker_workspace_default": "share",
+    "reviewer_workspace_default": "inherit",
+    "pricing_and_routing_note": "Assign flash_lite (gpt-6-luna medium) to declarative SHACL/RDF/fixture packets; assign flash (gpt-6-luna high) to bounded binary structs and closed-form calculators; assign pro (gpt-6.1-sol high) to zero-heap PGA/SO(3) math, NRICP co-calibration, WGSL compute kernels, and independent technical review; reserve gpt-6-astra for unresolved cross-crate architectural escalations."
+  },
+  "roles": [
+    {
+      "id": "inventory_shacl",
+      "subagent_model": "flash_lite",
+      "swarm_model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "workspace": "share",
+      "scope": "Declarative SHACL/Turtle shapes, N3 ontology vocabularies, q42m:* observation method IRIs, and test fixtures."
+    },
+    {
+      "id": "bounded_tools",
+      "subagent_model": "flash",
+      "swarm_model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "workspace": "share",
+      "scope": "Fixed-layout #[repr(C, align(64))] records (M64BioTissueRecord), published closed-form clinical/biomechanical calculators, and deterministic NQuin emission."
+    },
+    {
+      "id": "cooperative_records",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "workspace": "share",
+      "scope": "Cross-module bridges between wellfare-core (observations, clinical lifecycle, age/sex/endocrine continuum) and qualia-cooperative-core (EvidencedAssertion) preserving SensitivityClass privacy."
+    },
+    {
+      "id": "engine_integration",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "workspace": "share",
+      "scope": "Zero-heap .10d SKL2 containers, Quaternion Swing-Twist reach cones, 3-stage SSDM + NRICP + Harmonic/TPS co-calibration, WGSL Regimes I-IV solvers, and coupled mobility/fracture-risk evaluators."
+    },
+    {
+      "id": "language_runtime",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "workspace": "share",
+      "scope": "VibeScript aura/pulse neuromuscular compilation and asset-production-vibe morphism wiring."
+    },
+    {
+      "id": "authoring_tools",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "workspace": "share",
+      "scope": "Poet / Webizen Studio interactive 3D Epistemic, Densitometry, and Mobility/Fracture-Risk viewport lenses."
+    },
+    {
+      "id": "independent_review",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "workspace": "inherit",
+      "scope": "Read-only independent audit of worker diffs, boundary/negative tests, zero-heap invariants, and 42 MB container gates."
+    }
+  ],
+  "waves": [
+    {
+      "wave": 1,
+      "name": "Foundation: Epistemic NQuins, SHACL Ontology, Deterministic Calculators & .m64 Mode 0x05 Codec",
+      "parallel_packets": ["BIO-WP-01", "BIO-WP-02", "BIO-WP-03", "BIO-WP-04"],
+      "coordinator_gate": "Verify disjoint file diffs, register bio_tissue_record in m64_matter/mod.rs, and run serial cargo test on qualia-cooperative-core, qualia-core-db (m64_matter & medical_computing), and qualia-seal-10d."
+    },
+    {
+      "wave": 2,
+      "name": "Bridges & Topologies: wellfare-core Densitometry/Endocrine Bridge, .10d SKL2 & Swing-Twist Reach Cones",
+      "parallel_packets": ["BIO-WP-05", "BIO-WP-06", "BIO-WP-07"],
+      "coordinator_gate": "Verify disjoint file diffs, wire wellfare-core/src/anatomy/mod.rs exports, and run serial cargo test on wellfare-core, qualia-core-db (skeletal_section & fauna_rig), etalon-render (ik_motor), and asset-production-vibe (joint_rom)."
+    },
+    {
+      "wave": 3,
+      "name": "Calibration & Solvers: 3-Stage SSDM/NRICP Co-Calibration, WGSL Regimes I-IV & Coupled Mobility/Fracture Evaluator",
+      "parallel_packets": ["BIO-WP-08", "BIO-WP-09", "BIO-WP-10"],
+      "coordinator_gate": "Verify disjoint file diffs, wire etalon-render/src/skeletal/mod.rs exports, and run serial cargo test on wellfare-core, qualia-core-db, and etalon-render."
+    },
+    {
+      "wave": 4,
+      "name": "Authoring & Masters: VibeScript aura/pulse, C:\\github\\anatomy Master Assembly, Poet Lenses & Independent Review",
+      "parallel_packets": ["BIO-WP-11", "BIO-WP-12"],
+      "coordinator_gate": "Run independent_review audit across all 12 packets, verify deterministic SHA-256 .hmc/.10d/.m64 seals, and run serial cargo nextest across affected crates."
+    }
+  ],
+  "packets": [
+    {
+      "id": "BIO-WP-01",
+      "wave": 1,
+      "title": "Complete EvidencedAssertion NQuin Compilation & 4-Axis Temporal Decay",
+      "role": "bounded_tools",
+      "subagent_model": "flash",
+      "swarm_model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Single-file scope in qualia-cooperative-core with deterministic predicate hashing and closed-form exponential half-life decay.",
+      "workspace": "share",
+      "depends_on": [],
+      "owned_files": [
+        "C:\\github\\qualiaDB\\crates\\qualia-cooperative-core\\src\\contextual_evidence.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\qualiaDB\\crates\\qualia-cooperative-core\\src\\contextual_assertion.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-cooperative-core\\src\\record.rs"
+      ],
+      "deliverables": [
+        "Add 7-tier EpistemicDerivationMode, ObservationMethodClass (q42m:*), ObserverRole, and TemporalStabilityClass.",
+        "Add recorded_at, extracted_at, reported_method_iri, inference_formula_iri, observer_role, and stability_class to EvidenceDetail.",
+        "Fix EvidenceDetail::compile_to_quins() so observed_at, recorded_at, extracted_at, valid_during, uncertainty, media_region, observer_role, derivation_mode, inference_formula_iri, reported_method_iri, and stability_class are all emitted as NQuins.",
+        "Implement compute_freshness_weight() and unit tests verifying zero dropped fields."
+      ],
+      "swarm_brief": "@wp01-epistemic You own C:\\github\\qualiaDB\\crates\\qualia-cooperative-core\\src\\contextual_evidence.rs. Implement BIO-WP-01 per Sections 4, 9.1, and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md: add the 7-tier EpistemicDerivationMode, ObservationMethodClass, ObserverRole, and TemporalStabilityClass; fix compile_to_quins() so all temporal, uncertainty, media_region, and derivation fields emit deterministic 48-byte NQuins; add compute_freshness_weight() and unit tests."
+    },
+    {
+      "id": "BIO-WP-02",
+      "wave": 1,
+      "title": "SHACL Shapes, q42m:* Observation Method Taxonomy & Densitometry Ontology",
+      "role": "inventory_shacl",
+      "subagent_model": "flash_lite",
+      "swarm_model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "cost_vs_complexity_rationale": "Declarative RDF/Turtle/SHACL authoring in C:\\github\\anatomy with zero Rust build overhead.",
+      "workspace": "share",
+      "depends_on": [],
+      "owned_files": [
+        "C:\\github\\anatomy\\master\\knowledge\\shapes.shacl",
+        "C:\\github\\anatomy\\master\\knowledge\\shapes\\radlex-anatomy.shacl.ttl",
+        "C:\\github\\anatomy\\master\\knowledge\\shapes\\dicom-healthcare.shacl.ttl",
+        "C:\\github\\anatomy\\master\\knowledge\\shapes\\epistemic-densitometry.shacl.ttl"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\anatomy\\master\\knowledge\\shapes.shacl"
+      ],
+      "deliverables": [
+        "Author epistemic-densitometry.shacl.ttl and update shapes.shacl for the 7-tier epistemic lattice, q42m:* observation methods, 4-axis timestamps, coupled Swing-Twist reach cones, and dens:* / bio:* bone, muscle, age, sex, and endocrine predicates."
+      ],
+      "swarm_brief": "@wp02-shacl You own C:\\github\\anatomy\\master\\knowledge\\shapes.shacl and C:\\github\\anatomy\\master\\knowledge\\shapes\\*.ttl. Implement BIO-WP-02 per Sections 4, 5, and 9.1 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md: create epistemic-densitometry.shacl.ttl and update shapes.shacl to enforce mandatory observation method, phenomenonTime, observerRole, derivation links, Swing-Twist cones, and densitometric unit constraints."
+    },
+    {
+      "id": "BIO-WP-03",
+      "wave": 1,
+      "title": "Deterministic Bone Densitometry, Muscle Quality & Mobility Calculators",
+      "role": "bounded_tools",
+      "subagent_model": "flash",
+      "swarm_model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Closed-form published biomechanical and clinical equations in a single module with strict input validation.",
+      "workspace": "share",
+      "depends_on": [],
+      "owned_files": [
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\specialized_libs\\medical_computing\\clinical_formulas.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\specialized_libs\\medical_computing\\clinical_formulas.rs"
+      ],
+      "deliverables": [
+        "Implement ct_hu_to_apparent_bone_density, bone_elastic_modulus_morgan_keaveny, bone_yield_stress_carter_hayes, dexa_t_and_z_score, muscle_effective_max_force, hof_margin_of_stability, joint_relative_effort_ratio, skeletal_factor_of_risk_phi, and sideways_fall_trochanteric_impact_force with unit tests."
+      ],
+      "swarm_brief": "@wp03-formulas You own C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\specialized_libs\\medical_computing\\clinical_formulas.rs. Implement BIO-WP-03 per Sections 5 and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md: add deterministic, fail-closed bone modulus/yield, DEXA T/Z-score, myosteatosis-adjusted muscle F_max, Hof Margin of Stability, Relative Effort Ratio, sideways-fall impact attenuation, and Skeletal Factor of Risk Φ calculators with unit tests."
+    },
+    {
+      "id": "BIO-WP-04",
+      "wave": 1,
+      "title": ".m64 Mode 0x05 M64BioTissueRecord Codec & Volume Seal Integration",
+      "role": "bounded_tools",
+      "subagent_model": "flash",
+      "swarm_model": "gpt-6-luna",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Exact 64-byte cache-aligned struct layout is fixed in Section 9.2 and mirrors existing M64ShellRecord and Q42ConstituentLutEntry codecs.",
+      "workspace": "share",
+      "depends_on": [],
+      "owned_files": [
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\q42\\m64_matter\\bio_tissue_record.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\q42\\m64_matter\\chunk_directory.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\q42\\m64_matter\\checked_reader.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-seal-10d\\src\\volume_m64.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\q42\\m64_matter\\shell_record.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\q42\\m64_matter\\lut_entry.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-seal-10d\\src\\volume_m64.rs"
+      ],
+      "deliverables": [
+        "Implement 64-byte M64BioTissueRecord (Mode 0x05) with CRC-32C validation, register M64_MODE_BIO_TISSUE = 0x05 in chunk_directory.rs and checked_reader.rs, and add encode_bio_tissue_m64 in volume_m64.rs."
+      ],
+      "swarm_brief": "@wp04-m64bio You own bio_tissue_record.rs, chunk_directory.rs, checked_reader.rs, and volume_m64.rs. Implement BIO-WP-04 per Sections 9.2 and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md: create the 64-byte M64BioTissueRecord (Mode 0x05) with CRC-32C integrity and add encode_bio_tissue_m64."
+    },
+    {
+      "id": "BIO-WP-05",
+      "wave": 2,
+      "title": "wellfare-core Densitometry, Age/Sex/Endocrine Continuum & EvidencedAssertion Bridge",
+      "role": "cooperative_records",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Spans personal privacy envelopes, reproductive/endocrine continuum state modulators, pediatric/senescent ontogeny, and clinical report claim lifecycles.",
+      "workspace": "share",
+      "depends_on": ["BIO-WP-01"],
+      "owned_files": [
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\anatomy\\densitometry.rs",
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\anatomy\\observations.rs",
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\anatomy\\physiology.rs",
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\clinical.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\anatomy\\observations.rs",
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\anatomy\\physiology.rs",
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\anatomy\\model.rs",
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\anatomy\\knowledge_context.rs",
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\clinical.rs"
+      ],
+      "deliverables": [
+        "Create densitometry.rs with SkeletalDensitometryProfile and MyologicalQualityProfile.",
+        "Bridge BodyObservation and ClinicalReport into EvidencedAssertion with full method, timestamp, and ClaimStatus provenance.",
+        "Extend physiology.rs StateModulator with quantitative modifiers for gestational/ovulatory ligamentous laxity, lactational/menopausal bone turnover, and pediatric/senescent ontogenetic stages."
+      ],
+      "swarm_brief": "@wp05-welfare You own densitometry.rs, observations.rs, physiology.rs, and clinical.rs in crates/wellfare-core. Implement BIO-WP-05 per Sections 5.1-5.5 and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md."
+    },
+    {
+      "id": "BIO-WP-06",
+      "wave": 2,
+      "title": ".10d SKL2 Cyclic Container & Multi-Tier FaunaSkeletalRig10d Overhaul",
+      "role": "engine_integration",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Zero-heap binary container codec under the 42 MB ceiling plus cyclic topological graph and barycentric landmark tables.",
+      "workspace": "share",
+      "depends_on": ["BIO-WP-01", "BIO-WP-04"],
+      "owned_files": [
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\container_10d\\skeletal_section\\mod.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\container_10d\\skeletal_section\\skl2.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\container_10d\\skeletal_container.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\render\\skeletal\\fauna_rig.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\container_10d\\skeletal_section\\mod.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\container_10d\\skeletal_container.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\render\\skeletal\\fauna_rig.rs"
+      ],
+      "deliverables": [
+        "Implement SKL2 binary payload (loop closures, topological landmarks, Swing-Twist cones, actuation pathways, SSM1 headers, EpistemicProvenanceWords) while retaining SKL1 support.",
+        "Fix missing right forelimb in fauna_rig.rs, separate arthropod ExoskeletalCuticularArchetype from MonotremeTeleostAmphibian, and add Tier 0/1/2 multi-tier rig descriptors."
+      ],
+      "swarm_brief": "@wp06-skl2 You own skeletal_section/mod.rs, skeletal_section/skl2.rs, skeletal_container.rs, and fauna_rig.rs in crates/qualia-core-db. Implement BIO-WP-06 per Sections 9.3 and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md."
+    },
+    {
+      "id": "BIO-WP-07",
+      "wave": 2,
+      "title": "Coupled Quaternion Swing-Twist Reach Cones & Deontic Rule Compilation",
+      "role": "engine_integration",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Requires gimbal-lock-free PGA Motor swing-twist quaternion decomposition on SO(3) and Q42LOGIC rule generation.",
+      "workspace": "share",
+      "depends_on": [],
+      "owned_files": [
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\skeletal\\ik_motor.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\render\\skeletal\\ik_motor.rs",
+        "C:\\github\\hypermedia-production\\crates\\asset-production-vibe\\src\\living_world_anatomy\\joint_rom.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\skeletal\\ik_motor.rs",
+        "C:\\github\\hypermedia-production\\crates\\asset-production-vibe\\src\\living_world_anatomy\\joint_rom.rs"
+      ],
+      "deliverables": [
+        "Implement SwingTwistConeConstraint and zero-heap Motor cone projection in ik_motor.rs.",
+        "Replace decoupled 1D Euler bounds in joint_rom.rs with SwingTwistConeConstraint and update Q42LOGIC compilation."
+      ],
+      "swarm_brief": "@wp07-swingtwist You own ik_motor.rs (in etalon-render and qualia-core-db) and joint_rom.rs (in asset-production-vibe). Implement BIO-WP-07 per Guardrail #1 and Section 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md."
+    },
+    {
+      "id": "BIO-WP-08",
+      "wave": 3,
+      "title": "3-Stage SSDM + Stiffness-Penalized NRICP + Harmonic/TPS Co-Calibration",
+      "role": "engine_integration",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Requires statistical shape/density mode optimization, stiffness-penalized NRICP, Harmonic/TPS soft-tissue warping, and moment-arm Jacobian recomputation.",
+      "workspace": "share",
+      "depends_on": ["BIO-WP-05", "BIO-WP-06"],
+      "owned_files": [
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\anatomy\\constitution.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\medical\\reconstruction\\anatomy_reg.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\qualiaDB\\crates\\wellfare-core\\src\\anatomy\\constitution.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\medical\\reconstruction\\anatomy_reg.rs"
+      ],
+      "deliverables": [
+        "Upgrade BodyConstitution::fit with the 3-stage SSDM + NRICP + Harmonic/TPS co-calibration pipeline, automatic muscle moment-arm Jacobian J_m(q) updates, segmental inertia recomputation, and paleontological SVD retrodeformation."
+      ],
+      "swarm_brief": "@wp08-calibration You own constitution.rs (in wellfare-core) and anatomy_reg.rs (in qualia-core-db). Implement BIO-WP-08 per Sections 7.1-7.4 and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md."
+    },
+    {
+      "id": "BIO-WP-09",
+      "wave": 3,
+      "title": "Etalon WGSL Regimes I-IV Biomechanical Solvers (DCA, Cosserat, Exo, VBD/Hill)",
+      "role": "engine_integration",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Core numerical physics and GPU compute kernels for Featherstone DCA, Cosserat rods, exoskeletal shells, and VBD/XPBD soft tissue + Hill muscles.",
+      "workspace": "share",
+      "depends_on": ["BIO-WP-06", "BIO-WP-07"],
+      "owned_files": [
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\skeletal\\dca_multibody.rs",
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\skeletal\\cosserat_rod.rs",
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\skeletal\\exoskeletal_cuticle.rs",
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\skeletal\\vbd_soft_tissue.rs",
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\vegetation\\metamer_fspm.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\skeletal\\mod.rs",
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\vegetation\\metamer_fspm.rs"
+      ],
+      "deliverables": [
+        "Implement zero-heap CPU reference and WGSL compute solvers for Regime I (parallel binary-tree Featherstone DCA + loop closures), Regime II (Geometrically Exact Cosserat Rods), Regime III (Cuticular Exoskeletons), and Regime IV (Graph-Colored VBD/XPBD + Hill-type active/passive muscles with η_myo and fascia SDF sliding)."
+      ],
+      "swarm_brief": "@wp09-solvers You own dca_multibody.rs, cosserat_rod.rs, exoskeletal_cuticle.rs, vbd_soft_tissue.rs, and metamer_fspm.rs in etalon-render. Implement BIO-WP-09 per Sections 6.1-6.4 and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md."
+    },
+    {
+      "id": "BIO-WP-10",
+      "wave": 3,
+      "title": "Coupled Mobility, Effort Reserve & Skeletal Factor-of-Risk Evaluator",
+      "role": "engine_integration",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Couples multi-joint inverse dynamics, myosteatosis-adjusted Hill muscle capacity, Hof dynamic stability, and anisotropic cortical/trabecular bone yield surfaces.",
+      "workspace": "share",
+      "depends_on": ["BIO-WP-03", "BIO-WP-05", "BIO-WP-06"],
+      "owned_files": [
+        "C:\\github\\etalon\\crates\\etalon-render\\src\\skeletal\\mobility_risk_eval.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\mcp\\mcp_tool_impls\\clinical_risk.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\qualiaDB\\crates\\qualia-core-db\\src\\mcp\\mcp_tool_impls\\clinical_risk.rs"
+      ],
+      "deliverables": [
+        "Implement evaluate_coupled_mobility_and_skeletal_risk_zero_heap in mobility_risk_eval.rs and expose coupled musculoskeletal/densitometric risk evaluation in clinical_risk.rs."
+      ],
+      "swarm_brief": "@wp10-mobility You own mobility_risk_eval.rs (in etalon-render) and clinical_risk.rs (in qualia-core-db). Implement BIO-WP-10 per Sections 5.4, 5.5, and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md."
+    },
+    {
+      "id": "BIO-WP-11",
+      "wave": 4,
+      "title": "VibeScript aura/pulse Morphisms & C:\\github\\anatomy High-Resolution Master Assembly",
+      "role": "language_runtime",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Compiles VibeScript aura/pulse neuromuscular control packets and binds high-resolution CAD organ/bone masters onto the cyclic SKL2 + .m64 Mode 0x05 assembly.",
+      "workspace": "share",
+      "depends_on": ["BIO-WP-08", "BIO-WP-09", "BIO-WP-10"],
+      "owned_files": [
+        "C:\\github\\hypermedia-production\\crates\\asset-production-vibe\\src\\living_world_anatomy\\behavioral_hooks.rs",
+        "C:\\github\\hypermedia-production\\crates\\asset-production-vibe\\src\\living_world_anatomy\\human_welfare_anatomy.rs",
+        "C:\\github\\anatomy\\master\\production\\human_authored.vibe",
+        "C:\\github\\anatomy\\master\\production\\human_atlas.vibe",
+        "C:\\github\\anatomy\\master\\production\\organs\\femur_left.vibe",
+        "C:\\github\\anatomy\\master\\production\\organs\\heart.vibe"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\hypermedia-production\\crates\\asset-production-vibe\\src\\living_world_anatomy\\behavioral_hooks.rs",
+        "C:\\github\\anatomy\\master\\production\\human_authored.vibe"
+      ],
+      "deliverables": [
+        "Upgrade behavioral_hooks.rs to compile aura and pulse neuromuscular channels.",
+        "Bind authored CAD organ and bone masters in C:\\github\\anatomy\\master\\production\\ onto the SKL2 + .m64 Mode 0x05 human assembly with did:q42 topological landmarks and 7-tier EvidencedAssertion provenance."
+      ],
+      "swarm_brief": "@wp11-vibe-anatomy You own behavioral_hooks.rs, human_welfare_anatomy.rs, and C:\\github\\anatomy\\master\\production\\*.vibe. Implement BIO-WP-11 per Sections 8.2 and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md."
+    },
+    {
+      "id": "BIO-WP-12",
+      "wave": 4,
+      "title": "Poet Interactive Epistemic, Densitometric & Mobility Viewport Lenses",
+      "role": "authoring_tools",
+      "subagent_model": "pro",
+      "swarm_model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "cost_vs_complexity_rationale": "Interactive 3D viewport visualization and provenance inspection UI in Poet / Webizen Studio.",
+      "workspace": "share",
+      "depends_on": ["BIO-WP-08", "BIO-WP-10"],
+      "owned_files": [
+        "C:\\github\\qualiaDB\\crates\\qualia-client-core\\src\\wellfair\\anatomy_render.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-client-core\\src\\wellfair\\anatomy_view.rs",
+        "C:\\github\\qualiaDB\\crates\\webizen-studio\\src\\components\\wellfair\\anatomy_3d_panel.rs"
+      ],
+      "must_read": [
+        "C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md",
+        "C:\\github\\qualiaDB\\crates\\qualia-client-core\\src\\wellfair\\anatomy_render.rs",
+        "C:\\github\\qualiaDB\\crates\\qualia-client-core\\src\\wellfair\\anatomy_view.rs",
+        "C:\\github\\qualiaDB\\crates\\webizen-studio\\src\\components\\wellfair\\anatomy_3d_panel.rs"
+      ],
+      "deliverables": [
+        "Implement the Epistemic & Temporal Freshness Lens, Bone & Muscle Densitometry Lens, and Mobility & Structural Risk Lens with click-to-inspect provenance cards in anatomy_render.rs, anatomy_view.rs, and anatomy_3d_panel.rs."
+      ],
+      "swarm_brief": "@wp12-poet-lenses You own anatomy_render.rs, anatomy_view.rs, and anatomy_3d_panel.rs. Implement BIO-WP-12 per Sections 8.3 and 12.3 of C:\\github\\anatomy\\devdocs\\universal_biological_structural_kinematic_specification.md."
+    }
+  ]
+}

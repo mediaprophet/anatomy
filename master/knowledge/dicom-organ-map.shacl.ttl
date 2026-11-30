@@ -1,0 +1,21 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix organ: <https://qualia.anatomy.example/ontology/organ#> .
+@prefix bio: <https://qualia.anatomy.example/ontology/bio#> .
+@prefix impact: <https://qualia.anatomy.example/ontology/impact#> .
+<https://schema.qualiadb.org/medical-atlas/knowledge/dicom-organ-map/shapes> a sh:NodeShape ;
+    rdfs:label "DICOM organ map NodeShapes" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    dcterms:rightsHolder "Timothy Charles Holborn" ;
+    dcterms:rights "Copyright (c) 2026 Timothy Charles Holborn" .
+
+a:DicomOrganMatcherShape a sh:NodeShape ;
+    sh:targetClass a:DicomOrganMatcher ;
+    sh:property [ sh:path a:token ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path a:mapsToOrgan ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path a:mapsToOrganIri ; sh:nodeKind sh:IRI ] ;
+    sh:closed false .

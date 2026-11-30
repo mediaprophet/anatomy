@@ -1,0 +1,28 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix organ: <https://qualia.anatomy.example/ontology/organ#> .
+@prefix bio: <https://qualia.anatomy.example/ontology/bio#> .
+@prefix impact: <https://qualia.anatomy.example/ontology/impact#> .
+<https://schema.qualiadb.org/medical-atlas/knowledge/system-map/shapes> a sh:NodeShape ;
+    rdfs:label "System map NodeShapes" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    dcterms:rightsHolder "Timothy Charles Holborn" ;
+    dcterms:rights "Copyright (c) 2026 Timothy Charles Holborn" .
+
+a:OrganSystemMapEntryShape a sh:NodeShape ;
+    sh:targetClass a:OrganSystemMapEntry ;
+    sh:property [ sh:path a:systemId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path a:ontologyIri ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path a:legacyIri ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path a:includesOrgan ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:closed false .
+
+a:MappedOrganShape a sh:NodeShape ;
+    sh:targetClass a:MappedOrgan ;
+    sh:property [ sh:path a:organId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype xsd:string ] .

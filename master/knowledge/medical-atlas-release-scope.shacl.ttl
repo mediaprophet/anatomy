@@ -1,0 +1,36 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix organ: <https://qualia.anatomy.example/ontology/organ#> .
+@prefix bio: <https://qualia.anatomy.example/ontology/bio#> .
+@prefix impact: <https://qualia.anatomy.example/ontology/impact#> .
+<https://schema.qualiadb.org/medical-atlas/knowledge/medical-atlas-release-scope/shapes> a sh:NodeShape ;
+    rdfs:label "Release scope NodeShapes" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    dcterms:rightsHolder "Timothy Charles Holborn" ;
+    dcterms:rights "Copyright (c) 2026 Timothy Charles Holborn" .
+
+a:ReleaseScopeDocumentShape a sh:NodeShape ;
+    sh:targetClass a:ReleaseScopeDocument ;
+    sh:property [ sh:path a:schemaId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path a:scopeRevision ; sh:minCount 1 ; sh:datatype xsd:integer ] ;
+    sh:property [ sh:path a:requiredElementAxis ; sh:minCount 1 ; sh:class a:RequiredElementAxis ] ;
+    sh:property [ sh:path a:hasScope ; sh:minCount 1 ; sh:class a:ReleaseScope ] ;
+    sh:closed false .
+
+a:RequiredElementAxisShape a sh:NodeShape ;
+    sh:targetClass a:RequiredElementAxis ;
+    sh:property [ sh:path a:axisKey ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path a:axisType ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+a:ReleaseScopeShape a sh:NodeShape ;
+    sh:targetClass a:ReleaseScope ;
+    sh:property [ sh:path a:scopeId ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path a:kind ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+a:TypeEnumerationShape a sh:NodeShape ;
+    sh:targetClass a:TypeEnumeration ;
+    sh:property [ sh:path a:enumerationKey ; sh:minCount 1 ; sh:datatype xsd:string ] .

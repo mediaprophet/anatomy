@@ -1,0 +1,28 @@
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+a:AnatomicalStructure a rdfs:Class ;
+    rdfs:label "Anatomical structure" ;
+    rdfs:comment "A structure understood in an anatomical context independently of any asset that depicts it." .
+
+a:CellType a rdfs:Class ; rdfs:label "Cell type" .
+a:DevelopmentalStage a rdfs:Class ; rdfs:label "Developmental stage" .
+a:AnatomicalLandmark a rdfs:Class ; rdfs:label "Anatomical landmark" .
+a:StructureCoverage a rdfs:Class ; rdfs:label "Structure coverage requirement" .
+a:TerminologyObservation a rdfs:Class ; rdfs:label "Terminology observation" .
+a:OntologyEvidenceSource a rdfs:Class ; rdfs:label "Ontology evidence source" .
+a:VersionedOntologyEvidenceSource a rdfs:Class ; rdfs:subClassOf a:OntologyEvidenceSource .
+a:CellTypeTerminologyObservation a rdfs:Class ; rdfs:subClassOf a:TerminologyObservation .
+
+a:cellTerminologyEvidence a rdf:Property ;
+    rdfs:domain a:StructureCoverage ;
+    rdfs:range a:CellTypeTerminologyObservation ;
+    rdfs:comment "A cell terminology observation nominated for review in this teaching context." .
+
+a:reportedOntologyIdentifier a rdf:Property ;
+    rdfs:comment "The source identifier recorded by a terminology observation. It carries no equivalence assertion." .
+
+a:observedLabel a rdf:Property ; rdfs:label "Observed source label" .
+a:terminologyNeedsReview a rdf:Property ;
+    rdfs:domain a:StructureCoverage ; rdfs:range a:CellTypeTerminologyObservation .

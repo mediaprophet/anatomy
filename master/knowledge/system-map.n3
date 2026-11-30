@@ -1,0 +1,561 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix organ: <https://qualia.anatomy.example/ontology/organ#> .
+@prefix bio: <https://qualia.anatomy.example/ontology/bio#> .
+@prefix impact: <https://qualia.anatomy.example/ontology/impact#> .
+
+<https://schema.qualiadb.org/medical-atlas/knowledge/system-map> a owl:Ontology ;
+    rdfs:label "Anatomy system map" ;
+    rdfs:comment "This graph records anatomical teaching knowledge in service of human rights, human dignity, and human agency. It addresses the natural person and the moral and material interests of the author. Sanctuary / selfhood of the depicted person is preserved. Distribution is under Permissive Commons terms compatible with CC BY-NC-ND 4.0." ;
+    dcterms:title "Anatomy system map" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    dcterms:rightsHolder "Timothy Charles Holborn" ;
+    dcterms:rights "Copyright (c) 2026 Timothy Charles Holborn" ;
+    a:honours "human rights", "human dignity", "human agency", "natural person", "moral and material interests of the author", "sanctuary / selfhood", "Permissive Commons" .
+
+
+a:OrganSystemMapEntry a rdfs:Class ; rdfs:label "Organ system map entry" .
+a:MappedOrgan a rdfs:Class ; rdfs:label "Mapped organ" .
+a:systemId a rdf:Property ; rdfs:label "system id" .
+a:ontologyIri a rdf:Property ; rdfs:label "ontology IRI" .
+a:legacyIri a rdf:Property ; rdfs:label "legacy IRI" .
+a:includesOrgan a rdf:Property ; rdfs:label "includes organ" .
+a:includesCommonOrgan a rdf:Property ; rdfs:label "includes common organ" .
+a:includesMaleOrgan a rdf:Property ; rdfs:label "includes male organ" .
+a:includesFemaleOrgan a rdf:Property ; rdfs:label "includes female organ" .
+a:organId a rdf:Property ; rdfs:label "organ id" .
+a:mapVersion a rdf:Property ; rdfs:label "map version" .
+a:companionJson a rdf:Property ; rdfs:label "non-semantic JSON companion" .
+
+
+<https://schema.qualiadb.org/medical-atlas/knowledge/system-map> a:mapVersion "1.1.0" ;
+    dcterms:description "Canonical map between Anatomy UI system labels, ontology IRIs, and encyclopedia CAD members. Replaces HRA ellipsoid labels." ;
+    a:companionJson "master/knowledge/system-map.json" .
+
+a:system-circulatory a a:OrganSystemMapEntry ;
+    a:systemId "circulatory" ;
+    rdfs:label "Circulatory (Cardiovascular) System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#CirculatorySystem> ;
+    a:legacyIri <https://qualia.anatomy.example/ontology/organ#CardiovascularSystem> ;
+    a:includesOrgan organ:heart ;
+    a:includesCommonOrgan organ:heart ;
+    a:includesOrgan organ:aorta ;
+    a:includesCommonOrgan organ:aorta ;
+    a:includesOrgan organ:vena_cava ;
+    a:includesCommonOrgan organ:vena_cava ;
+    a:includesOrgan organ:pulmonary_trunk ;
+    a:includesCommonOrgan organ:pulmonary_trunk .
+
+organ:CirculatorySystem a organ:OrganSystem ; rdfs:label "Circulatory (Cardiovascular) System" .
+organ:CardiovascularSystem owl:sameAs organ:CirculatorySystem .
+
+a:system-respiratory a a:OrganSystemMapEntry ;
+    a:systemId "respiratory" ;
+    rdfs:label "Respiratory System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#RespiratorySystem> ;
+    a:includesOrgan organ:lung_left ;
+    a:includesCommonOrgan organ:lung_left ;
+    a:includesOrgan organ:lung_right ;
+    a:includesCommonOrgan organ:lung_right ;
+    a:includesOrgan organ:trachea ;
+    a:includesCommonOrgan organ:trachea ;
+    a:includesOrgan organ:diaphragm ;
+    a:includesCommonOrgan organ:diaphragm .
+
+organ:RespiratorySystem a organ:OrganSystem ; rdfs:label "Respiratory System" .
+
+a:system-digestive a a:OrganSystemMapEntry ;
+    a:systemId "digestive" ;
+    rdfs:label "Digestive System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#DigestiveSystem> ;
+    a:legacyIri <https://qualia.anatomy.example/ontology/organ#HepatobiliarySystem> ;
+    a:includesOrgan organ:liver ;
+    a:includesCommonOrgan organ:liver ;
+    a:includesOrgan organ:stomach ;
+    a:includesCommonOrgan organ:stomach ;
+    a:includesOrgan organ:esophagus ;
+    a:includesCommonOrgan organ:esophagus ;
+    a:includesOrgan organ:pancreas ;
+    a:includesCommonOrgan organ:pancreas ;
+    a:includesOrgan organ:gallbladder ;
+    a:includesCommonOrgan organ:gallbladder ;
+    a:includesOrgan organ:small_intestine ;
+    a:includesCommonOrgan organ:small_intestine ;
+    a:includesOrgan organ:large_intestine ;
+    a:includesCommonOrgan organ:large_intestine ;
+    a:includesOrgan organ:tongue ;
+    a:includesCommonOrgan organ:tongue .
+
+organ:DigestiveSystem a organ:OrganSystem ; rdfs:label "Digestive System" .
+organ:HepatobiliarySystem owl:sameAs organ:DigestiveSystem .
+
+a:system-nervous a a:OrganSystemMapEntry ;
+    a:systemId "nervous" ;
+    rdfs:label "Nervous System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#NervousSystem> ;
+    a:includesOrgan organ:brain ;
+    a:includesCommonOrgan organ:brain ;
+    a:includesOrgan organ:spinal_cord ;
+    a:includesCommonOrgan organ:spinal_cord .
+
+organ:NervousSystem a organ:OrganSystem ; rdfs:label "Nervous System" .
+
+a:system-muscular a a:OrganSystemMapEntry ;
+    a:systemId "muscular" ;
+    rdfs:label "Muscular System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#MuscularSystem> ;
+    a:includesOrgan organ:heart ;
+    a:includesCommonOrgan organ:heart ;
+    a:includesOrgan organ:diaphragm ;
+    a:includesCommonOrgan organ:diaphragm ;
+    a:includesOrgan organ:pectoralis ;
+    a:includesCommonOrgan organ:pectoralis ;
+    a:includesOrgan organ:deltoid_left ;
+    a:includesCommonOrgan organ:deltoid_left ;
+    a:includesOrgan organ:deltoid_right ;
+    a:includesCommonOrgan organ:deltoid_right ;
+    a:includesOrgan organ:quadriceps_left ;
+    a:includesCommonOrgan organ:quadriceps_left ;
+    a:includesOrgan organ:quadriceps_right ;
+    a:includesCommonOrgan organ:quadriceps_right .
+
+organ:MuscularSystem a organ:OrganSystem ; rdfs:label "Muscular System" .
+
+a:system-skeletal a a:OrganSystemMapEntry ;
+    a:systemId "skeletal" ;
+    rdfs:label "Skeletal System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#SkeletalSystem> ;
+    a:includesOrgan organ:cranium ;
+    a:includesCommonOrgan organ:cranium ;
+    a:includesOrgan organ:spine ;
+    a:includesCommonOrgan organ:spine ;
+    a:includesOrgan organ:ribcage ;
+    a:includesCommonOrgan organ:ribcage ;
+    a:includesOrgan organ:pelvis ;
+    a:includesCommonOrgan organ:pelvis ;
+    a:includesOrgan organ:clavicle_left ;
+    a:includesCommonOrgan organ:clavicle_left ;
+    a:includesOrgan organ:clavicle_right ;
+    a:includesCommonOrgan organ:clavicle_right ;
+    a:includesOrgan organ:scapula_left ;
+    a:includesCommonOrgan organ:scapula_left ;
+    a:includesOrgan organ:scapula_right ;
+    a:includesCommonOrgan organ:scapula_right ;
+    a:includesOrgan organ:humerus_left ;
+    a:includesCommonOrgan organ:humerus_left ;
+    a:includesOrgan organ:humerus_right ;
+    a:includesCommonOrgan organ:humerus_right ;
+    a:includesOrgan organ:radius_left ;
+    a:includesCommonOrgan organ:radius_left ;
+    a:includesOrgan organ:radius_right ;
+    a:includesCommonOrgan organ:radius_right ;
+    a:includesOrgan organ:ulna_left ;
+    a:includesCommonOrgan organ:ulna_left ;
+    a:includesOrgan organ:ulna_right ;
+    a:includesCommonOrgan organ:ulna_right ;
+    a:includesOrgan organ:femur_left ;
+    a:includesCommonOrgan organ:femur_left ;
+    a:includesOrgan organ:femur_right ;
+    a:includesCommonOrgan organ:femur_right ;
+    a:includesOrgan organ:tibia_left ;
+    a:includesCommonOrgan organ:tibia_left ;
+    a:includesOrgan organ:tibia_right ;
+    a:includesCommonOrgan organ:tibia_right ;
+    a:includesOrgan organ:fibula_left ;
+    a:includesCommonOrgan organ:fibula_left ;
+    a:includesOrgan organ:fibula_right ;
+    a:includesCommonOrgan organ:fibula_right .
+
+organ:SkeletalSystem a organ:OrganSystem ; rdfs:label "Skeletal System" .
+
+a:system-endocrine a a:OrganSystemMapEntry ;
+    a:systemId "endocrine" ;
+    rdfs:label "Endocrine System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#EndocrineSystem> ;
+    a:legacyIri <https://qualia.anatomy.example/ontology/organ#MetabolicSystem> ;
+    a:includesOrgan organ:pancreas ;
+    a:includesCommonOrgan organ:pancreas ;
+    a:includesOrgan organ:thyroid ;
+    a:includesCommonOrgan organ:thyroid .
+
+organ:EndocrineSystem a organ:OrganSystem ; rdfs:label "Endocrine System" .
+organ:MetabolicSystem owl:sameAs organ:EndocrineSystem .
+
+a:system-immune_lymphatic a a:OrganSystemMapEntry ;
+    a:systemId "immune_lymphatic" ;
+    rdfs:label "Immune / Lymphatic System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#ImmuneLymphaticSystem> ;
+    a:includesOrgan organ:spleen ;
+    a:includesCommonOrgan organ:spleen .
+
+organ:ImmuneLymphaticSystem a organ:OrganSystem ; rdfs:label "Immune / Lymphatic System" .
+
+a:system-integumentary a a:OrganSystemMapEntry ;
+    a:systemId "integumentary" ;
+    rdfs:label "Integumentary System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#IntegumentarySystem> ;
+    a:includesOrgan organ:skin_torso ;
+    a:includesCommonOrgan organ:skin_torso .
+
+organ:IntegumentarySystem a organ:OrganSystem ; rdfs:label "Integumentary System" .
+
+a:system-urinary a a:OrganSystemMapEntry ;
+    a:systemId "urinary" ;
+    rdfs:label "Urinary (Excretory) System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#UrinarySystem> ;
+    a:legacyIri <https://qualia.anatomy.example/ontology/organ#RenalSystem> ;
+    a:includesOrgan organ:kidney_left ;
+    a:includesCommonOrgan organ:kidney_left ;
+    a:includesOrgan organ:kidney_right ;
+    a:includesCommonOrgan organ:kidney_right ;
+    a:includesOrgan organ:bladder ;
+    a:includesCommonOrgan organ:bladder .
+
+organ:UrinarySystem a organ:OrganSystem ; rdfs:label "Urinary (Excretory) System" .
+organ:RenalSystem owl:sameAs organ:UrinarySystem .
+
+a:system-reproductive a a:OrganSystemMapEntry ;
+    a:systemId "reproductive" ;
+    rdfs:label "Reproductive System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#ReproductiveSystem> ;
+    a:includesOrgan organ:prostate ;
+    a:includesMaleOrgan organ:prostate ;
+    a:includesOrgan organ:testis_left ;
+    a:includesMaleOrgan organ:testis_left ;
+    a:includesOrgan organ:testis_right ;
+    a:includesMaleOrgan organ:testis_right ;
+    a:includesOrgan organ:uterus ;
+    a:includesFemaleOrgan organ:uterus ;
+    a:includesOrgan organ:ovary_left ;
+    a:includesFemaleOrgan organ:ovary_left ;
+    a:includesOrgan organ:ovary_right ;
+    a:includesFemaleOrgan organ:ovary_right ;
+    a:includesOrgan organ:fetus ;
+    a:includesFemaleOrgan organ:fetus ;
+    a:includesOrgan organ:placenta ;
+    a:includesFemaleOrgan organ:placenta .
+
+organ:ReproductiveSystem a organ:OrganSystem ; rdfs:label "Reproductive System" .
+
+a:system-sensory a a:OrganSystemMapEntry ;
+    a:systemId "sensory" ;
+    rdfs:label "Sensory System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#SensorySystem> ;
+    a:includesOrgan organ:brain ;
+    a:includesCommonOrgan organ:brain ;
+    a:includesOrgan organ:eye_left ;
+    a:includesCommonOrgan organ:eye_left ;
+    a:includesOrgan organ:eye_right ;
+    a:includesCommonOrgan organ:eye_right ;
+    a:includesOrgan organ:ear_left ;
+    a:includesCommonOrgan organ:ear_left ;
+    a:includesOrgan organ:ear_right ;
+    a:includesCommonOrgan organ:ear_right ;
+    a:includesOrgan organ:tongue ;
+    a:includesCommonOrgan organ:tongue .
+
+organ:SensorySystem a organ:OrganSystem ; rdfs:label "Sensory System" .
+
+a:system-vestibular a a:OrganSystemMapEntry ;
+    a:systemId "vestibular" ;
+    rdfs:label "Vestibular System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#VestibularSystem> ;
+    a:includesOrgan organ:ear_left ;
+    a:includesCommonOrgan organ:ear_left ;
+    a:includesOrgan organ:ear_right ;
+    a:includesCommonOrgan organ:ear_right .
+
+organ:VestibularSystem a organ:OrganSystem ; rdfs:label "Vestibular System" .
+
+a:system-exocrine a a:OrganSystemMapEntry ;
+    a:systemId "exocrine" ;
+    rdfs:label "Exocrine System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#ExocrineSystem> ;
+    a:includesOrgan organ:liver ;
+    a:includesCommonOrgan organ:liver ;
+    a:includesOrgan organ:pancreas ;
+    a:includesCommonOrgan organ:pancreas ;
+    a:includesOrgan organ:gallbladder ;
+    a:includesCommonOrgan organ:gallbladder .
+
+organ:ExocrineSystem a organ:OrganSystem ; rdfs:label "Exocrine System" .
+
+a:system-ecs a a:OrganSystemMapEntry ;
+    a:systemId "ecs" ;
+    rdfs:label "Endocannabinoid System (ECS)" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#EndocannabinoidSystem> ;
+    a:includesOrgan organ:brain ;
+    a:includesCommonOrgan organ:brain ;
+    a:includesOrgan organ:spleen ;
+    a:includesCommonOrgan organ:spleen .
+
+organ:EndocannabinoidSystem a organ:OrganSystem ; rdfs:label "Endocannabinoid System (ECS)" .
+
+a:system-ens a a:OrganSystemMapEntry ;
+    a:systemId "ens" ;
+    rdfs:label "Enteric Nervous System (ENS)" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#EntericNervousSystem> ;
+    a:includesOrgan organ:small_intestine ;
+    a:includesCommonOrgan organ:small_intestine ;
+    a:includesOrgan organ:large_intestine ;
+    a:includesCommonOrgan organ:large_intestine .
+
+organ:EntericNervousSystem a organ:OrganSystem ; rdfs:label "Enteric Nervous System (ENS)" .
+
+a:system-glymphatic a a:OrganSystemMapEntry ;
+    a:systemId "glymphatic" ;
+    rdfs:label "Glymphatic System" ;
+    a:ontologyIri <https://qualia.anatomy.example/ontology/organ#GlymphaticSystem> ;
+    a:includesOrgan organ:brain ;
+    a:includesCommonOrgan organ:brain .
+
+organ:GlymphaticSystem a organ:OrganSystem ; rdfs:label "Glymphatic System" .
+
+organ:aorta a a:MappedOrgan ;
+    a:organId "aorta" ;
+    rdfs:label "aorta" ;
+    a:organSexContext "common" .
+organ:bladder a a:MappedOrgan ;
+    a:organId "bladder" ;
+    rdfs:label "bladder" ;
+    a:organSexContext "common" .
+organ:brain a a:MappedOrgan ;
+    a:organId "brain" ;
+    rdfs:label "brain" ;
+    a:organSexContext "common" .
+organ:clavicle_left a a:MappedOrgan ;
+    a:organId "clavicle_left" ;
+    rdfs:label "clavicle left" ;
+    a:organSexContext "common" .
+organ:clavicle_right a a:MappedOrgan ;
+    a:organId "clavicle_right" ;
+    rdfs:label "clavicle right" ;
+    a:organSexContext "common" .
+organ:cranium a a:MappedOrgan ;
+    a:organId "cranium" ;
+    rdfs:label "cranium" ;
+    a:organSexContext "common" .
+organ:deltoid_left a a:MappedOrgan ;
+    a:organId "deltoid_left" ;
+    rdfs:label "deltoid left" ;
+    a:organSexContext "common" .
+organ:deltoid_right a a:MappedOrgan ;
+    a:organId "deltoid_right" ;
+    rdfs:label "deltoid right" ;
+    a:organSexContext "common" .
+organ:diaphragm a a:MappedOrgan ;
+    a:organId "diaphragm" ;
+    rdfs:label "diaphragm" ;
+    a:organSexContext "common" .
+organ:ear_left a a:MappedOrgan ;
+    a:organId "ear_left" ;
+    rdfs:label "ear left" ;
+    a:organSexContext "common" .
+organ:ear_right a a:MappedOrgan ;
+    a:organId "ear_right" ;
+    rdfs:label "ear right" ;
+    a:organSexContext "common" .
+organ:esophagus a a:MappedOrgan ;
+    a:organId "esophagus" ;
+    rdfs:label "esophagus" ;
+    a:organSexContext "common" .
+organ:eye_left a a:MappedOrgan ;
+    a:organId "eye_left" ;
+    rdfs:label "eye left" ;
+    a:organSexContext "common" .
+organ:eye_right a a:MappedOrgan ;
+    a:organId "eye_right" ;
+    rdfs:label "eye right" ;
+    a:organSexContext "common" .
+organ:femur_left a a:MappedOrgan ;
+    a:organId "femur_left" ;
+    rdfs:label "femur left" ;
+    a:organSexContext "common" .
+organ:femur_right a a:MappedOrgan ;
+    a:organId "femur_right" ;
+    rdfs:label "femur right" ;
+    a:organSexContext "common" .
+organ:fetus a a:MappedOrgan ;
+    a:organId "fetus" ;
+    rdfs:label "fetus" ;
+    a:organSexContext "female" .
+organ:fibula_left a a:MappedOrgan ;
+    a:organId "fibula_left" ;
+    rdfs:label "fibula left" ;
+    a:organSexContext "common" .
+organ:fibula_right a a:MappedOrgan ;
+    a:organId "fibula_right" ;
+    rdfs:label "fibula right" ;
+    a:organSexContext "common" .
+organ:gallbladder a a:MappedOrgan ;
+    a:organId "gallbladder" ;
+    rdfs:label "gallbladder" ;
+    a:organSexContext "common" .
+organ:heart a a:MappedOrgan ;
+    a:organId "heart" ;
+    rdfs:label "heart" ;
+    a:organSexContext "common" .
+organ:humerus_left a a:MappedOrgan ;
+    a:organId "humerus_left" ;
+    rdfs:label "humerus left" ;
+    a:organSexContext "common" .
+organ:humerus_right a a:MappedOrgan ;
+    a:organId "humerus_right" ;
+    rdfs:label "humerus right" ;
+    a:organSexContext "common" .
+organ:kidney_left a a:MappedOrgan ;
+    a:organId "kidney_left" ;
+    rdfs:label "kidney left" ;
+    a:organSexContext "common" .
+organ:kidney_right a a:MappedOrgan ;
+    a:organId "kidney_right" ;
+    rdfs:label "kidney right" ;
+    a:organSexContext "common" .
+organ:large_intestine a a:MappedOrgan ;
+    a:organId "large_intestine" ;
+    rdfs:label "large intestine" ;
+    a:organSexContext "common" .
+organ:liver a a:MappedOrgan ;
+    a:organId "liver" ;
+    rdfs:label "liver" ;
+    a:organSexContext "common" .
+organ:lung_left a a:MappedOrgan ;
+    a:organId "lung_left" ;
+    rdfs:label "lung left" ;
+    a:organSexContext "common" .
+organ:lung_right a a:MappedOrgan ;
+    a:organId "lung_right" ;
+    rdfs:label "lung right" ;
+    a:organSexContext "common" .
+organ:ovary_left a a:MappedOrgan ;
+    a:organId "ovary_left" ;
+    rdfs:label "ovary left" ;
+    a:organSexContext "female" .
+organ:ovary_right a a:MappedOrgan ;
+    a:organId "ovary_right" ;
+    rdfs:label "ovary right" ;
+    a:organSexContext "female" .
+organ:pancreas a a:MappedOrgan ;
+    a:organId "pancreas" ;
+    rdfs:label "pancreas" ;
+    a:organSexContext "common" .
+organ:pectoralis a a:MappedOrgan ;
+    a:organId "pectoralis" ;
+    rdfs:label "pectoralis" ;
+    a:organSexContext "common" .
+organ:pelvis a a:MappedOrgan ;
+    a:organId "pelvis" ;
+    rdfs:label "pelvis" ;
+    a:organSexContext "common" .
+organ:placenta a a:MappedOrgan ;
+    a:organId "placenta" ;
+    rdfs:label "placenta" ;
+    a:organSexContext "female" .
+organ:prostate a a:MappedOrgan ;
+    a:organId "prostate" ;
+    rdfs:label "prostate" ;
+    a:organSexContext "male" .
+organ:pulmonary_trunk a a:MappedOrgan ;
+    a:organId "pulmonary_trunk" ;
+    rdfs:label "pulmonary trunk" ;
+    a:organSexContext "common" .
+organ:quadriceps_left a a:MappedOrgan ;
+    a:organId "quadriceps_left" ;
+    rdfs:label "quadriceps left" ;
+    a:organSexContext "common" .
+organ:quadriceps_right a a:MappedOrgan ;
+    a:organId "quadriceps_right" ;
+    rdfs:label "quadriceps right" ;
+    a:organSexContext "common" .
+organ:radius_left a a:MappedOrgan ;
+    a:organId "radius_left" ;
+    rdfs:label "radius left" ;
+    a:organSexContext "common" .
+organ:radius_right a a:MappedOrgan ;
+    a:organId "radius_right" ;
+    rdfs:label "radius right" ;
+    a:organSexContext "common" .
+organ:ribcage a a:MappedOrgan ;
+    a:organId "ribcage" ;
+    rdfs:label "ribcage" ;
+    a:organSexContext "common" .
+organ:scapula_left a a:MappedOrgan ;
+    a:organId "scapula_left" ;
+    rdfs:label "scapula left" ;
+    a:organSexContext "common" .
+organ:scapula_right a a:MappedOrgan ;
+    a:organId "scapula_right" ;
+    rdfs:label "scapula right" ;
+    a:organSexContext "common" .
+organ:skin_torso a a:MappedOrgan ;
+    a:organId "skin_torso" ;
+    rdfs:label "skin torso" ;
+    a:organSexContext "common" .
+organ:small_intestine a a:MappedOrgan ;
+    a:organId "small_intestine" ;
+    rdfs:label "small intestine" ;
+    a:organSexContext "common" .
+organ:spinal_cord a a:MappedOrgan ;
+    a:organId "spinal_cord" ;
+    rdfs:label "spinal cord" ;
+    a:organSexContext "common" .
+organ:spine a a:MappedOrgan ;
+    a:organId "spine" ;
+    rdfs:label "spine" ;
+    a:organSexContext "common" .
+organ:spleen a a:MappedOrgan ;
+    a:organId "spleen" ;
+    rdfs:label "spleen" ;
+    a:organSexContext "common" .
+organ:stomach a a:MappedOrgan ;
+    a:organId "stomach" ;
+    rdfs:label "stomach" ;
+    a:organSexContext "common" .
+organ:testis_left a a:MappedOrgan ;
+    a:organId "testis_left" ;
+    rdfs:label "testis left" ;
+    a:organSexContext "male" .
+organ:testis_right a a:MappedOrgan ;
+    a:organId "testis_right" ;
+    rdfs:label "testis right" ;
+    a:organSexContext "male" .
+organ:thyroid a a:MappedOrgan ;
+    a:organId "thyroid" ;
+    rdfs:label "thyroid" ;
+    a:organSexContext "common" .
+organ:tibia_left a a:MappedOrgan ;
+    a:organId "tibia_left" ;
+    rdfs:label "tibia left" ;
+    a:organSexContext "common" .
+organ:tibia_right a a:MappedOrgan ;
+    a:organId "tibia_right" ;
+    rdfs:label "tibia right" ;
+    a:organSexContext "common" .
+organ:tongue a a:MappedOrgan ;
+    a:organId "tongue" ;
+    rdfs:label "tongue" ;
+    a:organSexContext "common" .
+organ:trachea a a:MappedOrgan ;
+    a:organId "trachea" ;
+    rdfs:label "trachea" ;
+    a:organSexContext "common" .
+organ:ulna_left a a:MappedOrgan ;
+    a:organId "ulna_left" ;
+    rdfs:label "ulna left" ;
+    a:organSexContext "common" .
+organ:ulna_right a a:MappedOrgan ;
+    a:organId "ulna_right" ;
+    rdfs:label "ulna right" ;
+    a:organSexContext "common" .
+organ:uterus a a:MappedOrgan ;
+    a:organId "uterus" ;
+    rdfs:label "uterus" ;
+    a:organSexContext "female" .
+organ:vena_cava a a:MappedOrgan ;
+    a:organId "vena_cava" ;
+    rdfs:label "vena cava" ;
+    a:organSexContext "common" .

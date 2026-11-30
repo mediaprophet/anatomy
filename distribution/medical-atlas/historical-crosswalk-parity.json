@@ -1,0 +1,118 @@
+{
+  "historicalIdentities": 235,
+  "distinctHistoricalFiles": 453,
+  "sourceWave": 78,
+  "successorPredicate": "https://schema.qualiadb.org/medical-atlas#canonicalSuccessorAsset",
+  "vaults": {
+    "elementVault": "44fe7ec0699c1dab70fbe113a61f18613ca3405b0387a1dccd9eeccc2c380352",
+    "structureVault": "773ca8e303108231addf98ab63279d56ade480f57f07f331820ee223c79d5740"
+  },
+  "bundleSha256": "dc137747ba2a87bceca9c9a1cb2435892b1d0dbbd8772a5b7b7a77b8db81266d",
+  "nativeN3Members": [
+    "outputs/element.n3"
+  ],
+  "indexedIdentities": {
+    "identities": 105,
+    "vaults": {
+      "elementVault": "44fe7ec0699c1dab70fbe113a61f18613ca3405b0387a1dccd9eeccc2c380352",
+      "structureVault": "773ca8e303108231addf98ab63279d56ade480f57f07f331820ee223c79d5740"
+    },
+    "leafSha256": "917e21a8d36436b38584629d47aef91f21d6d74b847521879e461844e02fc584"
+  },
+  "nativeLineageSources": [
+    {
+      "member": "outputs/element.n3",
+      "sha256": "5ab0d33773f0585ebbcbece7081d355168618b7dd5c403e05c920f88a5b1617c",
+      "expectedExplicitLineageStatements": 470
+    }
+  ],
+  "lineageChecks": {
+    "elementVault": {
+      "sha256": "44fe7ec0699c1dab70fbe113a61f18613ca3405b0387a1dccd9eeccc2c380352",
+      "direct": 235,
+      "regional": 147,
+      "snapshot": 88,
+      "tier": 235,
+      "conforms": true,
+      "negativeControls": {
+        "missing": {
+          "focus_node": "<urn:qualia:anatomy:medical-atlas:production-wave-07:connected-holo:c1>",
+          "message": "0 value(s) < minCount 1",
+          "result_path": "q:retainedRegionalComponentAsset",
+          "severity": "Violation",
+          "source_constraint": null,
+          "source_constraint_component": "sh:MinCountConstraintComponent",
+          "value": null
+        },
+        "both": {
+          "focus_node": "<urn:qualia:anatomy:medical-atlas:production-wave-07:connected-holo:c1>",
+          "message": "1 value(s) > maxCount 0",
+          "result_path": "q:retainedPrimarySnapshotAsset",
+          "severity": "Violation",
+          "source_constraint": null,
+          "source_constraint_component": "sh:MaxCountConstraintComponent",
+          "value": null
+        }
+      }
+    },
+    "structureVault": {
+      "sha256": "773ca8e303108231addf98ab63279d56ade480f57f07f331820ee223c79d5740",
+      "direct": 235,
+      "regional": 147,
+      "snapshot": 88,
+      "tier": 235,
+      "conforms": true,
+      "negativeControls": {
+        "missing": {
+          "focus_node": "<urn:qualia:anatomy:medical-atlas:production-wave-07:connected-holo:c1>",
+          "message": "0 value(s) < minCount 1",
+          "result_path": "q:retainedRegionalComponentAsset",
+          "severity": "Violation",
+          "source_constraint": null,
+          "source_constraint_component": "sh:MinCountConstraintComponent",
+          "value": null
+        },
+        "both": {
+          "focus_node": "<urn:qualia:anatomy:medical-atlas:production-wave-07:connected-holo:c1>",
+          "message": "1 value(s) > maxCount 0",
+          "result_path": "q:retainedPrimarySnapshotAsset",
+          "severity": "Violation",
+          "source_constraint": null,
+          "source_constraint_component": "sh:MaxCountConstraintComponent",
+          "value": null
+        }
+      }
+    },
+    "queue": {
+      "sha256": "decb8a1d5bf18cc571260cb8b46da7bdf63daf5c322b6d686953bb1fa18d1cdb",
+      "direct": 235,
+      "regional": 147,
+      "snapshot": 88,
+      "tier": 235,
+      "conforms": true,
+      "negativeControls": {
+        "missing": {
+          "focus_node": "<urn:qualia:anatomy:medical-atlas:production-wave-07:connected-holo:c1>",
+          "message": "0 value(s) < minCount 1",
+          "result_path": "q:retainedRegionalComponentAsset",
+          "severity": "Violation",
+          "source_constraint": null,
+          "source_constraint_component": "sh:MinCountConstraintComponent",
+          "value": null
+        },
+        "both": {
+          "focus_node": "<urn:qualia:anatomy:medical-atlas:production-wave-07:connected-holo:c1>",
+          "message": "1 value(s) > maxCount 0",
+          "result_path": "q:retainedPrimarySnapshotAsset",
+          "severity": "Violation",
+          "source_constraint": null,
+          "source_constraint_component": "sh:MaxCountConstraintComponent",
+          "value": null
+        }
+      }
+    }
+  },
+  "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+  "license": "CC BY-NC-ND 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+}

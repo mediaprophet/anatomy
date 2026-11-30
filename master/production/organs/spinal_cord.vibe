@@ -1,0 +1,47 @@
+import "vibe:0.3/nquin" as nquin;
+requires [capability("capability.invoke")];
+
+let parity = nquin.wire.compute_wire_parity([115, 112, 105, 110, 97]);
+
+// Adult spinal cord CAD: tapered cord through the canal.
+// Y-up, +Z anterior, +X patient left, centimetres.
+// Do not use compile_vertebrate_anatomy_10d.
+
+let cord_p = capability.invoke("hypermedia.locus.construct", { shape: "circle", radius: 0.55, segments: 16 });
+let cord = capability.invoke("hypermedia.manifold.extrude", {
+    profile: cord_p,
+    path: [
+        [0.0000, 18.0000, 0.6000],
+        [0.0000, 12.0000, 1.4000],
+        [0.0000, 4.0000, 0.8000],
+        [0.0000, -4.0000, -0.4000],
+        [0.0000, -12.0000, -1.6000],
+        [0.0000, -20.0000, -0.8000],
+        [0.0000, -26.0000, 0.2000]
+    ],
+    caps: true
+});
+
+let organ = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+    title: "Adult spinal cord",
+    parts: [
+        { key: "spinal_cord", mesh: cord, color: [0.86, 0.78, 0.72, 1.0], roughness: 0.48, metallic: 0.02 }
+    ]
+});
+
+let emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-8.0, -10.0, -8.0],
+    voxel_size: 0.8,
+    grid_dims: [2, 2, 2],
+    epoch_s: 1700000000.0,
+    sources: [
+        { position: [0.0, 0.0, 0.0], e_amplitude: [300.0, 40.0, 80.0], wavelength_nm: 600.0, phase: 0.0, stokes: [0.15, 0.0, 0.0] }
+    ]
+});
+
+let mut asset = {files: [
+    {key: "spinal_cord.10d", resource: organ.container_10d},
+    {key: "spinal_cord.emf", resource: emf},
+    {key: "spinal_cord_turnaround.png", resource: organ.turntable_png},
+    {key: "spinal_cord_blueprint.svg", resource: organ.blueprint_svg}
+]};

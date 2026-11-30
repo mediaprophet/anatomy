@@ -1,0 +1,628 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix organ: <https://qualia.anatomy.example/ontology/organ#> .
+@prefix bio: <https://qualia.anatomy.example/ontology/bio#> .
+@prefix impact: <https://qualia.anatomy.example/ontology/impact#> .
+
+<https://schema.qualiadb.org/medical-atlas/knowledge/medical-atlas-workstreams> a owl:Ontology ;
+    rdfs:label "Medical atlas workstreams" ;
+    rdfs:comment "This graph records anatomical teaching knowledge in service of human rights, human dignity, and human agency. It addresses the natural person and the moral and material interests of the author. Sanctuary / selfhood of the depicted person is preserved. Distribution is under Permissive Commons terms compatible with CC BY-NC-ND 4.0." ;
+    dcterms:title "Medical atlas workstreams" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    dcterms:rightsHolder "Timothy Charles Holborn" ;
+    dcterms:rights "Copyright (c) 2026 Timothy Charles Holborn" ;
+    a:honours "human rights", "human dignity", "human agency", "natural person", "moral and material interests of the author", "sanctuary / selfhood", "Permissive Commons" .
+
+
+a:EvidenceSource a rdfs:Class ; rdfs:label "Evidence source" .
+a:Subsystem a rdfs:Class ; rdfs:label "Subsystem" .
+a:JointGroup a rdfs:Class ; rdfs:label "Joint group" .
+a:CervicalLandmarkSet a rdfs:Class ; rdfs:label "Cervical landmark set" .
+a:VariantTopic a rdfs:Class ; rdfs:label "Variant topic" .
+a:AdiposeCompartment a rdfs:Class ; rdfs:label "Adipose compartment" .
+a:sourceKey a rdf:Property .
+a:sourceUrl a rdf:Property .
+a:subsystem a rdf:Property .
+a:elementLabel a rdf:Property .
+a:jointGroupId a rdf:Property .
+a:laterality a rdf:Property .
+a:motion a rdf:Property .
+a:landmarkHost a rdf:Property .
+a:variantId a rdf:Property .
+a:variantTarget a rdf:Property .
+a:teachingNote a rdf:Property .
+a:compartmentId a rdf:Property .
+a:companionJson a rdf:Property .
+
+
+<https://schema.qualiadb.org/medical-atlas/knowledge/medical-atlas-workstreams> a:companionJson "master/knowledge/medical-atlas-workstreams.json" .
+
+a:source-terminology a a:EvidenceSource ;
+    a:sourceKey "terminology" ;
+    rdfs:label "terminology" ;
+    a:sourceUrl <https://ifaa.net/committees/anatomical-terminology-fipat/fipat-ifaa-terminologies/> .
+a:source-cells a a:EvidenceSource ;
+    a:sourceKey "cells" ;
+    rdfs:label "cells" ;
+    a:sourceUrl <https://humanatlas.io/asctb-tables> .
+a:source-motion a a:EvidenceSource ;
+    a:sourceKey "motion" ;
+    rdfs:label "motion" ;
+    a:sourceUrl <https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements> .
+a:source-joints a a:EvidenceSource ;
+    a:sourceKey "joints" ;
+    rdfs:label "joints" ;
+    a:sourceUrl <https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints> .
+a:source-biliary a a:EvidenceSource ;
+    a:sourceKey "biliary" ;
+    rdfs:label "biliary" ;
+    a:sourceUrl <https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/definition-facts> .
+a:source-psc a a:EvidenceSource ;
+    a:sourceKey "psc" ;
+    rdfs:label "psc" ;
+    a:sourceUrl <https://www.niddk.nih.gov/health-information/liver-disease/primary-sclerosing-cholangitis/definition-facts> .
+a:source-salivary a a:EvidenceSource ;
+    a:sourceKey "salivary" ;
+    rdfs:label "salivary" ;
+    a:sourceUrl <https://www.nidcr.nih.gov/health-info/saliva-salivary-gland-disorders> .
+a:source-adipose a a:EvidenceSource ;
+    a:sourceKey "adipose" ;
+    rdfs:label "adipose" ;
+    a:sourceUrl <https://pmc.ncbi.nlm.nih.gov/articles/PMC1894646/> .
+
+a:subsystem-circulatory a a:Subsystem ;
+    a:subsystem "circulatory" ;
+    rdfs:label "circulatory" ;
+    a:elementLabel "right atrium" ;
+    a:elementLabel "left atrium" ;
+    a:elementLabel "right ventricle" ;
+    a:elementLabel "left ventricle" ;
+    a:elementLabel "interatrial septum" ;
+    a:elementLabel "interventricular septum" ;
+    a:elementLabel "mitral valve" ;
+    a:elementLabel "tricuspid valve" ;
+    a:elementLabel "aortic valve" ;
+    a:elementLabel "pulmonary valve" ;
+    a:elementLabel "chordae tendineae" ;
+    a:elementLabel "papillary muscles" ;
+    a:elementLabel "sinoatrial node" ;
+    a:elementLabel "atrioventricular node" ;
+    a:elementLabel "atrioventricular bundle" ;
+    a:elementLabel "right coronary artery" ;
+    a:elementLabel "left coronary artery" ;
+    a:elementLabel "circumflex artery" ;
+    a:elementLabel "anterior interventricular artery" ;
+    a:elementLabel "coronary sinus" .
+
+a:subsystem-respiratory a a:Subsystem ;
+    a:subsystem "respiratory" ;
+    rdfs:label "respiratory" ;
+    a:elementLabel "nasal cavity" ;
+    a:elementLabel "paranasal sinuses" ;
+    a:elementLabel "epiglottis" ;
+    a:elementLabel "vocal folds" ;
+    a:elementLabel "pleura" ;
+    a:elementLabel "bronchopulmonary segments" ;
+    a:elementLabel "respiratory bronchioles" ;
+    a:elementLabel "alveolar ducts" ;
+    a:elementLabel "alveolar sacs" ;
+    a:elementLabel "alveolar capillary interface" .
+
+a:subsystem-digestive a a:Subsystem ;
+    a:subsystem "digestive" ;
+    rdfs:label "digestive" ;
+    a:elementLabel "pharynx" ;
+    a:elementLabel "gastric cardia" ;
+    a:elementLabel "gastric fundus" ;
+    a:elementLabel "pylorus" ;
+    a:elementLabel "duodenum" ;
+    a:elementLabel "jejunum" ;
+    a:elementLabel "ileum" ;
+    a:elementLabel "appendix" ;
+    a:elementLabel "caecum" ;
+    a:elementLabel "rectum" ;
+    a:elementLabel "greater omentum" ;
+    a:elementLabel "lesser omentum" ;
+    a:elementLabel "small bowel mesentery" ;
+    a:elementLabel "gallbladder" ;
+    a:elementLabel "gallbladder fundus" ;
+    a:elementLabel "gallbladder body" ;
+    a:elementLabel "gallbladder neck" ;
+    a:elementLabel "intrahepatic bile ducts" ;
+    a:elementLabel "left hepatic duct" ;
+    a:elementLabel "right hepatic duct" ;
+    a:elementLabel "common hepatic duct" ;
+    a:elementLabel "cystic duct" ;
+    a:elementLabel "common bile duct" ;
+    a:elementLabel "hepatopancreatic ampulla" ;
+    a:elementLabel "hepatopancreatic sphincter" ;
+    a:elementLabel "major duodenal papilla" .
+
+a:subsystem-nervous a a:Subsystem ;
+    a:subsystem "nervous" ;
+    rdfs:label "nervous" ;
+    a:elementLabel "cerebral lobes" ;
+    a:elementLabel "basal nuclei" ;
+    a:elementLabel "thalamus" ;
+    a:elementLabel "cerebellar lobules" ;
+    a:elementLabel "midbrain" ;
+    a:elementLabel "pons" ;
+    a:elementLabel "medulla oblongata" ;
+    a:elementLabel "cerebral ventricles" ;
+    a:elementLabel "meninges" ;
+    a:elementLabel "cervical spinal roots" ;
+    a:elementLabel "thoracic spinal roots" ;
+    a:elementLabel "lumbar spinal roots" ;
+    a:elementLabel "sacral spinal roots" ;
+    a:elementLabel "brachial plexus" ;
+    a:elementLabel "lumbosacral plexus" .
+
+a:subsystem-muscular a a:Subsystem ;
+    a:subsystem "muscular" ;
+    rdfs:label "muscular" ;
+    a:elementLabel "muscle heads and bellies" ;
+    a:elementLabel "myotendinous junctions" ;
+    a:elementLabel "entheses" ;
+    a:elementLabel "retinacula" ;
+    a:elementLabel "aponeuroses" ;
+    a:elementLabel "fascial compartments" ;
+    a:elementLabel "tendon pulleys" ;
+    a:elementLabel "tendon sheaths" ;
+    a:elementLabel "muscle spindles" .
+
+a:subsystem-skeletal a a:Subsystem ;
+    a:subsystem "skeletal" ;
+    rdfs:label "skeletal" ;
+    a:elementLabel "cortical bone" ;
+    a:elementLabel "trabecular bone" ;
+    a:elementLabel "bone marrow cavities" ;
+    a:elementLabel "joint cartilage" ;
+    a:elementLabel "joint capsules" ;
+    a:elementLabel "synovial membranes" ;
+    a:elementLabel "bursae" ;
+    a:elementLabel "intervertebral discs" ;
+    a:elementLabel "articular labra" ;
+    a:elementLabel "menisci" .
+
+a:subsystem-endocrine a a:Subsystem ;
+    a:subsystem "endocrine" ;
+    rdfs:label "endocrine" ;
+    a:elementLabel "anterior pituitary" ;
+    a:elementLabel "posterior pituitary" ;
+    a:elementLabel "pituitary stalk" ;
+    a:elementLabel "pineal gland" ;
+    a:elementLabel "thyroid isthmus" ;
+    a:elementLabel "thyroid follicles" ;
+    a:elementLabel "superior parathyroid glands" ;
+    a:elementLabel "inferior parathyroid glands" ;
+    a:elementLabel "adrenal cortex" ;
+    a:elementLabel "adrenal medulla" ;
+    a:elementLabel "pancreatic islets" .
+
+a:subsystem-immune_lymphatic a a:Subsystem ;
+    a:subsystem "immune_lymphatic" ;
+    rdfs:label "immune lymphatic" ;
+    a:elementLabel "lymphatic capillaries" ;
+    a:elementLabel "lymphatic collecting vessels" ;
+    a:elementLabel "thoracic duct" ;
+    a:elementLabel "right lymphatic duct" ;
+    a:elementLabel "regional lymph node chains" ;
+    a:elementLabel "bone marrow" ;
+    a:elementLabel "splenic white pulp" ;
+    a:elementLabel "splenic red pulp" ;
+    a:elementLabel "thymic cortex" ;
+    a:elementLabel "thymic medulla" .
+
+a:subsystem-integumentary a a:Subsystem ;
+    a:subsystem "integumentary" ;
+    rdfs:label "integumentary" ;
+    a:elementLabel "epidermis" ;
+    a:elementLabel "dermis" ;
+    a:elementLabel "hypodermis" ;
+    a:elementLabel "hair follicles" ;
+    a:elementLabel "sebaceous glands" ;
+    a:elementLabel "eccrine sweat glands" ;
+    a:elementLabel "apocrine sweat glands" ;
+    a:elementLabel "nail apparatus" ;
+    a:elementLabel "subcutaneous adipose tissue" .
+
+a:subsystem-urinary a a:Subsystem ;
+    a:subsystem "urinary" ;
+    rdfs:label "urinary" ;
+    a:elementLabel "renal cortex" ;
+    a:elementLabel "renal medulla" ;
+    a:elementLabel "renal papillae" ;
+    a:elementLabel "minor calyces" ;
+    a:elementLabel "major calyces" ;
+    a:elementLabel "renal pelvis" ;
+    a:elementLabel "glomeruli" ;
+    a:elementLabel "nephron segments" ;
+    a:elementLabel "collecting ducts" ;
+    a:elementLabel "bladder trigone" ;
+    a:elementLabel "urethral sphincters" .
+
+a:subsystem-reproductive a a:Subsystem ;
+    a:subsystem "reproductive" ;
+    rdfs:label "reproductive" ;
+    a:elementLabel "pelvic floor" ;
+    a:elementLabel "uterine endometrium" ;
+    a:elementLabel "uterine myometrium" ;
+    a:elementLabel "cervical canal" ;
+    a:elementLabel "vagina" ;
+    a:elementLabel "vulvar structures" ;
+    a:elementLabel "ovarian follicles" ;
+    a:elementLabel "uterine tube fimbriae" ;
+    a:elementLabel "testicular lobules" ;
+    a:elementLabel "epididymis" ;
+    a:elementLabel "ductus deferens" ;
+    a:elementLabel "seminal glands" ;
+    a:elementLabel "ejaculatory ducts" ;
+    a:elementLabel "prostatic zones" ;
+    a:elementLabel "penile erectile bodies" ;
+    a:elementLabel "mammary ductal tree" .
+
+a:subsystem-sensory a a:Subsystem ;
+    a:subsystem "sensory" ;
+    rdfs:label "sensory" ;
+    a:elementLabel "cornea" ;
+    a:elementLabel "lens" ;
+    a:elementLabel "retinal layers" ;
+    a:elementLabel "fovea" ;
+    a:elementLabel "optic disc" ;
+    a:elementLabel "cochlea" ;
+    a:elementLabel "organ of Corti" ;
+    a:elementLabel "tympanic membrane" ;
+    a:elementLabel "olfactory epithelium" ;
+    a:elementLabel "taste buds" ;
+    a:elementLabel "cutaneous sensory receptors" .
+
+a:subsystem-vestibular a a:Subsystem ;
+    a:subsystem "vestibular" ;
+    rdfs:label "vestibular" ;
+    a:elementLabel "semicircular ducts" ;
+    a:elementLabel "ampullae" ;
+    a:elementLabel "utricle" ;
+    a:elementLabel "saccule" ;
+    a:elementLabel "vestibular nerve" .
+
+a:subsystem-exocrine a a:Subsystem ;
+    a:subsystem "exocrine" ;
+    rdfs:label "exocrine" ;
+    a:elementLabel "parotid gland" ;
+    a:elementLabel "parotid duct" ;
+    a:elementLabel "submandibular gland" ;
+    a:elementLabel "submandibular duct" ;
+    a:elementLabel "sublingual glands" ;
+    a:elementLabel "sublingual ducts" ;
+    a:elementLabel "lacrimal gland" ;
+    a:elementLabel "nasolacrimal duct" ;
+    a:elementLabel "pancreatic acini" ;
+    a:elementLabel "main pancreatic duct" ;
+    a:elementLabel "accessory pancreatic duct" .
+
+a:subsystem-ecs a a:Subsystem ;
+    a:subsystem "ecs" ;
+    rdfs:label "ecs" ;
+    a:elementLabel "evidenced CB1 receptor distributions" ;
+    a:elementLabel "evidenced CB2 receptor distributions" ;
+    a:elementLabel "endocannabinoid signalling relationships" .
+
+a:subsystem-ens a a:Subsystem ;
+    a:subsystem "ens" ;
+    rdfs:label "ens" ;
+    a:elementLabel "myenteric plexus" ;
+    a:elementLabel "submucosal plexus" ;
+    a:elementLabel "enteric ganglia" .
+
+a:subsystem-glymphatic a a:Subsystem ;
+    a:subsystem "glymphatic" ;
+    rdfs:label "glymphatic" ;
+    a:elementLabel "periarterial spaces" ;
+    a:elementLabel "perivenous spaces" ;
+    a:elementLabel "astrocytic endfeet" ;
+    a:elementLabel "evidenced CSF exchange pathways" .
+
+a:joint-cranial-sutures a a:JointGroup ;
+    a:jointGroupId "cranial-sutures" ;
+    rdfs:label "Skull sutures and gomphoses" ;
+    a:laterality "fixed-or-limited" ;
+    a:motion "Explain fixed or limited motion per articulation" .
+a:joint-temporomandibular a a:JointGroup ;
+    a:jointGroupId "temporomandibular" ;
+    rdfs:label "Temporomandibular joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Elevation, depression, protraction, retraction, deviation and coupled rotation/translation" .
+a:joint-ossicular a a:JointGroup ;
+    a:jointGroupId "ossicular" ;
+    rdfs:label "Incudomalleolar and incudostapedial joints" ;
+    a:laterality "bilateral" ;
+    a:motion "Small transmitted oscillation and attachment relationships" .
+a:joint-atlanto-occipital a a:JointGroup ;
+    a:jointGroupId "atlanto-occipital" ;
+    rdfs:label "Atlanto-occipital joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Flexion/extension with coupled lateral motion" .
+a:joint-atlantoaxial-median a a:JointGroup ;
+    a:jointGroupId "atlantoaxial-median" ;
+    rdfs:label "Median atlantoaxial joint" ;
+    a:laterality "midline" ;
+    a:motion "Rotation of atlas about dens with lateral joint coupling" .
+a:joint-atlantoaxial-lateral a a:JointGroup ;
+    a:jointGroupId "atlantoaxial-lateral" ;
+    rdfs:label "Lateral atlantoaxial joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Coupled facet glide" .
+a:joint-sternoclavicular a a:JointGroup ;
+    a:jointGroupId "sternoclavicular" ;
+    rdfs:label "Sternoclavicular joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Elevation/depression, protraction/retraction and clavicular rotation" .
+a:joint-acromioclavicular a a:JointGroup ;
+    a:jointGroupId "acromioclavicular" ;
+    rdfs:label "Acromioclavicular joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Scapular adjustment relative to clavicle" .
+a:joint-scapulothoracic a a:JointGroup ;
+    a:jointGroupId "scapulothoracic" ;
+    rdfs:label "Scapulothoracic functional articulation" ;
+    a:laterality "bilateral" ;
+    a:motion "Scapular translation, rotation and tilt" .
+a:joint-glenohumeral a a:JointGroup ;
+    a:jointGroupId "glenohumeral" ;
+    rdfs:label "Glenohumeral joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Flexion/extension, abduction/adduction, axial rotation and coupled motion" .
+a:joint-humeroulnar a a:JointGroup ;
+    a:jointGroupId "humeroulnar" ;
+    rdfs:label "Humeroulnar joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Flexion and extension" .
+a:joint-humeroradial a a:JointGroup ;
+    a:jointGroupId "humeroradial" ;
+    rdfs:label "Humeroradial joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Elbow flexion/extension and radial head rotation" .
+a:joint-proximal-radioulnar a a:JointGroup ;
+    a:jointGroupId "proximal-radioulnar" ;
+    rdfs:label "Proximal radioulnar joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Pronation and supination" .
+a:joint-distal-radioulnar a a:JointGroup ;
+    a:jointGroupId "distal-radioulnar" ;
+    rdfs:label "Distal radioulnar joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Pronation and supination coupled to proximal joint" .
+a:joint-radiocarpal a a:JointGroup ;
+    a:jointGroupId "radiocarpal" ;
+    rdfs:label "Radiocarpal joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Flexion/extension and radial/ulnar deviation coupled with midcarpal motion" .
+a:joint-midcarpal a a:JointGroup ;
+    a:jointGroupId "midcarpal" ;
+    rdfs:label "Midcarpal joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Carpal coupling during wrist motion" .
+a:joint-intercarpal a a:JointGroup ;
+    a:jointGroupId "intercarpal" ;
+    rdfs:label "Intercarpal articulations" ;
+    a:laterality "bilateral" ;
+    a:motion "Individual carpal glides and constraints" .
+a:joint-sacroiliac a a:JointGroup ;
+    a:jointGroupId "sacroiliac" ;
+    rdfs:label "Sacroiliac joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Small rotation and translation under specified load" .
+a:joint-pubic-symphysis a a:JointGroup ;
+    a:jointGroupId "pubic-symphysis" ;
+    rdfs:label "Pubic symphysis" ;
+    a:laterality "fixed-or-limited" ;
+    a:motion "Limited motion and role in the pelvic ring" .
+a:joint-hip a a:JointGroup ;
+    a:jointGroupId "hip" ;
+    rdfs:label "Hip joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Flexion/extension, abduction/adduction and rotation" .
+a:joint-tibiofemoral a a:JointGroup ;
+    a:jointGroupId "tibiofemoral" ;
+    rdfs:label "Tibiofemoral joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Flexion/extension with roll, glide and coupled rotation" .
+a:joint-patellofemoral a a:JointGroup ;
+    a:jointGroupId "patellofemoral" ;
+    rdfs:label "Patellofemoral joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Track patellar glide and tilt against femur" .
+a:joint-proximal-tibiofibular a a:JointGroup ;
+    a:jointGroupId "proximal-tibiofibular" ;
+    rdfs:label "Proximal tibiofibular joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Small glides and rotation" .
+a:joint-distal-tibiofibular a a:JointGroup ;
+    a:jointGroupId "distal-tibiofibular" ;
+    rdfs:label "Distal tibiofibular syndesmosis" ;
+    a:laterality "bilateral" ;
+    a:motion "Small constrained motion during ankle movement" .
+a:joint-talocrural a a:JointGroup ;
+    a:jointGroupId "talocrural" ;
+    rdfs:label "Talocrural joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Dorsiflexion and plantarflexion with physiological coupling" .
+a:joint-subtalar a a:JointGroup ;
+    a:jointGroupId "subtalar" ;
+    rdfs:label "Subtalar joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Inversion/eversion in coupled hindfoot motion" .
+a:joint-talonavicular a a:JointGroup ;
+    a:jointGroupId "talonavicular" ;
+    rdfs:label "Talonavicular joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Midtarsal coupling" .
+a:joint-calcaneocuboid a a:JointGroup ;
+    a:jointGroupId "calcaneocuboid" ;
+    rdfs:label "Calcaneocuboid joint" ;
+    a:laterality "bilateral" ;
+    a:motion "Midtarsal coupling" .
+a:joint-intertarsal a a:JointGroup ;
+    a:jointGroupId "intertarsal" ;
+    rdfs:label "Intertarsal articulations" ;
+    a:laterality "bilateral" ;
+    a:motion "Individual tarsal glides and constraints" .
+a:joint-sacrococcygeal a a:JointGroup ;
+    a:jointGroupId "sacrococcygeal" ;
+    rdfs:label "Sacrococcygeal joint" ;
+    a:laterality "midline" ;
+    a:motion "Limited motion reviewed separately from fused reference geometry" .
+
+a:landmarks-vertebra-c1 a a:CervicalLandmarkSet ;
+    a:landmarkHost "vertebra-c1" ;
+    rdfs:label "vertebra-c1" ;
+    a:elementLabel "anterior arch" ;
+    a:elementLabel "posterior arch" ;
+    a:elementLabel "anterior tubercle" ;
+    a:elementLabel "posterior tubercle" ;
+    a:elementLabel "facet for dens" ;
+    a:elementLabel "left lateral mass" ;
+    a:elementLabel "right lateral mass" ;
+    a:elementLabel "left superior articular facet" ;
+    a:elementLabel "right superior articular facet" ;
+    a:elementLabel "left inferior articular facet" ;
+    a:elementLabel "right inferior articular facet" ;
+    a:elementLabel "left transverse process" ;
+    a:elementLabel "right transverse process" ;
+    a:elementLabel "left transverse foramen" ;
+    a:elementLabel "right transverse foramen" ;
+    a:elementLabel "left vertebral artery groove" ;
+    a:elementLabel "right vertebral artery groove" ;
+    a:elementLabel "vertebral foramen" .
+
+a:landmarks-vertebra-c2 a a:CervicalLandmarkSet ;
+    a:landmarkHost "vertebra-c2" ;
+    rdfs:label "vertebra-c2" ;
+    a:elementLabel "dens apex" ;
+    a:elementLabel "dens base" ;
+    a:elementLabel "anterior articular facet of dens" ;
+    a:elementLabel "posterior articular facet of dens" ;
+    a:elementLabel "vertebral body" ;
+    a:elementLabel "vertebral foramen" ;
+    a:elementLabel "spinous process" ;
+    a:elementLabel "left pedicle" ;
+    a:elementLabel "right pedicle" ;
+    a:elementLabel "left lamina" ;
+    a:elementLabel "right lamina" ;
+    a:elementLabel "left superior articular facet" ;
+    a:elementLabel "right superior articular facet" ;
+    a:elementLabel "left inferior articular facet" ;
+    a:elementLabel "right inferior articular facet" ;
+    a:elementLabel "left transverse process" ;
+    a:elementLabel "right transverse process" ;
+    a:elementLabel "left transverse foramen" ;
+    a:elementLabel "right transverse foramen" ;
+    a:elementLabel "left pars interarticularis" ;
+    a:elementLabel "right pars interarticularis" .
+
+a:variant-cystic-duct-obstruction a a:VariantTopic ;
+    a:variantId "cystic-duct-obstruction" ;
+    rdfs:label "Cystic duct obstruction" ;
+    a:variantTarget "cystic-duct" ;
+    a:variantTarget "gallbladder" ;
+    a:teachingNote "Separate luminal obstruction from gallbladder wall changes." .
+
+a:variant-common-bile-duct-stone a a:VariantTopic ;
+    a:variantId "common-bile-duct-stone" ;
+    rdfs:label "Common bile duct stone" ;
+    a:variantTarget "common-bile-duct" ;
+    a:variantTarget "hepatopancreatic-ampulla" ;
+    a:teachingNote "Localize the obstruction while preserving a baseline duct tree." .
+
+a:variant-cholecystitis a a:VariantTopic ;
+    a:variantId "cholecystitis" ;
+    rdfs:label "Gallbladder inflammation" ;
+    a:variantTarget "gallbladder" ;
+    a:variantTarget "gallbladder-neck" ;
+    a:teachingNote "Require source evidence for wall and surrounding tissue views." .
+
+a:variant-cholangitis a a:VariantTopic ;
+    a:variantId "cholangitis" ;
+    rdfs:label "Bile duct inflammation topic" ;
+    a:variantTarget "common-bile-duct" ;
+    a:variantTarget "intrahepatic-bile-ducts" ;
+    a:teachingNote "Model anatomy and altered layers from evidence; an overlay is not a diagnostic sign." .
+
+a:variant-gallstone-pancreatitis a a:VariantTopic ;
+    a:variantId "gallstone-pancreatitis" ;
+    rdfs:label "Gallstone pancreatitis" ;
+    a:variantTarget "pancreas" ;
+    a:variantTarget "common-bile-duct" ;
+    a:variantTarget "hepatopancreatic-ampulla" ;
+    a:variantTarget "main-pancreatic-duct" ;
+    a:teachingNote "Show anatomy of the possible obstruction and separate pancreatic tissue changes." .
+
+a:variant-duct-branch-variation a a:VariantTopic ;
+    a:variantId "duct-branch-variation" ;
+    rdfs:label "Biliary branching variant" ;
+    a:variantTarget "left-hepatic-duct" ;
+    a:variantTarget "right-hepatic-duct" ;
+    a:variantTarget "cystic-duct" ;
+    a:teachingNote "Alternate connectivity is a separately sourced variant, with patency and endpoint checks." .
+
+a:variant-primary-sclerosing-cholangitis a a:VariantTopic ;
+    a:variantId "primary-sclerosing-cholangitis" ;
+    rdfs:label "Primary sclerosing cholangitis" ;
+    a:variantTarget "intrahepatic-bile-ducts" ;
+    a:variantTarget "left-hepatic-duct" ;
+    a:variantTarget "right-hepatic-duct" ;
+    a:variantTarget "common-hepatic-duct" ;
+    a:variantTarget "common-bile-duct" ;
+    a:teachingNote "Represent inflammation, scarring and narrowing as distinct evidence-backed layers." .
+
+a:variant-parotid-gland-inflammation a a:VariantTopic ;
+    a:variantId "parotid-gland-inflammation" ;
+    rdfs:label "Parotid gland inflammation" ;
+    a:variantTarget "parotid-gland" ;
+    a:variantTarget "parotid-duct" ;
+    a:teachingNote "Distinguish duct obstruction, tissue inflammation and infection in educational views." .
+
+a:variant-submandibular-gland-inflammation a a:VariantTopic ;
+    a:variantId "submandibular-gland-inflammation" ;
+    rdfs:label "Submandibular gland inflammation" ;
+    a:variantTarget "submandibular-gland" ;
+    a:variantTarget "submandibular-duct" ;
+    a:teachingNote "Register the duct separately from the gland and record the source for each alteration." .
+
+a:adipose-abdominal-subcutaneous a a:AdiposeCompartment ;
+    a:compartmentId "abdominal-subcutaneous" ;
+    rdfs:label "Abdominal subcutaneous adipose" .
+a:adipose-gluteofemoral-subcutaneous a a:AdiposeCompartment ;
+    a:compartmentId "gluteofemoral-subcutaneous" ;
+    rdfs:label "Gluteofemoral subcutaneous adipose" .
+a:adipose-omental a a:AdiposeCompartment ;
+    a:compartmentId "omental" ;
+    rdfs:label "Omental adipose" .
+a:adipose-mesenteric a a:AdiposeCompartment ;
+    a:compartmentId "mesenteric" ;
+    rdfs:label "Mesenteric adipose" .
+a:adipose-retroperitoneal a a:AdiposeCompartment ;
+    a:compartmentId "retroperitoneal" ;
+    rdfs:label "Retroperitoneal adipose" .
+a:adipose-perirenal a a:AdiposeCompartment ;
+    a:compartmentId "perirenal" ;
+    rdfs:label "Perirenal adipose" .
+a:adipose-epicardial a a:AdiposeCompartment ;
+    a:compartmentId "epicardial" ;
+    rdfs:label "Epicardial adipose" .
+a:adipose-paracardial a a:AdiposeCompartment ;
+    a:compartmentId "paracardial" ;
+    rdfs:label "Paracardial adipose" .
+a:adipose-intermuscular a a:AdiposeCompartment ;
+    a:compartmentId "intermuscular" ;
+    rdfs:label "Intermuscular adipose" .
+a:adipose-intramuscular a a:AdiposeCompartment ;
+    a:compartmentId "intramuscular" ;
+    rdfs:label "Intramuscular adipose" .
+a:adipose-marrow a a:AdiposeCompartment ;
+    a:compartmentId "marrow" ;
+    rdfs:label "Marrow adipose" .

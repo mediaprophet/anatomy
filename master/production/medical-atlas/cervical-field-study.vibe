@@ -1,0 +1,5 @@
+requires [capability("capability.invoke")];
+
+let source_mesh = capability.invoke("hypermedia.manifold.import_mesh", {input: "vertebra.stl", format: "stl"});
+let signed_distance = capability.invoke("hypermedia.manifold.mesh_to_sdf_brick", {mesh: source_mesh, resolution: 24, padding: 2.0, attribute_policy: "discard"});
+let mut asset = {files: [{key: "surface.sdf", resource: signed_distance}]};

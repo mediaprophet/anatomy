@@ -1,0 +1,101 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix organ: <https://qualia.anatomy.example/ontology/organ#> .
+@prefix bio: <https://qualia.anatomy.example/ontology/bio#> .
+@prefix impact: <https://qualia.anatomy.example/ontology/impact#> .
+
+<https://schema.qualiadb.org/medical-atlas/knowledge/dicom-organ-map> a owl:Ontology ;
+    rdfs:label "DICOM organ token map" ;
+    rdfs:comment "This graph records anatomical teaching knowledge in service of human rights, human dignity, and human agency. It addresses the natural person and the moral and material interests of the author. Sanctuary / selfhood of the depicted person is preserved. Distribution is under Permissive Commons terms compatible with CC BY-NC-ND 4.0." ;
+    dcterms:title "DICOM organ token map" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    dcterms:rightsHolder "Timothy Charles Holborn" ;
+    dcterms:rights "Copyright (c) 2026 Timothy Charles Holborn" ;
+    a:honours "human rights", "human dignity", "human agency", "natural person", "moral and material interests of the author", "sanctuary / selfhood", "Permissive Commons" .
+
+
+a:DicomOrganMatcher a rdfs:Class ; rdfs:label "DICOM organ matcher" .
+a:token a rdf:Property ; rdfs:label "metadata token" .
+a:mapsToOrgan a rdf:Property ; rdfs:label "maps to organ" .
+a:mapsToOrganIri a rdf:Property ; rdfs:label "maps to organ IRI" .
+a:mapNote a rdf:Property ; rdfs:label "map note" .
+a:mapVersion a rdf:Property .
+a:companionJson a rdf:Property .
+
+
+<https://schema.qualiadb.org/medical-atlas/knowledge/dicom-organ-map> a:mapVersion "1.0.0" ;
+    dcterms:description "Maps common DICOM metadata tokens to Anatomy bundled organ models." ;
+    a:companionJson "master/knowledge/dicom-organ-map.json" .
+<https://schema.qualiadb.org/medical-atlas/knowledge/dicom-organ-map> a:mapNote "Inference uses Body Part Examined (0018,0015) and Series/Study Description." .
+<https://schema.qualiadb.org/medical-atlas/knowledge/dicom-organ-map> a:mapNote "Spatial registration is heuristic in phase 1; true patient-space transforms belong in dicomOverlay.placement from the host/graph." .
+
+a:dicom-matcher-01-heart a a:DicomOrganMatcher ;
+    rdfs:label "Heart DICOM matcher" ;
+    a:token "heart", "cardiac", "coronary", "aorta" ;
+    a:mapsToOrgan "Heart" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#heart> .
+
+a:dicom-matcher-02-lung a a:DicomOrganMatcher ;
+    rdfs:label "Lung DICOM matcher" ;
+    a:token "lung", "pulmonary", "chest ct", "thorax" ;
+    a:mapsToOrgan "Lung" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#lung> .
+
+a:dicom-matcher-03-liver a a:DicomOrganMatcher ;
+    rdfs:label "Liver DICOM matcher" ;
+    a:token "liver", "hepatic" ;
+    a:mapsToOrgan "Liver" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#liver> .
+
+a:dicom-matcher-04-brain-allen a a:DicomOrganMatcher ;
+    rdfs:label "Brain (Allen) DICOM matcher" ;
+    a:token "brain", "cerebral", "cranial", "head" ;
+    a:mapsToOrgan "Brain (Allen)" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#brain> .
+
+a:dicom-matcher-05-kidney-left a a:DicomOrganMatcher ;
+    rdfs:label "Kidney (Left) DICOM matcher" ;
+    a:token "kidney", "renal" ;
+    a:mapsToOrgan "Kidney (Left)" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#kidney_left> .
+
+a:dicom-matcher-06-pancreas a a:DicomOrganMatcher ;
+    rdfs:label "Pancreas DICOM matcher" ;
+    a:token "pancrea", "pancreatic" ;
+    a:mapsToOrgan "Pancreas" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#pancreas> .
+
+a:dicom-matcher-07-spleen a a:DicomOrganMatcher ;
+    rdfs:label "Spleen DICOM matcher" ;
+    a:token "spleen", "splenic" ;
+    a:mapsToOrgan "Spleen" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#spleen> .
+
+a:dicom-matcher-08-small-intestine a a:DicomOrganMatcher ;
+    rdfs:label "Small Intestine DICOM matcher" ;
+    a:token "intestin", "bowel", "abdomen" ;
+    a:mapsToOrgan "Small Intestine" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#small_intestine> .
+
+a:dicom-matcher-09-prostate a a:DicomOrganMatcher ;
+    rdfs:label "Prostate DICOM matcher" ;
+    a:token "prostate" ;
+    a:mapsToOrgan "Prostate" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#prostate> .
+
+a:dicom-matcher-10-uterus a a:DicomOrganMatcher ;
+    rdfs:label "Uterus DICOM matcher" ;
+    a:token "uterus", "uterine" ;
+    a:mapsToOrgan "Uterus" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#uterus> .
+
+a:dicom-matcher-11-ovary-left a a:DicomOrganMatcher ;
+    rdfs:label "Ovary (Left) DICOM matcher" ;
+    a:token "ovary", "ovarian" ;
+    a:mapsToOrgan "Ovary (Left)" ;
+    a:mapsToOrganIri <https://qualia.anatomy.example/ontology/organ#ovary_left> .
+

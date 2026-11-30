@@ -1,0 +1,48 @@
+import "vibe:0.3/nquin" as nquin;
+requires [capability("capability.invoke")];
+
+let parity = nquin.wire.compute_wire_parity([101, 121, 101, 108, 101]);
+
+// Adult left eye CAD: globe revolve plus optic nerve.
+// Y-up, +Z anterior, +X patient left, centimetres.
+// Do not use compile_vertebrate_anatomy_10d.
+
+let globe = capability.invoke("hypermedia.manifold.revolve", {
+    points: [[0.05, 0.0], [1.05, 0.15], [1.22, 0.7], [1.18, 1.3], [0.9, 1.9], [0.35, 2.35], [0.08, 2.42]],
+    segments: 28
+});
+let nerve_p = capability.invoke("hypermedia.locus.construct", { shape: "circle", radius: 0.16, segments: 12 });
+let nerve = capability.invoke("hypermedia.manifold.extrude", {
+    profile: nerve_p,
+    path: [
+        [0.0000, 0.0500, -1.1500],
+        [0.1500, 0.0000, -2.4000],
+        [0.3500, -0.1000, -3.6000]
+    ],
+    caps: true
+});
+
+let organ = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+    title: "Adult left eye",
+    parts: [
+        { key: "eye_left", mesh: globe, color: [0.92, 0.90, 0.88, 1.0], roughness: 0.48, metallic: 0.02 },
+        { key: "optic_nerve", mesh: nerve, color: [0.72, 0.58, 0.52, 1.0], roughness: 0.5, metallic: 0.02 }
+    ]
+});
+
+let emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-8.0, -10.0, -8.0],
+    voxel_size: 0.8,
+    grid_dims: [2, 2, 2],
+    epoch_s: 1700000000.0,
+    sources: [
+        { position: [0.0, 0.0, 0.0], e_amplitude: [300.0, 40.0, 80.0], wavelength_nm: 600.0, phase: 0.0, stokes: [0.15, 0.0, 0.0] }
+    ]
+});
+
+let mut asset = {files: [
+    {key: "eye_left.10d", resource: organ.container_10d},
+    {key: "eye_left.emf", resource: emf},
+    {key: "eye_left_turnaround.png", resource: organ.turntable_png},
+    {key: "eye_left_blueprint.svg", resource: organ.blueprint_svg}
+]};

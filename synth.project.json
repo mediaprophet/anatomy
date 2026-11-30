@@ -1,0 +1,8 @@
+{
+  "schema": "synth.project/v1",
+  "name": "human-anatomy",
+  "brief": "Human anatomy assets produced through Synth for QualiaDB patient understanding and OSCE training. Working is in progress. Delivered is what has been published from this repo so far.",
+  "sources": ["master/production"],
+  "working": "working",
+  "delivered": "distribution"
+}

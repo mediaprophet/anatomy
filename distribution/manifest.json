@@ -14,11 +14,27 @@
     "container": "containers/anatomy-atlas.hmc",
     "sha256": "cafb5c0314b9d62eb0a3e27b5ba4942024fb3baf60769f81d89135d2fe8c770b",
     "members": "members/atlas-master/",
-    "licence": "CC-BY-4.0",
     "bodies": [
-      {"id": "male", "organs_packed": 26, "hmc": "members/atlas-master/male.hmc", "fit": "members/atlas-master/male.fit.json", "constitution": "members/atlas-master/male.constitution.json", "report": "members/atlas-master/male.json"},
-      {"id": "female", "organs_packed": 33, "hmc": "members/atlas-master/female.hmc", "fit": "members/atlas-master/female.fit.json", "constitution": "members/atlas-master/female.constitution.json", "report": "members/atlas-master/female.json"}
-    ]
+      {
+        "id": "male",
+        "organs_packed": 26,
+        "hmc": "members/atlas-master/male.hmc",
+        "fit": "members/atlas-master/male.fit.json",
+        "constitution": "members/atlas-master/male.constitution.json",
+        "report": "members/atlas-master/male.json"
+      },
+      {
+        "id": "female",
+        "organs_packed": 33,
+        "hmc": "members/atlas-master/female.hmc",
+        "fit": "members/atlas-master/female.fit.json",
+        "constitution": "members/atlas-master/female.constitution.json",
+        "report": "members/atlas-master/female.json"
+      }
+    ],
+    "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+    "license": "CC BY-NC-ND 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
   },
   "authored": {
     "source": "master/production/human_authored.vibe",
@@ -32,11 +48,138 @@
   "bundle_key_prefix": "outputs/",
   "presentation": "QualiaPortal WASM load_hmc_mesh, or a native host that reads the same HMC",
   "profiles": [
-    {"id": "male", "week": 0, "composite": "human/male.10d", "skeleton": "human/male_skeleton.10d", "ecorche": "human/male_ecorche.10d", "measurements": "human/male_measurements.json", "logic": "human/male_logic.q42"},
-    {"id": "female", "week": 0, "composite": "human/female.10d", "skeleton": "human/female_skeleton.10d", "ecorche": "human/female_ecorche.10d", "measurements": "human/female_measurements.json", "logic": "human/female_logic.q42"},
-    {"id": "female_trimester_1", "week": 10, "composite": "human/female_trimester_1.10d", "skeleton": "human/female_trimester_1_skeleton.10d", "ecorche": "human/female_trimester_1_ecorche.10d", "measurements": "human/female_trimester_1_measurements.json", "logic": "human/female_trimester_1_logic.q42"},
-    {"id": "female_trimester_2", "week": 22, "composite": "human/female_trimester_2.10d", "skeleton": "human/female_trimester_2_skeleton.10d", "ecorche": "human/female_trimester_2_ecorche.10d", "measurements": "human/female_trimester_2_measurements.json", "logic": "human/female_trimester_2_logic.q42"},
-    {"id": "female_trimester_3", "week": 38, "composite": "human/female_trimester_3.10d", "skeleton": "human/female_trimester_3_skeleton.10d", "ecorche": "human/female_trimester_3_ecorche.10d", "measurements": "human/female_trimester_3_measurements.json", "logic": "human/female_trimester_3_logic.q42"},
-    {"id": "female_week_34", "week": 34, "composite": "human/female_week_34.10d", "measurements": "human/female_week_34_measurements.json", "logic": "human/female_week_34_logic.q42"}
-  ]
+    {
+      "id": "male",
+      "week": 0,
+      "composite": "human/male.10d",
+      "skeleton": "human/male_skeleton.10d",
+      "ecorche": "human/male_ecorche.10d",
+      "measurements": "human/male_measurements.json",
+      "logic": "human/male_logic.q42"
+    },
+    {
+      "id": "female",
+      "week": 0,
+      "composite": "human/female.10d",
+      "skeleton": "human/female_skeleton.10d",
+      "ecorche": "human/female_ecorche.10d",
+      "measurements": "human/female_measurements.json",
+      "logic": "human/female_logic.q42"
+    },
+    {
+      "id": "female_trimester_1",
+      "week": 10,
+      "composite": "human/female_trimester_1.10d",
+      "skeleton": "human/female_trimester_1_skeleton.10d",
+      "ecorche": "human/female_trimester_1_ecorche.10d",
+      "measurements": "human/female_trimester_1_measurements.json",
+      "logic": "human/female_trimester_1_logic.q42"
+    },
+    {
+      "id": "female_trimester_2",
+      "week": 22,
+      "composite": "human/female_trimester_2.10d",
+      "skeleton": "human/female_trimester_2_skeleton.10d",
+      "ecorche": "human/female_trimester_2_ecorche.10d",
+      "measurements": "human/female_trimester_2_measurements.json",
+      "logic": "human/female_trimester_2_logic.q42"
+    },
+    {
+      "id": "female_trimester_3",
+      "week": 38,
+      "composite": "human/female_trimester_3.10d",
+      "skeleton": "human/female_trimester_3_skeleton.10d",
+      "ecorche": "human/female_trimester_3_ecorche.10d",
+      "measurements": "human/female_trimester_3_measurements.json",
+      "logic": "human/female_trimester_3_logic.q42"
+    },
+    {
+      "id": "female_week_34",
+      "week": 34,
+      "composite": "human/female_week_34.10d",
+      "measurements": "human/female_week_34_measurements.json",
+      "logic": "human/female_week_34_logic.q42"
+    }
+  ],
+  "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+  "license": "CC BY-NC-ND 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "medical_atlas": {
+    "wave": "production-wave-84",
+    "queue_q42": "medical-atlas/queue.q42",
+    "queue_sha256": "decb8a1d5bf18cc571260cb8b46da7bdf63daf5c322b6d686953bb1fa18d1cdb",
+    "active_release": "medical-atlas/distribution-active-release.json",
+    "active_release_sha256": "4878ee26dcb61167cb057e33eb993499c620ae0b11a0745abcdb0e9025fab18d",
+    "active_job_count": 105,
+    "active_package_files": 525,
+    "two_tier_upgraded_jobs": 64,
+    "retained_regional_files": 320,
+    "historical_crosswalk_identities": 235,
+    "release_indexes": [
+      {
+        "job": "DEV-RELEASE",
+        "assetId": "urn:qualia:anatomy:medical-atlas:release:development:p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2:r6",
+        "viewer": "../web/demo.html?lane=medical-atlas&job=DEV-RELEASE",
+        "leaf": {
+          "path": "medical-atlas/packages/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2-r6/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2.10d",
+          "sha256": "8bb206e0f1de337e7d4389c0a780050f337d90a7f68a28da31b6c214cba703bf",
+          "bytes": 620608
+        },
+        "outer_file_sets": 101
+      },
+      {
+        "job": "RT-RELEASE",
+        "assetId": "urn:qualia:anatomy:medical-atlas:release:runtime:r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2:r5",
+        "viewer": "../web/demo.html?lane=medical-atlas&job=RT-RELEASE",
+        "leaf": {
+          "path": "medical-atlas/packages/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2-r5/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2.10d",
+          "sha256": "bb3c84ded90cf9dc5c2050935fbbf2876837ea97e51acc3c5a95993f39396dea",
+          "bytes": 326208
+        },
+        "outer_file_sets": 101
+      },
+      {
+        "job": "ATLAS-COVERAGE",
+        "assetId": "urn:qualia:anatomy:medical-atlas:release:adult-reference:x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2:r6",
+        "viewer": "../web/demo.html?lane=medical-atlas&job=ATLAS-COVERAGE",
+        "leaf": {
+          "path": "medical-atlas/packages/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2-r6/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2.10d",
+          "sha256": "0627eec21fc09f6943c5cc724d55fa5c6c5c6ea808ebb10a0ada0d8d34851f17",
+          "bytes": 697344
+        },
+        "outer_file_sets": 103
+      },
+      {
+        "job": "ATLAS-RELEASE",
+        "assetId": "urn:qualia:anatomy:medical-atlas:release:master:x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2:r6",
+        "viewer": "../web/demo.html?lane=medical-atlas&job=ATLAS-RELEASE",
+        "leaf": {
+          "path": "medical-atlas/packages/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2-r6/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2.10d",
+          "sha256": "4970b2c51c48cfdcf3bd0ea489c8baadd0184edb1e344591ff8dd149dc177ffe",
+          "bytes": 696384
+        },
+        "outer_file_sets": 104
+      }
+    ],
+    "personal_sanctuary_dyad": {
+      "job": "RT-PERSONAL",
+      "assetId": "urn:qualia:anatomy:medical-atlas:personal:sanctuary-reference:personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2:r2",
+      "viewer": "../web/demo.html?lane=medical-atlas&job=RT-PERSONAL",
+      "leaf": {
+        "path": "medical-atlas/packages/personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2-r2/personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2.10d",
+        "sha256": "8f48ab35aacd07dbc6de5506f5c074ad237eb8c937ed3f2e53bd3ecb7d213d09",
+        "bytes": 528320
+      }
+    },
+    "wellfair_epistemic_scoring": {
+      "job": "RT-CONDITIONS",
+      "assetId": "urn:qualia:anatomy:medical-atlas:runtime:adult-reference:wellfair-bitemporal-clinical-trajectory-and-p64-epistemic-hypothesis-scoring-dyad-skl2:r3",
+      "viewer": "../web/demo.html?lane=medical-atlas&job=RT-CONDITIONS",
+      "leaf": {
+        "path": "medical-atlas/packages/wellfair-bitemporal-clinical-trajectory-and-p64-epistemic-hypothesis-scoring-dyad-skl2-r3/wellfair-bitemporal-clinical-trajectory-and-p64-epistemic-hypothesis-scoring-dyad-skl2.10d",
+        "sha256": "773ce612a2b788ff12409ae5e97aeef3e53dcb856b5fe981bca23048f0e4eb85",
+        "bytes": 577664
+      }
+    }
+  }
 }

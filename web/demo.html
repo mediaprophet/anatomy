@@ -1,66 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- Copyright (c) 2026 Timothy Charles Holborn · CC BY-NC-ND 4.0 · https://creativecommons.org/licenses/by-nc-nd/4.0/ -->
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Anatomy demo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body { margin: 0; font-family: sans-serif; background: #101816; color: #e7f2ec; }
-    header { padding: 0.8rem 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
-    select, button { background: #1c2b26; color: inherit; border: 1px solid #3d5c52; padding: 0.35rem 0.5rem; }
-    canvas { display: block; width: 100%; height: calc(100vh - 8.5rem); background: #0c1210; touch-action: none; }
-    p { margin: 0 1rem 0.8rem; max-width: 54rem; color: #b7c9c1; }
-    #status { min-width: 14rem; }
-    #stage { position: relative; }
-    #degraded {
-      margin: 0;
-      display: none;
-      flex-direction: column;
-      align-items: stretch;
-      background: #0c1210;
-      min-height: calc(100vh - 8.5rem);
-    }
-    body.degraded-2d #view { display: none; }
-    body.degraded-2d #degraded { display: flex; }
-    #degraded img {
-      display: block;
-      width: 100%;
-      height: calc(100vh - 11rem);
-      object-fit: contain;
-      background: #0c1210;
-    }
-    #degraded figcaption {
-      margin: 0;
-      padding: 0.55rem 1rem;
-      background: #3a2410;
-      color: #f3d9b0;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <strong>Synth-authored parts</strong>
-    <label>Lane <select id="lane">
-      <option value="working-master">Working master</option>
-      <option value="working-cad">Working CAD</option>
-      <option value="published">Published</option>
-    </select></label>
-    <label>Body <select id="body"></select></label>
-    <label>Part <select id="part"></select></label>
-    <label>Age <select id="age"></select></label>
-    <button id="spin" type="button">Spin</button>
-    <span id="status"></span>
-  </header>
-  <p>QualiaPortal is the official viewer. It loads <code>.10d</code> (SRD1/UV01 mesh) and the sibling <code>.emf</code> (Q42EMF64 field values). RGBA and sonics are conversions of those <code>.emf</code> cells — values are not stored inside the mesh. A 2D canvas or PNG is a degraded fallback only, never the official painter.</p>
-  <div id="stage">
-    <canvas id="view"></canvas>
-    <figure id="degraded">
-      <img id="degraded-preview" alt="Degraded 2D preview">
-      <figcaption>Degraded 2D preview — QualiaPortal GPU unavailable</figcaption>
-    </figure>
-  </div>
-  <script type="module" src="./demo-portal.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anatomy viewer · Qualia Anatomy</title>
+    <link rel="stylesheet" href="./atlas.css" />
+  </head>
+  <body class="degraded-2d">
+    <header>
+      <a class="brand" href="./index.html">Qualia Anatomy</a
+      ><a href="./index.html">Atlas home</a>
+    </header>
+    <main class="viewer">
+      <aside class="controls">
+        <h1>Atlas viewer</h1>
+        <div class="filters">
+          <label
+            >Collection<select id="lane">
+              <option value="medical-atlas">Medical atlas · Wave 84</option>
+              <option value="published">Legacy published parts</option>
+            </select></label
+          >
+          <div id="atlas-filters">
+            <label
+              >Filter jobs<input
+                id="filter"
+                type="search"
+                placeholder="Job ID or anatomical structure" /></label
+            ><label
+              >Job <span id="count"></span
+              ><select id="job"></select></label
+            ><label
+              >Preparation<select id="tier">
+                <option value="primary">Full-system primary</option>
+                <option value="regional">Retained regional detail</option>
+              </select></label
+            >
+          </div>
+          <div id="legacy-filters" hidden>
+            <label>Body<select id="body"></select></label
+            ><label>Age<select id="age"></select></label
+            ><label>Part<select id="part"></select></label>
+          </div>
+        </div>
+        <dl id="metadata" hidden>
+          <dt>Asset IRI</dt>
+          <dd id="iri"></dd>
+          <dt>Leaf SHA-256</dt>
+          <dd><code id="digest"></code></dd>
+          <dt>Native files</dt>
+          <dd>
+            <a id="leaf-link">10D geometry</a>
+            <a id="field-link">SDFB field</a> <a id="element-link">Element Q42</a> <a id="structure-link">Structure Q42</a> <a id="bundle-link">HMC bundle</a>
+          </dd>
+          <dt>Reviewed scope</dt>
+          <dd id="scope"></dd>
+          <dt>Open scope</dt>
+          <dd id="open-scope"></dd>
+        </dl>
+      </aside>
+      <section id="stage" aria-label="Selected anatomy">
+        <canvas id="view" aria-label="Interactive 3D anatomy"></canvas>
+        <figure id="degraded" hidden>
+          <img id="degraded-preview" alt="" />
+          <figcaption>Native package preview · three-quarter view</figcaption>
+        </figure>
+        <p id="status" role="status"></p>
+        <button id="spin" type="button" hidden>Pause rotation</button>
+      </section>
+    </main>
+    <footer>
+      © 2026 Timothy Charles Holborn ·
+      <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/"
+        >CC BY-NC-ND 4.0</a
+      >
+    </footer>
+    <script type="module" src="./demo-portal.js"></script>
+  </body>
 </html>

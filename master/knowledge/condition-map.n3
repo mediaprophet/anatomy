@@ -1,0 +1,156 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix organ: <https://qualia.anatomy.example/ontology/organ#> .
+@prefix bio: <https://qualia.anatomy.example/ontology/bio#> .
+@prefix impact: <https://qualia.anatomy.example/ontology/impact#> .
+
+<https://schema.qualiadb.org/medical-atlas/knowledge/condition-map> a owl:Ontology ;
+    rdfs:label "Anatomy condition map" ;
+    rdfs:comment "This graph records anatomical teaching knowledge in service of human rights, human dignity, and human agency. It addresses the natural person and the moral and material interests of the author. Sanctuary / selfhood of the depicted person is preserved. Distribution is under Permissive Commons terms compatible with CC BY-NC-ND 4.0." ;
+    dcterms:title "Anatomy condition map" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    dcterms:rightsHolder "Timothy Charles Holborn" ;
+    dcterms:rights "Copyright (c) 2026 Timothy Charles Holborn" ;
+    a:honours "human rights", "human dignity", "human agency", "natural person", "moral and material interests of the author", "sanctuary / selfhood", "Permissive Commons" .
+
+
+bio:Condition a owl:Class ; rdfs:label "Health Condition" ;
+    rdfs:comment "A diagnosable health condition with potential systemic and organ-level impacts." .
+impact:hasPrimaryImpactSystem a owl:ObjectProperty ;
+    rdfs:label "has primary impact system" ;
+    rdfs:domain bio:Condition ;
+    rdfs:range organ:OrganSystem .
+a:primarySystemLabel a rdf:Property ; rdfs:label "primary system label" .
+a:mapVersion a rdf:Property .
+a:companionJson a rdf:Property .
+
+
+<https://schema.qualiadb.org/medical-atlas/knowledge/condition-map> a:mapVersion "1.0.0" ;
+    dcterms:description "Primary system focus per condition; aligns conditions.ttl with Anatomy UI labels." ;
+    a:companionJson "master/knowledge/condition-map.json" ;
+    rdfs:seeAlso <https://qualia.anatomy.example/ontology/bio#> .
+
+<https://qualia.anatomy.example/ontology/bio#Type2Diabetes> a bio:Condition ;
+    rdfs:label "Type 2 Diabetes Mellitus" ;
+    a:primarySystemLabel "Endocrine System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#EndocrineSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Type2Diabetes> .
+
+<https://qualia.anatomy.example/ontology/bio#Type1Diabetes> a bio:Condition ;
+    rdfs:label "Type 1 Diabetes Mellitus" ;
+    a:primarySystemLabel "Endocrine System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#EndocrineSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Type1Diabetes> .
+
+<https://qualia.anatomy.example/ontology/bio#Hypertension> a bio:Condition ;
+    rdfs:label "Hypertension" ;
+    a:primarySystemLabel "Circulatory (Cardiovascular) System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#CirculatorySystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Hypertension> .
+
+<https://qualia.anatomy.example/ontology/bio#ChronicKidneyDisease> a bio:Condition ;
+    rdfs:label "Chronic Kidney Disease (CKD)" ;
+    a:primarySystemLabel "Urinary (Excretory) System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#UrinarySystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#ChronicKidneyDisease> .
+
+<https://qualia.anatomy.example/ontology/bio#HeartFailure> a bio:Condition ;
+    rdfs:label "Heart Failure" ;
+    a:primarySystemLabel "Circulatory (Cardiovascular) System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#CirculatorySystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#HeartFailure> .
+
+<https://qualia.anatomy.example/ontology/bio#CoronaryArteryDisease> a bio:Condition ;
+    rdfs:label "Coronary Artery Disease" ;
+    a:primarySystemLabel "Circulatory (Cardiovascular) System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#CirculatorySystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#CoronaryArteryDisease> .
+
+<https://qualia.anatomy.example/ontology/bio#COPD> a bio:Condition ;
+    rdfs:label "Chronic Obstructive Pulmonary Disease (COPD)" ;
+    a:primarySystemLabel "Respiratory System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#RespiratorySystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#COPD> .
+
+<https://qualia.anatomy.example/ontology/bio#NAFLD> a bio:Condition ;
+    rdfs:label "Non-Alcoholic Fatty Liver Disease (NAFLD)" ;
+    a:primarySystemLabel "Digestive System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#DigestiveSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#NAFLD> .
+
+<https://qualia.anatomy.example/ontology/bio#Obesity> a bio:Condition ;
+    rdfs:label "Obesity" ;
+    a:primarySystemLabel "Endocrine System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#EndocrineSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Obesity> .
+
+<https://qualia.anatomy.example/ontology/bio#Dyslipidemia> a bio:Condition ;
+    rdfs:label "Dyslipidemia" ;
+    a:primarySystemLabel "Endocrine System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#EndocrineSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Dyslipidemia> .
+
+<https://qualia.anatomy.example/ontology/bio#Hypothyroidism> a bio:Condition ;
+    rdfs:label "Hypothyroidism" ;
+    a:primarySystemLabel "Endocrine System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#EndocrineSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Hypothyroidism> .
+
+<https://qualia.anatomy.example/ontology/bio#RheumatoidArthritis> a bio:Condition ;
+    rdfs:label "Rheumatoid Arthritis" ;
+    a:primarySystemLabel "Skeletal System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#SkeletalSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#RheumatoidArthritis> .
+
+<https://qualia.anatomy.example/ontology/bio#ObstructiveSleepApnea> a bio:Condition ;
+    rdfs:label "Obstructive Sleep Apnea" ;
+    a:primarySystemLabel "Respiratory System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#RespiratorySystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#ObstructiveSleepApnea> .
+
+<https://qualia.anatomy.example/ontology/bio#AtrialFibrillation> a bio:Condition ;
+    rdfs:label "Atrial Fibrillation" ;
+    a:primarySystemLabel "Circulatory (Cardiovascular) System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#CirculatorySystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#AtrialFibrillation> .
+
+<https://qualia.anatomy.example/ontology/bio#PeripheralArteryDisease> a bio:Condition ;
+    rdfs:label "Peripheral Artery Disease" ;
+    a:primarySystemLabel "Circulatory (Cardiovascular) System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#CirculatorySystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#PeripheralArteryDisease> .
+
+<https://qualia.anatomy.example/ontology/bio#Depression> a bio:Condition ;
+    rdfs:label "Major Depressive Disorder" ;
+    a:primarySystemLabel "Nervous System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#NervousSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Depression> .
+
+<https://qualia.anatomy.example/ontology/bio#ChronicPain> a bio:Condition ;
+    rdfs:label "Chronic Pain Syndrome" ;
+    a:primarySystemLabel "Nervous System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#NervousSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#ChronicPain> .
+
+<https://qualia.anatomy.example/ontology/bio#Osteoporosis> a bio:Condition ;
+    rdfs:label "Osteoporosis" ;
+    a:primarySystemLabel "Skeletal System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#SkeletalSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Osteoporosis> .
+
+<https://qualia.anatomy.example/ontology/bio#Anemia> a bio:Condition ;
+    rdfs:label "Anemia" ;
+    a:primarySystemLabel "Circulatory (Cardiovascular) System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#CirculatorySystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Anemia> .
+
+<https://qualia.anatomy.example/ontology/bio#Hyperlipidemia> a bio:Condition ;
+    rdfs:label "Hyperlipidemia" ;
+    a:primarySystemLabel "Endocrine System" ;
+    impact:hasPrimaryImpactSystem <https://qualia.anatomy.example/ontology/organ#EndocrineSystem> ;
+    owl:sameAs <https://qualia.anatomy.example/ontology/bio#Hyperlipidemia> .
+

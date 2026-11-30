@@ -1,6 +1,6 @@
 {
   "name": "Anatomy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "required_shapes": [
     "schema:HealthCondition",
     "schema:MedicalRecord",
@@ -54,7 +54,9 @@
       "representation": "web/index.html#representation",
       "chat_component": "web/index.html#chat-component",
       "release_hmc": "distribution/containers/human-welfare.hmc",
-      "release_manifest": "distribution/manifest.json"
+      "release_manifest": "distribution/manifest.json",
+      "medical_atlas_manifest": "distribution/medical-atlas/distribution-active-release.json",
+      "medical_atlas_queue_q42": "distribution/medical-atlas/queue.q42"
     },
     "release": {
       "id": "human-welfare",
@@ -79,7 +81,11 @@
       "query_path": "/query",
       "websocket_path": "/qualia-bridge",
       "requires_token": true,
-      "launch_params": ["qualia_token", "qualia_daemon_port", "qualia_qapp"]
+      "launch_params": [
+        "qualia_token",
+        "qualia_daemon_port",
+        "qualia_qapp"
+      ]
     },
     "auth": {
       "handoff": "host-launch-url",
@@ -92,7 +98,13 @@
       "supports_launch_from_chat": true,
       "supports_return_to_chat": true,
       "graph_context_builder": "qualia.build_anatomy_graph_context_json",
-      "emits": ["conditions", "conditionImpactMap", "systems", "daemonMatchCount", "dicomOverlay"]
+      "emits": [
+        "conditions",
+        "conditionImpactMap",
+        "systems",
+        "daemonMatchCount",
+        "dicomOverlay"
+      ]
     },
     "representation_contract": {
       "accepts": [
@@ -108,18 +120,76 @@
       ],
       "dicomOverlay": {
         "version": "1.0.0",
-        "supports": ["single-slice", "multi-slice-series", "metadata-organ-inference", "heuristic-plane-overlay"],
-        "future": ["patient-space-registration", "volume-rendering", "flutter-file-handoff"],
-        "fields": ["organ", "opacity", "visible", "placement", "seriesInstanceUID"]
+        "supports": [
+          "single-slice",
+          "multi-slice-series",
+          "metadata-organ-inference",
+          "heuristic-plane-overlay"
+        ],
+        "future": [
+          "patient-space-registration",
+          "volume-rendering",
+          "flutter-file-handoff"
+        ],
+        "fields": [
+          "organ",
+          "opacity",
+          "visible",
+          "placement",
+          "seriesInstanceUID"
+        ]
       },
       "knowledge_assets": [
         "master/knowledge/system-map.json",
         "master/knowledge/condition-map.json",
         "master/knowledge/conditions.ttl",
         "master/knowledge/shapes.shacl",
-        "master/knowledge/dicom-organ-map.json"
+        "master/knowledge/dicom-organ-map.json",
+        "master/knowledge/system-map.q42",
+        "master/knowledge/condition-map.q42",
+        "master/knowledge/dicom-organ-map.q42",
+        "master/knowledge/medical-atlas-release-scope.q42",
+        "master/knowledge/medical-atlas-workstreams.q42",
+        "distribution/medical-atlas/queue.q42"
       ],
-      "supported_system_count": 17
+      "supported_system_count": 17,
+      "personal_sanctuary_dyad": {
+        "job": "RT-PERSONAL",
+        "assetId": "urn:qualia:anatomy:medical-atlas:personal:sanctuary-reference:personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2:r2",
+        "policy": "sanctuary://selfhood/personal-anatomy-dyad/reference-policy",
+        "defaultEffect": "deny",
+        "publicData": "fictional reference fixtures",
+        "modality_contracts": {
+          "ct": "urn:qualia:anatomy:medical-atlas:personal:sanctuary-reference:personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2:r2#modality-ct",
+          "mri": "urn:qualia:anatomy:medical-atlas:personal:sanctuary-reference:personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2:r2#modality-mri",
+          "ultrasound": "urn:qualia:anatomy:medical-atlas:personal:sanctuary-reference:personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2:r2#modality-ultrasound",
+          "dexa": "urn:qualia:anatomy:medical-atlas:personal:sanctuary-reference:personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2:r2#modality-dexa",
+          "loinc": "urn:qualia:anatomy:medical-atlas:personal:sanctuary-reference:personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2:r2#modality-loinc",
+          "biometrics": "urn:qualia:anatomy:medical-atlas:personal:sanctuary-reference:personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2:r2#modality-biometrics",
+          "age": "urn:qualia:anatomy:medical-atlas:personal:sanctuary-reference:personal-sanctuary-parametric-anthropometric-imaging-and-biometric-biological-dyad-skl2:r2#modality-age"
+        },
+        "epistemic_provenance": {
+          "A": "directly measured personal evidence",
+          "B": "age- or cohort-calibrated reference",
+          "C": "literature-correlated inquiry or hypothesis"
+        }
+      },
+      "wellfair_bitemporal_epistemic_scoring": {
+        "job": "RT-CONDITIONS",
+        "assetId": "urn:qualia:anatomy:medical-atlas:runtime:adult-reference:wellfair-bitemporal-clinical-trajectory-and-p64-epistemic-hypothesis-scoring-dyad-skl2:r3",
+        "baseline": ".q42 deterministic verified evidence",
+        "hypotheses": ".p64 subordinate probabilistic forecasts",
+        "clocks": [
+          "tBio",
+          "tEpistemic"
+        ],
+        "metrics": [
+          "Brier score",
+          "log-likelihood"
+        ],
+        "verification": "synthetic longitudinal benchmark",
+        "realOutcomeCalibration": "pending"
+      }
     },
     "ui_surfaces": [
       "full-screen",
@@ -130,5 +200,8 @@
       "Qapp Vault installer reads qapp.json: name, version, required_shapes, dev_port, and x_qualia.",
       "Static mode must remain functional even when no daemon, token, or WASM runtime is available."
     ]
-  }
+  },
+  "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+  "license": "CC BY-NC-ND 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
 }

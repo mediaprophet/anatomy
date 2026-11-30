@@ -1,0 +1,46 @@
+import "vibe:0.3/nquin" as nquin;
+requires [capability("capability.invoke")];
+
+let parity = nquin.wire.compute_wire_parity([118, 101, 110, 97, 99]);
+
+// Adult vena cava CAD: IVC plus SVC column.
+// Y-up, +Z anterior, +X patient left, centimetres.
+// Do not use compile_vertebrate_anatomy_10d.
+
+let vc_p = capability.invoke("hypermedia.locus.construct", { shape: "circle", radius: 1.05, segments: 18 });
+let vc = capability.invoke("hypermedia.manifold.extrude", {
+    profile: vc_p,
+    path: [
+        [-1.6000, 8.0000, 0.4000],
+        [-1.5000, 4.0000, 0.8000],
+        [-1.4000, 1.0000, 1.0000],
+        [-1.3000, -2.0000, 0.6000],
+        [-1.2000, -6.0000, 0.2000],
+        [-1.1000, -12.0000, 0.0000]
+    ],
+    caps: true
+});
+
+let organ = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+    title: "Adult vena cava",
+    parts: [
+        { key: "vena_cava", mesh: vc, color: [0.42, 0.48, 0.72, 1.0], roughness: 0.48, metallic: 0.02 }
+    ]
+});
+
+let emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-8.0, -10.0, -8.0],
+    voxel_size: 0.8,
+    grid_dims: [2, 2, 2],
+    epoch_s: 1700000000.0,
+    sources: [
+        { position: [0.0, 0.0, 0.0], e_amplitude: [300.0, 40.0, 80.0], wavelength_nm: 600.0, phase: 0.0, stokes: [0.15, 0.0, 0.0] }
+    ]
+});
+
+let mut asset = {files: [
+    {key: "vena_cava.10d", resource: organ.container_10d},
+    {key: "vena_cava.emf", resource: emf},
+    {key: "vena_cava_turnaround.png", resource: organ.turntable_png},
+    {key: "vena_cava_blueprint.svg", resource: organ.blueprint_svg}
+]};

@@ -1,0 +1,44 @@
+{
+  "schema": "qualia.anatomy.clinical-swarm-profiles/v1",
+  "hmcContract": "master/production/medical-atlas/clinical-asset-hmc-contract.md",
+  "plan": "master/research/clinical-anatomy-atlas-plan.md",
+  "stagingRoot": "working/medical-atlas",
+  "proposedDeliveryRoot": "C:/github/HumanCentricHealth/Anatomy",
+  "lanes": {
+    "foundation": {
+      "producerRole": "Terminology, registration, or evidence coordinator",
+      "deliverables": ["Frozen scope slice with element and occurrence IRIs", "Pinned sources, frames and authoritative mappings", "Q42 or registration artifacts as assigned", "Identity and applicability decision records"],
+      "supervisorChecks": ["Terms, contexts, frames and dependencies reconcile", "Unknown, missing, inapplicable and unresolved records stay explicit", "Independent crosswalk and negative-case checks pass"]
+    },
+    "evidence": {
+      "producerRole": "Evidence curator",
+      "deliverables": ["Pinned releases and accessions with scope, uncertainty and SHA-256", "Rights and consent dispositions where applicable", "Reference and acceptance comparison sets", "Evidence gaps and named qualified review requirements"],
+      "supervisorChecks": ["Source provenance, permission, frames and applicability confirmed", "Published comparative assets have an identified evidence use", "Clinical or developmental assertions have scoped expert review requirements"]
+    },
+    "anatomy": {
+      "producerRole": "Synth anatomy asset author",
+      "deliverables": ["Independent HMC asset folder per publishable element and revision", "Complete applicable HMC roles, sources, Q42 and manifests", "Exact native/render receipts, metrology and source comparisons", "Revision and review handoff with verified and open element scope"],
+      "supervisorChecks": ["Strict reopen, deterministic seal and exact HMC section/member inspection", "Anatomy, shape, landmarks and protected topology withstand independent checks", "Semantic targets and applicable visitor actions resolve across representations", "Applicable expert and release gates are identified"]
+    },
+    "integration": {
+      "producerRole": "Assembly, motion, or lesson author",
+      "deliverables": ["Scoped integration HMC or lesson and its editable Synth VibeScript", "Digest-bound leaf, transform, rig or semantic attachment bindings", "Positive and negative QualiaPortal receipts", "Affected downstream models and confirmations of their state"],
+      "supervisorChecks": ["Exact compatible inputs, externally resolved leaves and versioned interfaces", "Runtime actions and state round-trip on the pinned build", "Assembly, motion, cutaway or lesson differences are reviewed against scope"]
+    },
+    "platform": {
+      "producerRole": "Synth and QualiaPortal verification engineer",
+      "deliverables": ["Minimal fixture and exact pinned producer and visitor builds", "Reproduction of baseline failure and repeatable positive and negative results", "Typed payload and visitor verification receipts", "Test coverage and remaining platform gaps"],
+      "supervisorChecks": ["The test exercised the declared field or runtime path", "Baseline and candidate use matched test fixtures and revisions", "Feature tolerance, failure behavior and resource budgets are explicit"]
+    },
+    "release": {
+      "producerRole": "Atlas release coordinator",
+      "deliverables": ["Immutable staged delivery index for independent accepted assets", "Reconciled coverage and exact approved dependency manifest", "Required engineering and qualified review receipts", "Release scope, rollback, correction and downstream review records"],
+      "supervisorChecks": ["No unresolved mandatory coverage or critical defects", "Applicable upstream acceptance, live visitor and expert review verified", "Provenance, distribution scope, digest chain and rollback are reproducible"]
+    },
+    "future": {
+      "producerRole": "Deferred workstream owner",
+      "deliverables": ["Scope, rationale and prerequisite list for later commissioning"],
+      "supervisorChecks": ["The active release and swarm omit deferred implementation and data collection"]
+    }
+  }
+}

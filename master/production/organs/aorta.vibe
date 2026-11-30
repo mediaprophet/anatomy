@@ -1,0 +1,49 @@
+import "vibe:0.3/nquin" as nquin;
+requires [capability("capability.invoke")];
+
+let parity = nquin.wire.compute_wire_parity([97, 111, 114, 116, 97]);
+
+// Adult aorta CAD: ascending, arch, descending extrude.
+// Y-up, +Z anterior, +X patient left, centimetres.
+// Do not use compile_vertebrate_anatomy_10d.
+
+let ao_p = capability.invoke("hypermedia.locus.construct", { shape: "circle", radius: 1.15, segments: 20 });
+let ao = capability.invoke("hypermedia.manifold.extrude", {
+    profile: ao_p,
+    path: [
+        [0.4000, -4.5000, 0.6000],
+        [0.5000, -1.5000, 1.4000],
+        [0.3000, 2.2000, 1.8000],
+        [-0.2000, 5.0000, 0.6000],
+        [-0.8000, 5.4000, -1.6000],
+        [-0.6000, 2.0000, -2.2000],
+        [-0.4000, -3.0000, -2.0000],
+        [-0.3000, -8.5000, -1.6000],
+        [-0.2000, -14.0000, -1.2000]
+    ],
+    caps: true
+});
+
+let organ = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+    title: "Adult aorta",
+    parts: [
+        { key: "aorta", mesh: ao, color: [0.72, 0.18, 0.22, 1.0], roughness: 0.48, metallic: 0.02 }
+    ]
+});
+
+let emf = capability.invoke("hypermedia.electromagnetics.compile_emf", {
+    origin: [-8.0, -10.0, -8.0],
+    voxel_size: 0.8,
+    grid_dims: [2, 2, 2],
+    epoch_s: 1700000000.0,
+    sources: [
+        { position: [0.0, 0.0, 0.0], e_amplitude: [300.0, 40.0, 80.0], wavelength_nm: 600.0, phase: 0.0, stokes: [0.15, 0.0, 0.0] }
+    ]
+});
+
+let mut asset = {files: [
+    {key: "aorta.10d", resource: organ.container_10d},
+    {key: "aorta.emf", resource: emf},
+    {key: "aorta_turnaround.png", resource: organ.turntable_png},
+    {key: "aorta_blueprint.svg", resource: organ.blueprint_svg}
+]};

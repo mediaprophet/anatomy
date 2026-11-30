@@ -1,0 +1,25 @@
+requires [capability("capability.invoke")];
+
+let c1_mesh = capability.invoke("hypermedia.manifold.import_mesh", {input:"c1.obj", format:"obj"});
+let c1_leaf = capability.invoke("hypermedia.manifold.compile_10d", {mesh:c1_mesh});
+let c2_mesh = capability.invoke("hypermedia.manifold.import_mesh", {input:"c2.obj", format:"obj"});
+let c2_leaf = capability.invoke("hypermedia.manifold.compile_10d", {mesh:c2_mesh});
+let c3_mesh = capability.invoke("hypermedia.manifold.import_mesh", {input:"c3.obj", format:"obj"});
+let c3_leaf = capability.invoke("hypermedia.manifold.compile_10d", {mesh:c3_mesh});
+let c4_mesh = capability.invoke("hypermedia.manifold.import_mesh", {input:"c4.obj", format:"obj"});
+let c4_leaf = capability.invoke("hypermedia.manifold.compile_10d", {mesh:c4_mesh});
+let c5_mesh = capability.invoke("hypermedia.manifold.import_mesh", {input:"c5.obj", format:"obj"});
+let c5_leaf = capability.invoke("hypermedia.manifold.compile_10d", {mesh:c5_mesh});
+let c6_mesh = capability.invoke("hypermedia.manifold.import_mesh", {input:"c6.obj", format:"obj"});
+let c6_leaf = capability.invoke("hypermedia.manifold.compile_10d", {mesh:c6_mesh});
+let c7_mesh = capability.invoke("hypermedia.manifold.import_mesh", {input:"c7.obj", format:"obj"});
+let c7_leaf = capability.invoke("hypermedia.manifold.compile_10d", {mesh:c7_mesh});
+let mut asset = {files:[
+    {key:"c1.10d", resource:c1_leaf},
+    {key:"c2.10d", resource:c2_leaf},
+    {key:"c3.10d", resource:c3_leaf},
+    {key:"c4.10d", resource:c4_leaf},
+    {key:"c5.10d", resource:c5_leaf},
+    {key:"c6.10d", resource:c6_leaf},
+    {key:"c7.10d", resource:c7_leaf}
+]};

@@ -1,0 +1,174 @@
+{
+  "indexes": {
+    "ATLAS-COVERAGE": {
+      "identities": 105,
+      "outerFileSets": 103,
+      "componentOnlyIndexes": [
+        "ATLAS-COVERAGE",
+        "ATLAS-RELEASE"
+      ],
+      "fullProjectedStatements": 626,
+      "vaults": {
+        "elementVault": "c02765799920dfc15c1c22db6cebf938ae2f58a90a4fc7ab4b8a2a1382606052",
+        "structureVault": "3f167cd1d81e6c989793716806e33c401ced19a9a866a1556ba873a776cfcf45"
+      },
+      "finalOuterFiles": {
+        "leaf": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2-r6/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2.10d",
+          "sha256": "0627eec21fc09f6943c5cc724d55fa5c6c5c6ea808ebb10a0ada0d8d34851f17"
+        },
+        "bundle": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2-r6/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2.hmc",
+          "sha256": "705a55d6c6a8cc2b64a8303fc23fbace18be137d9380593d0836a7006b478bac"
+        },
+        "field": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2-r6/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2.sdfb",
+          "sha256": "9d7a98ad61a72f3bacd987b2b644222e720a764311af07079990fa91451660b3"
+        },
+        "elementVault": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2-r6/element.q42",
+          "sha256": "c02765799920dfc15c1c22db6cebf938ae2f58a90a4fc7ab4b8a2a1382606052"
+        },
+        "structureVault": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2-r6/x02-whole-atlas-seventeen-system-compartment-variant-and-developmental-stage-coverage-matrix-envelope-skl2.q42",
+          "sha256": "3f167cd1d81e6c989793716806e33c401ced19a9a866a1556ba873a776cfcf45"
+        }
+      }
+    },
+    "ATLAS-RELEASE": {
+      "identities": 105,
+      "outerFileSets": 104,
+      "componentOnlyIndexes": [
+        "ATLAS-RELEASE"
+      ],
+      "fullProjectedStatements": 628,
+      "vaults": {
+        "elementVault": "5f98aa5959fd1a6c53e42d1da56458aaa2b7cac0d887ba40a92c531e93f54226",
+        "structureVault": "3efd685f38e872478e0cc5b65e6500612a443e4603538cbb1609c8e0f0bdeb9b"
+      },
+      "finalOuterFiles": {
+        "leaf": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2-r6/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2.10d",
+          "sha256": "4970b2c51c48cfdcf3bd0ea489c8baadd0184edb1e344591ff8dd149dc177ffe"
+        },
+        "bundle": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2-r6/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2.hmc",
+          "sha256": "76b4bd339304626ca7775d2a776b04f2343c1bc1062dd587ace7fa7e034f4c96"
+        },
+        "field": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2-r6/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2.sdfb",
+          "sha256": "666db476fa55f045bcf15544ec3f174e656f7423c39a2766b6f6d93d8b93a5f5"
+        },
+        "elementVault": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2-r6/element.q42",
+          "sha256": "5f98aa5959fd1a6c53e42d1da56458aaa2b7cac0d887ba40a92c531e93f54226"
+        },
+        "structureVault": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2-r6/x03-clinical-grade-human-anatomy-atlas-one-hundred-five-job-master-release-verification-envelope-skl2.q42",
+          "sha256": "3efd685f38e872478e0cc5b65e6500612a443e4603538cbb1609c8e0f0bdeb9b"
+        }
+      }
+    },
+    "DEV-RELEASE": {
+      "identities": 105,
+      "outerFileSets": 101,
+      "componentOnlyIndexes": [
+        "ATLAS-COVERAGE",
+        "ATLAS-RELEASE",
+        "DEV-RELEASE",
+        "RT-RELEASE"
+      ],
+      "fullProjectedStatements": 622,
+      "vaults": {
+        "elementVault": "6bb829677db7dbfff14f4b58a3a6fc2ab59e3e67628f3873b19e66881874dbec",
+        "structureVault": "4e3826308f7a617777101086ed84e88c983474c76fe55d2af41a021a048833fd"
+      },
+      "finalOuterFiles": {
+        "leaf": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2-r6/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2.10d",
+          "sha256": "8bb206e0f1de337e7d4389c0a780050f337d90a7f68a28da31b6c214cba703bf"
+        },
+        "bundle": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2-r6/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2.hmc",
+          "sha256": "1f049c11dee51236e86c63b45c727b705e0f884d010e8817b81c715ed93bbca2"
+        },
+        "field": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2-r6/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2.sdfb",
+          "sha256": "6654c5b18e3b8fdfba58afe38fab7621b3f00ad7300d6eaad67839136b24d7ee"
+        },
+        "elementVault": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2-r6/element.q42",
+          "sha256": "6bb829677db7dbfff14f4b58a3a6fc2ab59e3e67628f3873b19e66881874dbec"
+        },
+        "structureVault": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2-r6/p09-prenatal-carnegie-cs01-cs23-fetal-ga09-ga40-and-maternal-placental-release-audit-envelope-skl2.q42",
+          "sha256": "4e3826308f7a617777101086ed84e88c983474c76fe55d2af41a021a048833fd"
+        }
+      }
+    },
+    "RT-RELEASE": {
+      "identities": 105,
+      "outerFileSets": 101,
+      "componentOnlyIndexes": [
+        "ATLAS-COVERAGE",
+        "ATLAS-RELEASE",
+        "DEV-RELEASE",
+        "RT-RELEASE"
+      ],
+      "fullProjectedStatements": 622,
+      "vaults": {
+        "elementVault": "18b2cc4f2371cf95e677a6b6c4543888cc643383aaa20ac338c0badcdd4a2523",
+        "structureVault": "8a62287576f443d384473bd38ddc7ca06fb2aaeb3f7f336df0c9f86fda53cc06"
+      },
+      "finalOuterFiles": {
+        "leaf": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2-r5/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2.10d",
+          "sha256": "bb3c84ded90cf9dc5c2050935fbbf2876837ea97e51acc3c5a95993f39396dea"
+        },
+        "bundle": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2-r5/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2.hmc",
+          "sha256": "1b417fa43a03f71453a4abb0154973e59599cc6045c63d7c28abb454f875efef"
+        },
+        "field": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2-r5/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2.sdfb",
+          "sha256": "e8cc26aaf03d1efdc5ae0bbdf10eb7fac3114464381bfac75c2a9fc160239c74"
+        },
+        "elementVault": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2-r5/element.q42",
+          "sha256": "18b2cc4f2371cf95e677a6b6c4543888cc643383aaa20ac338c0badcdd4a2523"
+        },
+        "structureVault": {
+          "path": "working/medical-atlas/production-wave-84/evidence/packages/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2-r5/r07-visitor-runtime-sectioning-lod-streaming-budget-and-accessibility-qualification-envelope-skl2.q42",
+          "sha256": "8a62287576f443d384473bd38ddc7ca06fb2aaeb3f7f336df0c9f86fda53cc06"
+        }
+      }
+    }
+  },
+  "components": {
+    "ATLAS-COVERAGE": {
+      "SKL2": "c361fe0245512e2faa8af92adfcf993230806f84186b50e42253daaca3a64ba6",
+      "HOLO": "57b7fd28f0dc2f65bff7d18005001bd88f38b4e3851c8a385c5405303e119f4d",
+      "SDFB": "9d7a98ad61a72f3bacd987b2b644222e720a764311af07079990fa91451660b3"
+    },
+    "RT-RELEASE": {
+      "SKL2": "776bc13f3f24a2a275a721a7f56bb358d5b01eeed14b2d18a5305c1d30987b11",
+      "HOLO": "98fa267eb7d719806353a3882ea692e43414bbcaa2a229947b53c6e1251b2d85",
+      "SDFB": "e8cc26aaf03d1efdc5ae0bbdf10eb7fac3114464381bfac75c2a9fc160239c74"
+    },
+    "DEV-RELEASE": {
+      "SKL2": "3ac95f3c1fd5616c645afb08d9e3fe1730f78441a44fe9e98d8a7f32a1b511aa",
+      "HOLO": "54db3eeae6724641dcb5a2c37106ec325f33c0db6b70f887df445660383ab089",
+      "SDFB": "6654c5b18e3b8fdfba58afe38fab7621b3f00ad7300d6eaad67839136b24d7ee"
+    },
+    "ATLAS-RELEASE": {
+      "SKL2": "79e9063b130b4dca4663b9aa75df770734dde82910cf08721c4de83bbc8c4045",
+      "HOLO": "f3911a219401ba5d838df20641dd32b94c2e2e3a2eb46cd1393bd8d05e69e42a",
+      "SDFB": "666db476fa55f045bcf15544ec3f174e656f7423c39a2766b6f6d93d8b93a5f5"
+    }
+  },
+  "verifiedOuterPackages": 105,
+  "matchedAll": true,
+  "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+  "license": "CC BY-NC-ND 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+}

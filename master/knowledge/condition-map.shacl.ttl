@@ -1,0 +1,21 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix organ: <https://qualia.anatomy.example/ontology/organ#> .
+@prefix bio: <https://qualia.anatomy.example/ontology/bio#> .
+@prefix impact: <https://qualia.anatomy.example/ontology/impact#> .
+<https://schema.qualiadb.org/medical-atlas/knowledge/condition-map/shapes> a sh:NodeShape ;
+    rdfs:label "Condition map NodeShapes" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    dcterms:rightsHolder "Timothy Charles Holborn" ;
+    dcterms:rights "Copyright (c) 2026 Timothy Charles Holborn" .
+
+bio:ConditionShape a sh:NodeShape ;
+    sh:targetClass bio:Condition ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path a:primarySystemLabel ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path impact:hasPrimaryImpactSystem ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class organ:OrganSystem ] ;
+    sh:closed false .

@@ -1,0 +1,25 @@
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+a:VersionedOntologySourceShape a sh:NodeShape ;
+    sh:targetClass a:VersionedOntologyEvidenceSource ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path dct:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dct:license ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dct:creator ; sh:minCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path a:release ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path a:sha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[a-f0-9]{64}$" ] .
+
+a:CellTypeTerminologyObservationShape a sh:NodeShape ;
+    sh:targetClass a:CellTypeTerminologyObservation ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path a:derivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class a:VersionedOntologyEvidenceSource ] ;
+    sh:property [ sh:path a:reportedOntologyIdentifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^http://purl[.]obolibrary[.]org/obo/CL_[0-9]{7}$" ] ;
+    sh:property [ sh:path a:observedLabel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path a:state ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "terminology-matched-review-pending" ] .
+
+a:CellTerminologyEvidenceLinkShape a sh:NodeShape ;
+    sh:targetSubjectsOf a:cellTerminologyEvidence ;
+    sh:property [ sh:path a:cellTerminologyEvidence ; sh:class a:CellTypeTerminologyObservation ] .

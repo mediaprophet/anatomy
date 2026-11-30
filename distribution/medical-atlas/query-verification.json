@@ -1,0 +1,143 @@
+{
+  "schema": "qualia.anatomy.queue-q42-parity/v1",
+  "queueJson": "C:\\github\\anatomy\\working\\medical-atlas\\production-wave-84\\queue.json",
+  "vault": "C:\\github\\anatomy\\working\\medical-atlas\\production-wave-84\\queue.q42",
+  "jobCountJson": 105,
+  "jobCountVault": 105,
+  "missingInVault": [],
+  "extraInVault": [],
+  "mismatches": [],
+  "parity": true,
+  "synth": "C:\\github\\synth\\target-prod\\debug\\synth.exe",
+  "verifiedBindings": 224,
+  "candidateBindings": 335,
+  "vaultSha256": "decb8a1d5bf18cc571260cb8b46da7bdf63daf5c322b6d686953bb1fa18d1cdb",
+  "queueN3Sha256": "d0e59884b872159811e90b65d2f1c02e5b27e123a830b812b99666e68624b8df",
+  "queueJsonSha256": "56553ffcd40311e170c26e73cccf5c018f068dc6b00926cd9efbfb0c0eca85bb",
+  "queriedUniqueStatements": 82035,
+  "activeJobCount": 105,
+  "activeUniqueAssets": 105,
+  "activeShortNames": 0,
+  "activeProhibitedLicenseStrings": 0,
+  "sharedFallbackCount": 0,
+  "stateReworkCount": 0,
+  "nativeAuthoringReworkCount": 0,
+  "clinicalRelease": "held-pending-qualified-review",
+  "sha256PathsRecomputed": 10891,
+  "receiptDigestMismatches": [],
+  "nativeShacl": {
+    "conforms": true,
+    "jobFocusCount": 105,
+    "uniqueAssetFocusCount": 105,
+    "digestPredicateCount": 5,
+    "withheldBindingControl": {
+      "conforms": false,
+      "results": [
+        {
+          "focus_node": "<urn:qualia:anatomy:medical-atlas:job:ADULT-FEMALE>",
+          "message": "0 value(s) < minCount 1",
+          "result_path": "a:activeReleaseAsset",
+          "severity": "Violation",
+          "source_constraint": null,
+          "source_constraint_component": "sh:MinCountConstraintComponent",
+          "value": null
+        }
+      ]
+    },
+    "literalBindingControl": {
+      "conforms": false,
+      "results": [
+        {
+          "focus_node": "<urn:qualia:anatomy:medical-atlas:job:ADULT-FEMALE>",
+          "message": "value is not an instance of a:ActiveReleaseAsset",
+          "result_path": "a:activeReleaseAsset",
+          "severity": "Violation",
+          "source_constraint": null,
+          "source_constraint_component": "sh:ClassConstraintComponent",
+          "value": "urn:qualia:anatomy:medical-atlas:body:adult-reference:adult-female-registered-whole-body-somatic-skeletal-muscular-cardiopulmonary-abdominopelvic-and-craniospinal-continuity-assembly-skl2:r2"
+        }
+      ]
+    },
+    "missingDigestControls": {
+      "leaf": {
+        "conforms": false,
+        "results": [
+          {
+            "focus_node": "<urn:qualia:anatomy:medical-atlas:body:adult-reference:adult-female-registered-whole-body-somatic-skeletal-muscular-cardiopulmonary-abdominopelvic-and-craniospinal-continuity-assembly-skl2:r2>",
+            "message": "0 value(s) < minCount 1",
+            "result_path": "a:activeLeafDigest",
+            "severity": "Violation",
+            "source_constraint": null,
+            "source_constraint_component": "sh:MinCountConstraintComponent",
+            "value": null
+          }
+        ]
+      },
+      "bundle": {
+        "conforms": false,
+        "results": [
+          {
+            "focus_node": "<urn:qualia:anatomy:medical-atlas:body:adult-reference:adult-female-registered-whole-body-somatic-skeletal-muscular-cardiopulmonary-abdominopelvic-and-craniospinal-continuity-assembly-skl2:r2>",
+            "message": "0 value(s) < minCount 1",
+            "result_path": "a:activeBundleDigest",
+            "severity": "Violation",
+            "source_constraint": null,
+            "source_constraint_component": "sh:MinCountConstraintComponent",
+            "value": null
+          }
+        ]
+      },
+      "field": {
+        "conforms": false,
+        "results": [
+          {
+            "focus_node": "<urn:qualia:anatomy:medical-atlas:body:adult-reference:adult-female-registered-whole-body-somatic-skeletal-muscular-cardiopulmonary-abdominopelvic-and-craniospinal-continuity-assembly-skl2:r2>",
+            "message": "0 value(s) < minCount 1",
+            "result_path": "a:activeFieldDigest",
+            "severity": "Violation",
+            "source_constraint": null,
+            "source_constraint_component": "sh:MinCountConstraintComponent",
+            "value": null
+          }
+        ]
+      },
+      "elementVault": {
+        "conforms": false,
+        "results": [
+          {
+            "focus_node": "<urn:qualia:anatomy:medical-atlas:body:adult-reference:adult-female-registered-whole-body-somatic-skeletal-muscular-cardiopulmonary-abdominopelvic-and-craniospinal-continuity-assembly-skl2:r2>",
+            "message": "0 value(s) < minCount 1",
+            "result_path": "a:activeElementVaultDigest",
+            "severity": "Violation",
+            "source_constraint": null,
+            "source_constraint_component": "sh:MinCountConstraintComponent",
+            "value": null
+          }
+        ]
+      },
+      "structureVault": {
+        "conforms": false,
+        "results": [
+          {
+            "focus_node": "<urn:qualia:anatomy:medical-atlas:body:adult-reference:adult-female-registered-whole-body-somatic-skeletal-muscular-cardiopulmonary-abdominopelvic-and-craniospinal-continuity-assembly-skl2:r2>",
+            "message": "0 value(s) < minCount 1",
+            "result_path": "a:activeStructureVaultDigest",
+            "severity": "Violation",
+            "source_constraint": null,
+            "source_constraint_component": "sh:MinCountConstraintComponent",
+            "value": null
+          }
+        ]
+      }
+    }
+  },
+  "inheritedUnrevisionedIds": 186,
+  "inheritedNonCanonicalMemberKeys": 49,
+  "stateBlockedCount": 0,
+  "nativeVerifiedJobs": 105,
+  "verifiedActivePackages": 105,
+  "pairedComponentJobs": 64,
+  "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+  "license": "CC BY-NC-ND 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+}

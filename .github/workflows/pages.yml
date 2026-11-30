@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Timothy Charles Holborn · CC BY-NC-ND 4.0 · https://creativecommons.org/licenses/by-nc-nd/4.0/
 name: pages
 on:
   push:
@@ -18,19 +19,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble site
+        with:
+          lfs: false
+      - name: Check out the pinned QualiaPortal runtime
+        uses: actions/checkout@v4
+        with:
+          repository: mediaprophet/qualiaDB
+          ref: 8a8883bc17163d06063c26681a91cb13ce41fa73
+          path: .portal-source
+          sparse-checkout: |
+            docs/js
+      - name: Build the section-aware QualiaPortal reader
         run: |
-          mkdir -p _site
-          cp web/index.html _site/index.html
-          cp web/demo.html _site/demo.html
-          cp -a distribution _site/distribution
-          mkdir -p _site/master
-          cp -a master/research _site/master/research
-          cp -a master/knowledge _site/master/knowledge
-          cp -a master/production _site/master/production
-          touch _site/.nojekyll
-          # Published site root is this folder, so links are not ../ 
-          sed -i 's|href="../|href="./|g' _site/index.html
+          rustup target add wasm32-unknown-unknown
+          cargo install --locked wasm-bindgen-cli --version 0.2.129
+          python3 web/build-portal.py --repository .portal-source --output _site/qualia-runtime
+      - name: Assemble site
+        # The assembler copies both tiers and omits offline HMC archives from Pages.
+        run: python3 web/assemble-pages.py --output _site --runtime _site/qualia-runtime
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

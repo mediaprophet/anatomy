@@ -1,0 +1,613 @@
+{
+  "schema": "human-anatomy.encyclopedia/v1",
+  "replaces": "QualiaDB playground anatomy-studio welfare HMC and compile_vertebrate_anatomy_10d ellipsoids",
+  "job": "Complete human anatomical encyclopedia: male and female bodies, 17 systems, pregnancy series, every named organ as Synth CAD (loft/revolve/extrude/boolean + EMF). Working is in-progress. Distribution stays frozen until a member is visually accepted against working/<organ>/refs.",
+  "policy": "Every named member is a new Synth CAD organ. Do not use compile_vertebrate_anatomy_10d for a recognisable organ. Do not fetch BodyParts3D/HRA as source meshes.",
+  "bodies": [
+    "male",
+    "female"
+  ],
+  "pregnancy_weeks": [
+    10,
+    22,
+    34,
+    38
+  ],
+  "systems": [
+    "circulatory",
+    "respiratory",
+    "digestive",
+    "nervous",
+    "muscular",
+    "skeletal",
+    "endocrine",
+    "immune_lymphatic",
+    "integumentary",
+    "urinary",
+    "reproductive",
+    "sensory",
+    "vestibular",
+    "exocrine",
+    "ecs",
+    "ens",
+    "glymphatic"
+  ],
+  "members": [
+    {
+      "id": "heart",
+      "system": [
+        "circulatory",
+        "muscular"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "aorta",
+      "system": [
+        "circulatory"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "vena_cava",
+      "system": [
+        "circulatory"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "pulmonary_trunk",
+      "system": [
+        "circulatory",
+        "respiratory"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "lung_left",
+      "system": [
+        "respiratory"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "lung_right",
+      "system": [
+        "respiratory"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "trachea",
+      "system": [
+        "respiratory"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "diaphragm",
+      "system": [
+        "respiratory",
+        "muscular"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "eye_left",
+      "system": [
+        "sensory"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "eye_right",
+      "system": [
+        "sensory"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "ear_left",
+      "system": [
+        "sensory",
+        "vestibular"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "ear_right",
+      "system": [
+        "sensory",
+        "vestibular"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "brain",
+      "system": [
+        "nervous",
+        "sensory",
+        "glymphatic",
+        "ecs"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "spinal_cord",
+      "system": [
+        "nervous"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "tongue",
+      "system": [
+        "sensory",
+        "digestive"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "liver",
+      "system": [
+        "digestive",
+        "exocrine"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "stomach",
+      "system": [
+        "digestive"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "esophagus",
+      "system": [
+        "digestive"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "pancreas",
+      "system": [
+        "digestive",
+        "endocrine",
+        "exocrine"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "gallbladder",
+      "system": [
+        "digestive",
+        "exocrine"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "small_intestine",
+      "system": [
+        "digestive",
+        "ens"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "large_intestine",
+      "system": [
+        "digestive",
+        "ens"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "spleen",
+      "system": [
+        "immune_lymphatic",
+        "ecs"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "kidney_left",
+      "system": [
+        "urinary"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "kidney_right",
+      "system": [
+        "urinary"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "bladder",
+      "system": [
+        "urinary"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "thyroid",
+      "system": [
+        "endocrine"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "cranium",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "spine",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "ribcage",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "pelvis",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "clavicle_left",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "clavicle_right",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "scapula_left",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "scapula_right",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "humerus_left",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "humerus_right",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "radius_left",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "radius_right",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "ulna_left",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "ulna_right",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "femur_left",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "femur_right",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "tibia_left",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "tibia_right",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "fibula_left",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "fibula_right",
+      "system": [
+        "skeletal"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "pectoralis",
+      "system": [
+        "muscular"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "deltoid_left",
+      "system": [
+        "muscular"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "deltoid_right",
+      "system": [
+        "muscular"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "quadriceps_left",
+      "system": [
+        "muscular"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "quadriceps_right",
+      "system": [
+        "muscular"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "skin_torso",
+      "system": [
+        "integumentary"
+      ],
+      "sex": "common",
+      "status": "working_cad",
+      "replaces_qualiadb": false
+    },
+    {
+      "id": "prostate",
+      "system": [
+        "reproductive"
+      ],
+      "sex": "male",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "testis_left",
+      "system": [
+        "reproductive"
+      ],
+      "sex": "male",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "testis_right",
+      "system": [
+        "reproductive"
+      ],
+      "sex": "male",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "uterus",
+      "system": [
+        "reproductive"
+      ],
+      "sex": "female",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "ovary_left",
+      "system": [
+        "reproductive"
+      ],
+      "sex": "female",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "ovary_right",
+      "system": [
+        "reproductive"
+      ],
+      "sex": "female",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "fetus",
+      "system": [
+        "reproductive"
+      ],
+      "sex": "female",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    },
+    {
+      "id": "placenta",
+      "system": [
+        "reproductive"
+      ],
+      "sex": "female",
+      "status": "working_cad",
+      "replaces_qualiadb": true
+    }
+  ],
+  "bodies_to_author": [
+    "male",
+    "female",
+    "female_trimester_1",
+    "female_trimester_2",
+    "female_trimester_3",
+    "male_skeleton",
+    "female_skeleton",
+    "male_ecorche",
+    "female_ecorche"
+  ]
+}

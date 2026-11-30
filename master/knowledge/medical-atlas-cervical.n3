@@ -1,0 +1,44 @@
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+@prefix id: <urn:qualia:anatomy:medical-atlas:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+id:upper-cervical a a:Region ; rdfs:label "Upper cervical spine" .
+id:c1 a a:Structure ; rdfs:label "C1 vertebra (atlas)" ; a:partOf id:upper-cervical .
+id:c2 a a:Structure ; rdfs:label "C2 vertebra (axis)" ; a:partOf id:upper-cervical .
+id:c1-ring a a:Landmark ; rdfs:label "Bony ring of C1" ; a:partOf id:c1 .
+id:dens a a:Landmark ; rdfs:label "Dens of C2" ; a:partOf id:c2 .
+id:atlantoaxial a a:JointComplex ; rdfs:label "Atlantoaxial joints" ;
+  a:articulates id:c1, id:c2 ;
+  dct:source <https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column> .
+
+id:male-c1 a a:SpecimenStructure ; a:represents id:c1 ; a:specimen id:visible-human-male ;
+  a:sourceSha256 "0f55b03c2a9159fd4807b7cdd84bc4e74df93fce3f8d15c94843990dc6c8cae5" ;
+  prov:wasDerivedFrom <https://huggingface.co/datasets/BoneHub/visible-human-3d-models/resolve/9cdfccfc74a42ea657c2adf055513e6371239f49/visible_human_3d_models/CT/Mesh/01_Male/SPINAL_COLUMN/VERTEBRA_C1.stl> .
+id:male-c2 a a:SpecimenStructure ; a:represents id:c2 ; a:specimen id:visible-human-male ;
+  a:sourceSha256 "360673ba138168e09d92610c845a228537ed4fef72a2346871fb838983badadc" ;
+  prov:wasDerivedFrom <https://huggingface.co/datasets/BoneHub/visible-human-3d-models/resolve/9cdfccfc74a42ea657c2adf055513e6371239f49/visible_human_3d_models/CT/Mesh/01_Male/SPINAL_COLUMN/VERTEBRA_C2.stl> .
+id:female-c1 a a:SpecimenStructure ; a:represents id:c1 ; a:specimen id:visible-human-female ;
+  a:sourceSha256 "7dd9cdb6e968510bbacd7b876751060f1a89d6c5b8b6d52807a011736003daec" ;
+  prov:wasDerivedFrom <https://huggingface.co/datasets/BoneHub/visible-human-3d-models/resolve/9cdfccfc74a42ea657c2adf055513e6371239f49/visible_human_3d_models/CT/Mesh/02_Female/SPINAL_COLUMN/VERTEBRA_C1.stl> .
+id:female-c2 a a:SpecimenStructure ; a:represents id:c2 ; a:specimen id:visible-human-female ;
+  a:sourceSha256 "76fa75851e0cd789f53ca1d36de4572f489c5b5e3966ed257af6ae2851f48712" ;
+  prov:wasDerivedFrom <https://huggingface.co/datasets/BoneHub/visible-human-3d-models/resolve/9cdfccfc74a42ea657c2adf055513e6371239f49/visible_human_3d_models/CT/Mesh/02_Female/SPINAL_COLUMN/VERTEBRA_C2.stl> .
+
+id:c1-ring-fracture a a:DiscussionTopic ; rdfs:label "C1 ring fracture" ;
+  a:discussionTarget id:c1-ring ;
+  dct:source <https://surgeryreference.aofoundation.org/spine/trauma/occipitocervical/further-reading/ao-spine-upper-cervical-injuries-classification-system> .
+id:odontoid-fracture a a:DiscussionTopic ; rdfs:label "Odontoid fracture" ;
+  a:discussionTarget id:dens ;
+  dct:source <https://surgeryreference.aofoundation.org/spine/trauma/occipitocervical/further-reading/ao-spine-upper-cervical-injuries-classification-system> .
+id:atlantoaxial-rotation a a:MotionStudy ; rdfs:label "Atlantoaxial axial rotation" ;
+  a:motionTarget id:atlantoaxial ; a:reviewState a:AwaitingRegisteredJointFrames ;
+  dct:source <https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column> .
+
+id:cervical-field-study a a:SurfaceFieldStudy ;
+  a:includes id:male-c1, id:male-c2, id:female-c1, id:female-c2 ;
+  a:representation a:SignedDistanceToSegmentedSurface ;
+  dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dct:creator "Seyed Hamidreza Alavi and Malte Asseln" ;
+  dct:source <https://doi.org/10.57967/hf/10464>, <https://doi.org/10.1038/s41597-022-01905-2> .

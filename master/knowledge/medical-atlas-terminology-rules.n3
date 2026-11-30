@@ -1,0 +1,4 @@
+@prefix a: <https://schema.qualiadb.org/medical-atlas#> .
+
+{ ?coverage a:cellTerminologyEvidence ?observation . }
+=> { ?coverage a:terminologyNeedsReview ?observation . } .

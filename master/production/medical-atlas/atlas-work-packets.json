@@ -1,0 +1,622 @@
+{
+  "schema": "qualia.anatomy.packet-plan/v1",
+  "id": "medical-atlas",
+  "revision": "2026-11-21.3",
+  "releasePackets": [
+    "X03"
+  ],
+  "packets": [
+    {
+      "id": "F01",
+      "title": "Freeze identity and coverage",
+      "brief": "master/research/medical-atlas-execution-plan.md",
+      "inputs": [
+        "master/knowledge/medical-atlas-release-scope.json",
+        "master/knowledge/system-map.json",
+        "master/knowledge/medical-atlas-vocabulary.n3",
+        "master/knowledge/shapes/medical-atlas-terminology.shacl.n3",
+        "master/production/medical-atlas/anatomy-semantics.md"
+      ],
+      "requires": [],
+      "gates": [
+        "coverage",
+        "technical",
+        "anatomy"
+      ],
+      "scope": "Atlas-wide terminology, body, stage and scale targets.",
+      "deliverable": "Versioned scope, stable IDs, applicability matrix and coverage rules."
+    },
+    {
+      "id": "F02",
+      "title": "Admit evidence and rights",
+      "brief": "master/research/medical-atlas-execution-plan.md",
+      "inputs": ["master/knowledge/medical-atlas-source-admission-seed.json", "master/production/medical-atlas/synth-authorship-policy.md"],
+      "requires": [],
+      "gates": [
+        "provenance",
+        "technical"
+      ],
+      "scope": "Adult, pregnancy, placental, embryonic and fetal evidence.",
+      "deliverable": "Pinned evidence register, reference-only and declined dispositions, native frames, metadata, admission checks and missing-source list."
+    },
+    {
+      "id": "F03",
+      "title": "Prove compact fields and topology",
+      "brief": "master/research/medical-atlas-execution-plan.md",
+      "inputs": ["working/medical-atlas/f03-c1-topology-preflight.json", "master/production/medical-atlas/synth-authorship-policy.md"],
+      "requires": [
+        "F01",
+        "F02"
+      ],
+      "gates": [
+        "technical",
+        "visual",
+        "runtime",
+        "anatomy"
+      ],
+      "scope": "C1 aperture, representative lumen, closed organ, and staged compound fixture.",
+      "deliverable": "Original Synth field fixtures, source-frame comparison checks, field-only visitor verification and compact field recipe."
+    },
+    {
+      "id": "F04",
+      "title": "Connect element and packet ledgers",
+      "brief": "master/research/medical-atlas-execution-plan.md",
+      "inputs": [
+        "master/production/medical-atlas/synth-authorship-policy.md",
+        "master/production/medical-atlas/anatomy-semantics.md",
+        "master/knowledge/medical-atlas-terminology-rules.n3"
+      ],
+      "requires": [
+        "F01",
+        "F02"
+      ],
+      "gates": [
+        "technical",
+        "coverage"
+      ],
+      "scope": "Anatomical states, their variants and stable lesson/action targets.",
+      "deliverable": "N3/Q42 records, element-to-packet relationships, original Synth authorship bindings and separate queries for versioned evidence and receipts."
+    },
+    {
+      "id": "A01",
+      "title": "Reconcile adult inventories and frames",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "F01",
+        "F02",
+        "F04"
+      ],
+      "gates": [
+        "coverage",
+        "provenance",
+        "technical"
+      ],
+      "scope": "Both adult reference assemblies and their source terminology.",
+      "deliverable": "Approved element and frame crosswalks split by body and region."
+    },
+    {
+      "id": "A02",
+      "title": "Build adult axial anatomy and joints",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "A01",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "anatomy",
+        "technical",
+        "visual"
+      ],
+      "scope": "Skull, craniovertebral complex, spine, cage, axial joints and landmarks.",
+      "deliverable": "Sealed body-specific fields, articulation participants, validated attachments and reusable frames."
+    },
+    {
+      "id": "A03",
+      "title": "Build adult appendicular anatomy and joints",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "A01",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "anatomy",
+        "technical",
+        "visual"
+      ],
+      "scope": "Girdles, extremities, hands, feet, joint tissues and landmarks.",
+      "deliverable": "Bilateral field inventory and verified local joint/landmark bindings."
+    },
+    {
+      "id": "A04",
+      "title": "Build muscle, fascia and integument",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "A01",
+        "A02",
+        "A03",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "anatomy",
+        "technical",
+        "visual"
+      ],
+      "scope": "Muscles, tendons, fascial layers, entheses, skin and action inputs.",
+      "deliverable": "Sealed tissues and registration to axial/appendicular landmarks."
+    },
+    {
+      "id": "A05",
+      "title": "Build cardiovascular, respiratory and lymphatic anatomy",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "A01",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "anatomy",
+        "technical",
+        "visual"
+      ],
+      "scope": "Heart, blood and lymph networks, lungs and airway, immune organs.",
+      "deliverable": "Indexed components, patency/branch tests, cutaway layers and tissue anchors."
+    },
+    {
+      "id": "A06",
+      "title": "Build digestive, exocrine and enteric anatomy",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "A01",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "anatomy",
+        "technical",
+        "visual"
+      ],
+      "scope": "Digestive tract, enteric plexuses and duct/gland relationships.",
+      "deliverable": "Sealed organ/duct leaves with registered junctions and epithelial/tissue references."
+    },
+    {
+      "id": "A07",
+      "title": "Build nervous and sensory anatomy",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "A01",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "anatomy",
+        "technical",
+        "visual"
+      ],
+      "scope": "Central, peripheral, sensory, vestibular, glymphatic and endocannabinoid elements.",
+      "deliverable": "Validated neural structures and evidence-typed pathways, including non-geometric concepts."
+    },
+    {
+      "id": "A08",
+      "title": "Build urinary, reproductive and endocrine anatomy",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "A01",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "anatomy",
+        "technical",
+        "visual"
+      ],
+      "scope": "Both adult baselines and a registered nonpregnant pelvis interface.",
+      "deliverable": "Sealed organs, glands and ducts; female pelvis reference, adjusted for source applicability."
+    },
+    {
+      "id": "A09",
+      "title": "Author adult variants and clinical lessons",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "R05",
+        "R06"
+      ],
+      "gates": [
+        "coverage",
+        "provenance",
+        "anatomy",
+        "clinical",
+        "runtime"
+      ],
+      "scope": "Per-depot adipose, anatomical variants, affected ducts/glands and exemplar conditions.",
+      "deliverable": "Evidence-bound change overlays, localized targets and independent teaching review. Prepare target shards independently; close the packet after all scoped shards pass."
+    },
+    {
+      "id": "A10",
+      "title": "Integrate adult reference assemblies",
+      "brief": "master/research/medical-atlas-adult-packets.md",
+      "requires": [
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "R07",
+        "X01"
+      ],
+      "gates": [
+        "coverage",
+        "technical",
+        "visual",
+        "anatomy",
+        "clinical",
+        "runtime"
+      ],
+      "scope": "Complete adult male and female routes and shared labels.",
+      "deliverable": "Accepted adult assembly packages, cross-system coverage and viewer findings."
+    },
+    {
+      "id": "P01",
+      "title": "Freeze pregnancy stage and evidence registers",
+      "brief": "master/research/medical-atlas-pregnancy-packets.md",
+      "requires": [
+        "F01",
+        "F02",
+        "F04"
+      ],
+      "gates": [
+        "coverage",
+        "provenance",
+        "growth"
+      ],
+      "scope": "Maternal, embryo, fetus, placenta, cord, birth and postpartum scope.",
+      "deliverable": "Pinned stage and modality index, age-basis mapping, rights and explicit evidence gaps."
+    },
+    {
+      "id": "P02",
+      "title": "Build maternal states and pelvis assemblies",
+      "brief": "master/research/medical-atlas-pregnancy-packets.md",
+      "requires": [
+        "P01",
+        "A08",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "anatomy",
+        "clinical",
+        "visual"
+      ],
+      "scope": "Reference maternal changes and organs, pregnancy progression and postpartum states.",
+      "deliverable": "Registered maternal assemblies and verified pelvic interfaces with evidence per stage."
+    },
+    {
+      "id": "P03",
+      "title": "Build embryonic atlas stage series",
+      "brief": "master/research/medical-atlas-pregnancy-packets.md",
+      "requires": [
+        "P01",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "provenance",
+        "anatomy",
+        "growth",
+        "visual"
+      ],
+      "scope": "Carnegie CS01–CS23; independent evidence and features by stage.",
+      "deliverable": "Embryonic leaves, stage legends, register of admitted anchors and unresolved stages."
+    },
+    {
+      "id": "P04",
+      "title": "Build fetal anatomy and growth anchors",
+      "brief": "master/research/medical-atlas-pregnancy-packets.md",
+      "requires": [
+        "P01",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "provenance",
+        "anatomy",
+        "growth",
+        "visual"
+      ],
+      "scope": "Fetal organ formation and growth by age basis, modality and stage.",
+      "deliverable": "Stage-specific anatomy, measured or referenced biometry and evidence-matched uncertainty."
+    },
+    {
+      "id": "P05",
+      "title": "Build placenta, membranes and cord interfaces",
+      "brief": "master/research/medical-atlas-pregnancy-packets.md",
+      "requires": [
+        "P01",
+        "F03"
+      ],
+      "gates": [
+        "coverage",
+        "provenance",
+        "anatomy",
+        "clinical",
+        "visual"
+      ],
+      "scope": "Placenta, membranes and attachment interfaces across pregnancy.",
+      "deliverable": "Stage-matched assemblies and distinguishable maternal and fetal vascular paths."
+    },
+    {
+      "id": "P06",
+      "title": "Reconstruct evidence-bounded growth transitions",
+      "brief": "master/research/medical-atlas-pregnancy-packets.md",
+      "requires": [
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "gates": [
+        "coverage",
+        "technical",
+        "growth",
+        "anatomy",
+        "visual"
+      ],
+      "scope": "Interval correspondence, morphogenesis and discrete changes among admitted anchors.",
+      "deliverable": "Transitions with exact anchor replay, held-out comparison, no unapproved extrapolation and gap policy."
+    },
+    {
+      "id": "P07",
+      "title": "Author pregnancy variants and physiology lessons",
+      "brief": "master/research/medical-atlas-pregnancy-packets.md",
+      "requires": [
+        "P02",
+        "P04",
+        "P05",
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "gates": [
+        "coverage",
+        "clinical",
+        "anatomy",
+        "runtime"
+      ],
+      "scope": "Fetal movement, circulation, delivery, postpartum lessons and scoped variants.",
+      "deliverable": "Separately evidence-graded movement/physiology clips and condition scenes."
+    },
+    {
+      "id": "P08",
+      "title": "Integrate pregnancy and growth interaction",
+      "brief": "master/research/medical-atlas-pregnancy-packets.md",
+      "requires": [
+        "P06",
+        "P07",
+        "R05",
+        "R06",
+        "R07",
+        "X01"
+      ],
+      "gates": [
+        "coverage",
+        "runtime",
+        "technical",
+        "growth",
+        "clinical"
+      ],
+      "scope": "Stage navigation, cutaways, overlays and motion in the visitor runtime.",
+      "deliverable": "Interactive assembly with tested age/growth and motion controls, source labels and closed unsupported paths."
+    },
+    {
+      "id": "P09",
+      "title": "Audit pregnancy and development release",
+      "brief": "master/research/medical-atlas-pregnancy-packets.md",
+      "requires": [
+        "P08"
+      ],
+      "gates": [
+        "coverage",
+        "provenance",
+        "anatomy",
+        "clinical",
+        "growth",
+        "runtime"
+      ],
+      "scope": "All scoped maternal, embryonic, fetal and transition routes.",
+      "deliverable": "Independent per-stage coverage audit and signed clinical education verdict."
+    },
+    {
+      "id": "R01",
+      "title": "Prove visitor assembly and capabilities",
+      "brief": "master/research/medical-atlas-runtime-packets.md",
+      "requires": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "gates": [
+        "technical",
+        "runtime",
+        "visual"
+      ],
+      "scope": "QualiaPortal host, field-only leaves, assemblies and stable IDs.",
+      "deliverable": "Reproducible visitor capability matrix with actual rendered fixtures."
+    },
+    {
+      "id": "R02",
+      "title": "Bind typed VibeScript visitor actions",
+      "brief": "master/research/medical-atlas-runtime-packets.md",
+      "requires": [
+        "F01",
+        "F04",
+        "R01"
+      ],
+      "gates": [
+        "technical",
+        "runtime"
+      ],
+      "scope": "Asset, lesson, target, timeline and variant action contracts.",
+      "deliverable": "Validated event-to-adapter implementation with positive and rejection fixtures."
+    },
+    {
+      "id": "R03",
+      "title": "Prove joint and physiology playback",
+      "brief": "master/research/medical-atlas-runtime-packets.md",
+      "requires": [
+        "F03",
+        "R01",
+        "R02"
+      ],
+      "gates": [
+        "technical",
+        "runtime",
+        "visual",
+        "anatomy"
+      ],
+      "scope": "Registered axes, constraints, clips and playback controls.",
+      "deliverable": "Demonstrated motion with authored triggers, seek, reset, accessible controls and contact checks."
+    },
+    {
+      "id": "R04",
+      "title": "Prove sections, tissue scales and picking",
+      "brief": "master/research/medical-atlas-runtime-packets.md",
+      "requires": [
+        "F03",
+        "R01",
+        "R02"
+      ],
+      "gates": [
+        "technical",
+        "runtime",
+        "visual"
+      ],
+      "scope": "Clipping and sections in registered frames, field layers, stable semantic hits, streamed LOD, and tissue appearance.",
+      "deliverable": "Exact QualiaPortal section, picking and streaming receipts plus registered spectral appearance captures with companion controls."
+    },
+    {
+      "id": "R05",
+      "title": "Prove variants, growth controls and scaling",
+      "brief": "master/research/medical-atlas-runtime-packets.md",
+      "requires": [
+        "F02",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "gates": [
+        "technical",
+        "runtime",
+        "visual",
+        "growth"
+      ],
+      "scope": "Profile changes, different change classes and independent growth/motion time.",
+      "deliverable": "Deterministic variant and stage navigation, uncertainty/gap states, pose and attachment integrity."
+    },
+    {
+      "id": "R06",
+      "title": "Prove semantic and evidence interaction",
+      "brief": "master/research/medical-atlas-runtime-packets.md",
+      "requires": [
+        "F04",
+        "R01",
+        "R02"
+      ],
+      "gates": [
+        "technical",
+        "runtime",
+        "coverage"
+      ],
+      "scope": "Condition links, landmark and element selection, provenance and status.",
+      "deliverable": "Resolvable target overlays and graph queries with version-scoped evidence at runtime."
+    },
+    {
+      "id": "R07",
+      "title": "Accept the visitor feature slice",
+      "brief": "master/research/medical-atlas-runtime-packets.md",
+      "requires": [
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "gates": [
+        "technical",
+        "runtime",
+        "visual"
+      ],
+      "scope": "Integrated reviewer fixture across body/age, motion, topology and semantic actions.",
+      "deliverable": "Recorded viewer acceptance, accessible controls and recoverable errors."
+    },
+    {
+      "id": "X01",
+      "title": "Prove the three production teaching slices",
+      "brief": "master/research/medical-atlas-execution-plan.md",
+      "requires": [
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "F04"
+      ],
+      "gates": [
+        "technical",
+        "runtime",
+        "visual",
+        "anatomy",
+        "growth"
+      ],
+      "scope": "C1–C2 movement, cardiac/biliary section, and one admitted pregnancy growth interval.",
+      "deliverable": "Evidence receipts for end-to-end production, graph and visitor actions on bounded fixtures; use admitted juvenile/developmental sources from F02 and never promote these as full coverage."
+    },
+    {
+      "id": "X02",
+      "title": "Reconcile full product coverage",
+      "brief": "master/research/medical-atlas-execution-plan.md",
+      "requires": [
+        "A10",
+        "P09",
+        "R07",
+        "X01"
+      ],
+      "gates": [
+        "coverage",
+        "technical",
+        "runtime",
+        "provenance"
+      ],
+      "scope": "Adult and developmental release scope, joined graph and all required scenes.",
+      "deliverable": "Element-by-element coverage matrix, sealed releases and joined browser/native verification."
+    },
+    {
+      "id": "X03",
+      "title": "Accept the scoped medical education release",
+      "brief": "master/research/medical-atlas-execution-plan.md",
+      "inputs": ["master/production/medical-atlas/synth-authorship-policy.md"],
+      "requires": [
+        "X02"
+      ],
+      "gates": [
+        "coverage",
+        "clinical",
+        "anatomy",
+        "growth",
+        "runtime",
+        "authorship"
+      ],
+      "scope": "Whole scoped product and separate independently reviewed release locks.",
+      "deliverable": "Final approval record, reproducible manifest, complete Synth authorship register, approved limitations and closure evidence for every mandatory row."
+    }
+  ]
+}
