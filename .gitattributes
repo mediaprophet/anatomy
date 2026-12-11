@@ -3,3 +3,4 @@
 /distribution/manifest.json -text
 /qapp.json -text
 /distribution/medical-atlas/** -text
+web/portal-webgl2-parity.patch -text

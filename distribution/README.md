@@ -1,8 +1,12 @@
 # Distribution
 
-Wave 84 binds 559 assets (224 verified and 335 candidates) across 105 jobs. Each primary includes HOLO, SDFB, SKL2 and CBLD. All 64 upgraded jobs retain their independently verified regional preparations. The sealed queue contains 82,035 unique statements and resolves 235 historical identities. The engineering audit rehashed 10,891 receipt paths with zero mismatches. Qualified clinical review is pending.
+The Medical Atlas binds 559 assets (224 verified and 335 candidates) across 105 jobs. Each primary includes HOLO, SDFB, SKL2 and CBLD. All 64 upgraded jobs retain their independently verified regional preparations. The sealed queue contains 82,035 unique statements and resolves 235 historical identities. The engineering audit rehashed 10,891 receipt paths with zero mismatches. Qualified clinical review is pending.
 
 Open the [viewer](../web/demo.html?lane=medical-atlas&job=CARD-HEART) or the [distribution inventory](medical-atlas/distribution-active-release.json). Paths in that inventory are relative to the **site root**, including the leading `distribution/`. The six copies of the sealed manifests and queue retain their original bytes and evidence paths.
+
+The [visual assessment](medical-atlas/visual-quality-audit.json) records the findings from all 315 primary exterior views. It flags 101 preparations for geometry re-authoring. Four technical fixtures have acceptable geometry for their documented purpose.
+
+The viewer reads `files.opticalField` and `files.appearanceRegistration` when a package supplies them. Both entries use the same site-relative path, byte count and SHA-256 format as the native geometry. Cutaway positions use the preparation’s metre coordinates. The viewer offers coordinate planes where anatomical orientation remains unverified.
 
 | Location | Contents |
 |---|---|

@@ -18,7 +18,7 @@
         <div class="filters">
           <label
             >Collection<select id="lane">
-              <option value="medical-atlas">Medical atlas · Wave 84</option>
+              <option value="medical-atlas">Medical Atlas · Human Anatomy</option>
               <option value="published">Legacy published parts</option>
             </select></label
           >
@@ -44,6 +44,23 @@
             ><label>Part<select id="part"></select></label>
           </div>
         </div>
+        <fieldset id="sections" disabled>
+          <legend>Cutaway</legend>
+          <label>Cutaway plane
+            <select id="section-plane">
+              <option value="off">Off</option>
+              <option value="sagittal">Sagittal</option>
+              <option value="coronal">Coronal</option>
+              <option value="transverse">Transverse</option>
+              <option value="x" hidden>Authored X plane</option>
+              <option value="y" hidden>Authored Y plane</option>
+              <option value="z" hidden>Authored Z plane</option>
+            </select>
+          </label>
+          <label>Slice position <output id="slice-distance" for="slice-position"></output>
+            <input id="slice-position" type="range" min="0" max="100" value="50" disabled>
+          </label>
+        </fieldset>
         <dl id="metadata" hidden>
           <dt>Asset IRI</dt>
           <dd id="iri"></dd>
@@ -52,10 +69,14 @@
           <dt>Native files</dt>
           <dd>
             <a id="leaf-link">10D geometry</a>
+            <a id="emf-link" hidden>Optical EMF</a>
+            <a id="registration-link" hidden>Appearance Q42</a>
             <a id="field-link">SDFB field</a> <a id="element-link">Element Q42</a> <a id="structure-link">Structure Q42</a> <a id="bundle-link">HMC bundle</a>
           </dd>
-          <dt>Reviewed scope</dt>
+          <dt>Engineering scope</dt>
           <dd id="scope"></dd>
+          <dt id="visual-label" hidden>Visual assessment</dt>
+          <dd id="visual-assessment" hidden></dd>
           <dt>Open scope</dt>
           <dd id="open-scope"></dd>
         </dl>

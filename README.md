@@ -1,8 +1,8 @@
 # Anatomy
 
-The [Wave 84 anatomy viewer](web/demo.html?lane=medical-atlas&job=CARD-HEART) opens the cardiac preparation. Search by job or structure and switch between primary and regional anatomy where available. The [distribution inventory](distribution/medical-atlas/distribution-active-release.json) lists the exact files, SHA-256 digests and reviewed scopes.
+The [Qualia Anatomy viewer](web/demo.html?lane=medical-atlas&job=CARD-HEART) opens the cardiac preparation. Search by job or structure and switch between primary and regional anatomy where available. The [distribution inventory](distribution/medical-atlas/distribution-active-release.json) lists the exact files, SHA-256 digests and reviewed scopes.
 
-Wave 84 binds 559 assets (224 verified and 335 candidates) across 105 jobs. Each primary includes HOLO, SDFB, SKL2 and CBLD. All 64 upgraded jobs retain their independently verified regional preparations. The sealed queue contains 82,035 unique statements and resolves 235 historical identities. The engineering audit rehashed 10,891 receipt paths with zero mismatches. Qualified clinical review is pending.
+The Medical Atlas distribution binds 559 assets (224 verified and 335 candidates) across 105 anatomical scopes. Each primary includes HOLO, SDFB, SKL2 and CBLD. All 64 upgraded scopes retain their independently verified regional preparations. The sealed Q42 graph contains 82,035 unique statements and resolves 235 historical identities. The engineering audit rehashed 10,891 receipt paths with zero mismatches. Qualified clinical review is pending.
 
 RT-PERSONAL describes seven modality contracts and three evidence tiers under the Personal Sanctuary Dyad. RT-CONDITIONS implements Wellfair bitemporal scoring on synthetic outcomes. Calibration against real outcomes remains pending. [Sanctuary and Wellfair specification](devdocs/personal_sanctuary_dyad_and_biomedical_query_framework.md)
 

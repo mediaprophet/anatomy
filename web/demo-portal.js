@@ -61,6 +61,8 @@ const ages = [
 ];
 
 const el = (id) => document.getElementById(id);
+const planeSelect = el("section-plane"), slider = el("slice-position");
+let mounted, sectionTimer, fieldMounted = false;
 const lane = el("lane"),
   job = el("job"),
   tier = el("tier"),
@@ -180,8 +182,9 @@ function preview(url, label, message) {
   }
   status.textContent = message;
 }
-async function bytes(url, signal) {
+async function bytes(url, signal, optional = false) {
   const result = await fetch(url, { signal });
+  if (optional && (result.status === 404 || result.status === 410)) return null;
   if (!result.ok)
     throw Error(
       "HTTP " +
@@ -191,13 +194,104 @@ async function bytes(url, signal) {
     );
   return new Uint8Array(await result.arrayBuffer());
 }
+async function verifiedBytes(url, signal, digest, label, optional = false) {
+  const data = await bytes(url, signal, optional);
+  if (data && digest) {
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+    const actual = Array.from(hash, (b) => b.toString(16).padStart(2, "0")).join("");
+    if (actual !== digest) throw Error(label + " SHA-256 mismatch");
+  }
+  return data;
+}
+function resetSections() {
+  clearTimeout(sectionTimer);
+  mounted = null;
+  if (!planeSelect) return;
+  planeSelect.value = "off";
+  slider.value = "50";
+  slider.disabled = true;
+  el("slice-distance").value = "";
+  el("sections").disabled = true;
+}
+function orbitCamera() {
+  portal.set_camera?.(angle, pitch, 3.5);
+  // Neutral upper-left key in camera space keeps posterior structures visible while orbiting.
+  // Tissue colours come from the physical field sampled by QualiaPortal.
+  const right = -0.38, up = 0.58, towardEye = 0.72;
+  const forward = towardEye * Math.cos(pitch) - up * Math.sin(pitch);
+  portal.set_lighting?.(
+    right * Math.cos(angle) + forward * Math.sin(angle),
+    up * Math.cos(pitch) + towardEye * Math.sin(pitch),
+    forward * Math.cos(angle) - right * Math.sin(angle),
+    1.15, 0.32,
+  );
+}
+function applySection() {
+  if (!mounted || !planeSelect) return;
+  const plane = mounted.planes?.[planeSelect.value];
+  slider.disabled = !plane;
+  try {
+    if (!plane) {
+      portal.load_10d(mounted.data, mounted.authoredExterior);
+      el("slice-distance").value = "";
+      status.textContent = mounted.label;
+      return;
+    }
+    const [lo, hi] = plane.rangeM;
+    const position = lo + (hi - lo) * Number(slider.value) / 100;
+    const equation = Float64Array.of(...plane.normal, -position);
+    let receipt, fieldFallback = false;
+    if (mounted.authoredSection) {
+      try {
+        receipt = portal.set_section_plane(mounted.data, equation, 0, true);
+      } catch {
+        fieldFallback = true;
+      }
+    }
+    if (!receipt) receipt = portal.set_section_plane(mounted.data, equation, 0);
+    el("slice-distance").value = (position * 1000).toFixed(1) + " mm";
+    status.textContent = mounted.label + (fieldFallback ? " · Signed-field section" : "") +
+      " · " + receipt.cut_wall_triangles + " cut-wall triangles";
+  } catch {
+    planeSelect.value = "off";
+    slider.disabled = true;
+    el("slice-distance").value = "";
+    try {
+      portal.load_10d(mounted.data, mounted.authoredExterior);
+      status.textContent = mounted.label + " · This section could not be rendered.";
+    } catch {
+      preview(mounted.png, mounted.title, "2D preview · Could not restore the 3D view after this cut.");
+      resetSections();
+    }
+  }
+}
+if (planeSelect) {
+  planeSelect.onchange = () => {
+    clearTimeout(sectionTimer);
+    const plane = mounted?.planes?.[planeSelect.value];
+    if (plane) {
+      const [x, y, z] = plane.normal;
+      angle = Math.atan2(x, z);
+      pitch = Math.atan2(y, Math.hypot(x, z));
+      spinning = false;
+      el("spin").textContent = "Rotate";
+      orbitCamera();
+    }
+    applySection();
+  };
+  slider.oninput = () => {
+    clearTimeout(sectionTimer);
+    sectionTimer = setTimeout(applySection, 100);
+  };
+}
 async function display() {
   const ticket = ++generation;
+  resetSections();
   activeFetch?.abort();
   activeFetch = new AbortController();
   const signal = activeFetch.signal,
     medical = lane.value === "medical-atlas";
-  let mesh, png, digest, title;
+  let mesh, png, digest, title, optical, planes, authoredExterior = false, authoredSection = false;
   if (job) {
     el("atlas-filters").hidden = !medical;
     el("legacy-filters").hidden = medical;
@@ -217,8 +311,34 @@ async function display() {
     el("iri").textContent = item.assetId;
     digest = el("digest").textContent = item.files.leaf.sha256;
     el("scope").textContent = item.scope;
+    if (el("visual-assessment")) {
+      el("visual-label").hidden = el("visual-assessment").hidden = !item.visualFinding;
+      el("visual-assessment").textContent = item.visualFinding || "";
+    }
     el("open-scope").textContent = item.openScope;
     mesh = new URL(item.files.leaf.path, site);
+    optical = item.files.opticalField;
+    authoredExterior = item.exteriorRepresentation === "authored-smooth-mesh";
+    authoredSection = authoredExterior && item.sectionRepresentation === "authored-tissue-signed-cap";
+    if (item.sectionFrame) {
+      planes = { ...item.sectionFrame.planes };
+      const bounds = item.sectionFrame.boundsM;
+      if (Object.keys(planes).length < 3 && bounds) {
+        for (let axis = 0; axis < 3; axis++) {
+          const normal = [0, 0, 0];
+          normal[axis] = 1;
+          planes["xyz"[axis]] = { normal, rangeM: [bounds.min[axis], bounds.max[axis]] };
+        }
+      }
+    }
+    for (const [id, ref] of [["emf-link", optical], ["registration-link", item.files.appearanceRegistration]]) {
+      const link = el(id);
+      if (link) {
+        link.hidden = !ref;
+        if (ref) link.href = new URL(ref.path, site);
+        else link.removeAttribute("href");
+      }
+    }
     el("leaf-link").href = mesh;
     el("bundle-link").href = new URL(item.files.bundle.path, site);
     el("bundle-link").hidden = config.bundleDelivery === "offline";
@@ -236,17 +356,22 @@ async function display() {
   preview(png, title, portal ? "Loading " + title : "2D preview · " + title);
   if (!portal) return;
   try {
-    const data = await bytes(mesh, signal);
-    if (digest) {
-      const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
-      const actual = Array.from(hash, (b) =>
-        b.toString(16).padStart(2, "0"),
-      ).join("");
-      if (actual !== digest) throw Error("Leaf SHA-256 mismatch");
+    if (fieldMounted) {
+      portal.clear_emf();
+      fieldMounted = false;
     }
+    const fieldURL = optical ? new URL(optical.path, site) : new URL(mesh.href.replace(/\.10d$/, ".emf"));
+    const [data, emf] = await Promise.all([
+      verifiedBytes(mesh, signal, digest, "Leaf"),
+      verifiedBytes(fieldURL, signal, optical?.sha256, "Optical field", !optical),
+    ]);
     if (ticket !== generation) return;
-    const receipt = portal.load_10d(data);
-    portal.set_camera?.(angle, pitch, 3.5);
+    const receipt = portal.load_10d(data, authoredExterior);
+    if (emf) {
+      fieldMounted = true;
+      portal.load_emf(emf);
+    }
+    orbitCamera();
     document.body.classList.remove("degraded-2d");
     if (el("degraded")) el("degraded").hidden = true;
     el("spin").hidden = false;
@@ -257,17 +382,14 @@ async function display() {
       " · " +
       (receipt?.triangle_count ?? receipt?.total_triangles ?? "unknown") +
       " triangles";
-    if (!medical) {
-      const field = await fetch(mesh.href.replace(/\.10d$/, ".emf"), {
-        signal,
-      });
-      if (field.ok) {
-        const emf = new Uint8Array(await field.arrayBuffer());
-        if (ticket === generation) {
-          portal.load_emf(emf);
-          status.textContent += " · EMF loaded";
-        }
+    if (emf) status.textContent += " · Optical EMF loaded";
+    mounted = { data, authoredExterior, authoredSection, planes, png, title, label: status.textContent };
+    if (planeSelect && planes && portal.set_section_plane) {
+      for (const choice of planeSelect.options) {
+        choice.disabled = choice.value !== "off" && !planes[choice.value];
+        choice.hidden = choice.disabled;
       }
+      el("sections").disabled = !Object.keys(planes).length;
     }
   } catch (error) {
     if (ticket === generation)
@@ -294,9 +416,13 @@ async function initPortal() {
   const { loadQualiaPortal, startPortalLoop } = shell;
   let canvas = el("view");
   const loaded = await loadQualiaPortal(canvas, { allowWebGl2: true });
-  if (!loaded.portal || !["webgpu", "webgl2"].includes(loaded.renderer)) return;
-  portal = loaded.portal;
   renderer = loaded.renderer;
+  if (!loaded.portal || !["webgpu", "webgl2"].includes(renderer)) {
+    renderer = "preview";
+    await display();
+    return;
+  }
+  portal = loaded.portal;
   function bindCanvas(next) {
     next.id = "view";
     let drag;
@@ -313,7 +439,7 @@ async function initPortal() {
       if (drag) {
         angle = drag[2] + (e.clientX - drag[0]) * 0.01;
         pitch = drag[3] + (e.clientY - drag[1]) * 0.01;
-        portal.set_camera?.(angle, pitch, 3.5);
+        orbitCamera();
       }
     };
   }
@@ -322,7 +448,10 @@ async function initPortal() {
   startPortalLoop(
     canvas,
     () => {
-      if (spinning) portal.set_camera?.((angle += 0.008), pitch, 3.5);
+      if (spinning) {
+        angle += 0.008;
+        orbitCamera();
+      }
     },
     bindCanvas,
   );
@@ -347,9 +476,11 @@ async function boot() {
   async function switchLane() {
     if (lane.value === "medical-atlas" && !jobs.length) {
       const response = await fetch(
-        new URL("medical-atlas/distribution-active-release.json", distribution),
+        config.atlasInventory
+          ? new URL(config.atlasInventory, site)
+          : new URL("medical-atlas/distribution-active-release.json", distribution),
       );
-      if (!response.ok) throw Error("Could not load the Wave 84 inventory");
+      if (!response.ok) throw Error("Could not load the Medical Atlas inventory");
       jobs = (await response.json()).jobs;
       refreshJobs();
     }

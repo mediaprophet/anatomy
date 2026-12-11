@@ -3,7 +3,7 @@
 * **Status:** Comprehensive Architectural Specification & Engineering Implementation Plan (v2.0)
 * **Target Subsystems:**
   * `QualiaDB` (`crates/qualia-core-db`, `crates/qualia-cooperative-core`, `crates/wellfare-core`, `crates/qualia-seal-10d`, `crates/qualia-client-core` — `.q42` 48-byte `NQuin`s, CBOR-LD, N3/SHACL)
-  * `Etalon` (`crates/etalon-render`, `crates/etalon-core`, `naga` — WebGPU / WGSL, `.10d` `SKL2`, `.m64` Mode `0x05`)
+  * `Etalon` (`crates/etalon-render`, `crates/etalon-core`, `prism` — WebGPU / WGSL, `.10d` `SKL2`, `.m64` Mode `0x05`)
   * `Hypermedia-Production` & `Synth` (`crates/asset-production-vibe` — `.hmc`, 148-morphism catalog, `living_world_anatomy`)
   * `Poet` & `VibeScript` (Human-first co-authoring, `aura`/`pulse` neuromuscular channels, Epistemic & Densitometric Viewport Lenses)
   * `Anatomy` (`C:\github\anatomy` — SHACL ontologies, clinical/comparative research, `.vibe` organ & full-body production masters)
